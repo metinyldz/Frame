@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct FrameApp: App {
+    @State private var navigationState = NavigationState()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(navigationState)
         }
     }
 }

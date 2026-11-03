@@ -12,7 +12,22 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Frame", "target-membership": [ "Frame" ] },
+    {
+      "kind": "folder",
+      "path": "Frame",
+      "target-membership": [
+        "Frame",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Frame",
+          "exclusions": [
+            "Core/Utilities/Config.xcconfig",
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "FrameTests", "target-membership": [ "FrameTests" ] },
     { "kind": "folder", "path": "FrameUITests", "target-membership": [ "FrameUITests" ] },
     {
@@ -44,6 +59,7 @@
         "DEVELOPMENT_TEAM": "9FSR54Q89Y",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Frame/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Frame",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",

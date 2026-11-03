@@ -1,0 +1,25 @@
+//
+//  Factory.swift
+//  Frame
+//
+//  Created by Metin Yıldız on 3.11.2026.
+//
+
+import SwiftUI
+
+@MainActor
+class Factory {
+    func make(route: Route) -> some View {
+        destination(for: route)
+    }
+
+    @ViewBuilder
+    private func destination(for route: Route) -> some View {
+        switch route {
+        case .contentDetail:
+            ContentDetailView()
+        case .castDetail:
+            CastDetailView()
+        }
+    }
+}
