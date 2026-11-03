@@ -1,0 +1,225 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CastDetailView" : {
+
+    },
+    "ContentDetailView" : {
+
+    },
+    "error.network.badURL" : {
+      "comment" : "Network error: the request URL could not be built.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The request URL was invalid."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstek adresi geçersizdi."
+          }
+        }
+      }
+    },
+    "error.network.cancelled" : {
+      "comment" : "Network error: the request was cancelled.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The request was cancelled."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstek iptal edildi."
+          }
+        }
+      }
+    },
+    "error.network.decodingFailed" : {
+      "comment" : "Network error: the server response could not be parsed.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "We couldn't read the server's response."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucunun yanıtını okuyamadık."
+          }
+        }
+      }
+    },
+    "error.network.noConnection" : {
+      "comment" : "Network error: the device is offline or the connection timed out.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You appear to be offline. Please check your connection."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çevrimdışı görünüyorsunuz. Lütfen bağlantınızı kontrol edin."
+          }
+        }
+      }
+    },
+    "error.network.requestFailed" : {
+      "comment" : "Network error: the server returned a non-success HTTP status code. The number is the status code.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The server returned an error (status %lld)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu bir hata döndürdü (durum %lld)."
+          }
+        }
+      }
+    },
+    "error.network.transportFailed" : {
+      "comment" : "Network error: a generic transport failure.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A network error occurred. Please check your connection."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir ağ hatası oluştu. Lütfen bağlantınızı kontrol edin."
+          }
+        }
+      }
+    },
+    "error.network.unauthorized" : {
+      "comment" : "Network error: HTTP 401, the API key was rejected.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Authorization failed. Please check your API key."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yetkilendirme başarısız oldu. Lütfen API anahtarınızı kontrol edin."
+          }
+        }
+      }
+    },
+    "error.network.unknown" : {
+      "comment" : "Network error: unknown failure.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "An unknown error occurred."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmeyen bir hata oluştu."
+          }
+        }
+      }
+    },
+    "Go To Cast Detail" : {
+
+    },
+    "Go To Content Detail" : {
+
+    },
+    "Go To MainTabView" : {
+
+    },
+    "Hello, world!" : {
+
+    },
+    "LoginView!" : {
+
+    },
+    "tab.home" : {
+      "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Sayfa"
+          }
+        }
+      }
+    },
+    "tab.library" : {
+      "comment" : "EN: Tab bar item for Favorites, Watchlist, Rated and Lists.\nTR: Favoriler, İzleme Listesi, Puanlananlar ve Listeler için sekme çubuğu öğesi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık"
+          }
+        }
+      }
+    },
+    "tab.search" : {
+      "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ara"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

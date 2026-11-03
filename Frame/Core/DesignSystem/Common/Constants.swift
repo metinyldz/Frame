@@ -11,19 +11,19 @@ enum Constants {
     enum CornerRadius {
         static let segment: CGFloat = 9
         static let poster: CGFloat = 12
-        static let card: CGFloat = 14   // buton, kart
+        static let card: CGFloat = 14
         static let hero: CGFloat = 20
-        static let pill: CGFloat = 9999 // chip, rozet
+        static let pill: CGFloat = 9999
     }
  
     enum Spacing {
-        static let xxs: CGFloat = 4     // ikon–metin
-        static let xs: CGFloat = 8      // kart içi
-        static let sm: CGFloat = 12     // liste aralığı
-        static let md: CGFloat = 16     // iPhone kenar
-        static let lg: CGFloat = 24     // bölüm içi
-        static let xl: CGFloat = 32     // bölümler arası
-        static let xxl: CGFloat = 40    // iPad kenar
+        static let xxs: CGFloat = 4
+        static let xs: CGFloat = 8
+        static let sm: CGFloat = 12
+        static let md: CGFloat = 16
+        static let lg: CGFloat = 24
+        static let xl: CGFloat = 32
+        static let xxl: CGFloat = 40
         static let screenHorizontal: CGFloat = 16
     }
  
