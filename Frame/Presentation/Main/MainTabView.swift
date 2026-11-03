@@ -35,7 +35,7 @@ struct MainTabView: View {
 
                 Tab(MainTab.library.title, image: MainTab.library.icon, value: MainTab.library) {
                     NavigationStack(path: $navigationState.libraryPath) {
-                        LibraryView()
+                        FavoritesView()
                             .navigationDestination(for: Route.self) { route in
                                 factory.make(route: route)
                             }
