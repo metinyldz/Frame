@@ -1,3 +1,4 @@
 *.xcconfig
 Info.plist
 xcuserdata/
+.DS_Store
