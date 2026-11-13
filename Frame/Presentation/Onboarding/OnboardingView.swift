@@ -9,6 +9,12 @@ import SwiftUI
 
 struct OnboardingView: View {
     @Binding var shouldOnboardingAppear: Bool
+    @Environment(\.locale) private var locale
+
+    /// Picks the localized onboarding artwork for the current app language (Turkish → TR, otherwise EN).
+    private var onboardingImageName: String {
+        locale.language.languageCode == .turkish ? "onboardingDiscoverTR" : "onboardingDiscoverEN"
+    }
     
     var body: some View {
         ZStack {
@@ -33,7 +39,6 @@ struct OnboardingView: View {
                 .aspectRatio(contentMode: .fill)
                 .frame(maxWidth: 402)
                 .frame(maxHeight: min(580, screenHeight * 0.5))
-                .clipped()
 
             textContent(alignment: .leading)
                 .padding(.top, Constants.Spacing.lg)
@@ -72,22 +77,23 @@ struct OnboardingView: View {
     // MARK: - Subviews
 
     private var onboardingImage: some View {
-        Image("onboardingDiscoverTR")
+        Image(onboardingImageName)
             .resizable()
+            .accessibilityLabel("onboarding.discover.image.accessibility")
     }
 
     private func textContent(alignment: TextAlignment) -> some View {
         let frameAlignment: Alignment = (alignment == .center) ? .center : .leading
 
         return VStack(spacing: Constants.Spacing.lg) {
-            Text("Bir kare, bin hikâye.")
+            Text("onboarding.discover.title")
                 .font(.system(size: 34))
                 .fontWeight(.bold)
                 .multilineTextAlignment(alignment)
                 .frame(maxWidth: .infinity, alignment: frameAlignment)
                 .foregroundStyle(AppColor.text.textPrimary)
 
-            Text("Film, dizi ve oyuncuların dünyasına tek dokunuşla gir.")
+            Text("onboarding.discover.subtitle")
                 .font(.system(size: 17))
                 .fontWeight(.regular)
                 .multilineTextAlignment(alignment)
@@ -97,9 +103,10 @@ struct OnboardingView: View {
     }
 
     private var continueButton: some View {
-        PrimaryActionButton(title: "Continue", radius: Constants.CornerRadius.card) {
+        PrimaryActionButton(title: "continue", radius: Constants.CornerRadius.card) {
             shouldOnboardingAppear = false
         }
+        .accessibilityHint("onboarding.continue.accessibility.hint")
     }
 }
 

@@ -1,9 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Bir kare, bin hikâye." : {
-
-    },
     "CastDetailView" : {
 
     },
@@ -11,6 +8,7 @@
 
     },
     "continue" : {
+      "comment" : "EN: Primary button label on onboarding.\nTR: Tanıtım ekranındaki ana buton etiketi.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -171,9 +169,6 @@
         }
       }
     },
-    "Film, dizi ve oyuncuların dünyasına tek dokunuşla gir." : {
-
-    },
     "Go To Cast Detail" : {
 
     },
@@ -182,6 +177,78 @@
     },
     "LoginView!" : {
 
+    },
+    "onboarding.continue.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closes the introduction and opens the app."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanıtımı kapatır ve uygulamayı açar."
+          }
+        }
+      }
+    },
+    "onboarding.discover.image.accessibility" : {
+      "comment" : "EN: VoiceOver description of the onboarding artwork.\nTR: Tanıtım görselinin VoiceOver açıklaması.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustration of a film frame surrounded by movie, TV show and cast tags."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etrafında film, dizi ve oyuncu etiketleri bulunan bir film karesi illüstrasyonu."
+          }
+        }
+      }
+    },
+    "onboarding.discover.subtitle" : {
+      "comment" : "EN: Onboarding supporting text below the headline.\nTR: Tanıtım ekranında başlığın altındaki açıklama metni.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step into the world of movies, shows and cast with a single tap."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film, dizi ve oyuncuların dünyasına tek dokunuşla gir."
+          }
+        }
+      }
+    },
+    "onboarding.discover.title" : {
+      "comment" : "EN: Onboarding headline shown under the artwork.\nTR: Tanıtım ekranında görselin altındaki başlık.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One frame, a thousand stories."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kare, bin hikâye."
+          }
+        }
+      }
     },
     "tab.home" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
