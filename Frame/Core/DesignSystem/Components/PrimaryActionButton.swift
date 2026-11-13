@@ -10,12 +10,13 @@ import SwiftUI
 struct PrimaryActionButton: View {
     var title: String
     var radius: CGFloat
-    
+    var action: () -> Void
+
     var body: some View {
         Button {
-            print("Clicked!")
+            action()
         } label: {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 17))
                 .fontWeight(.semibold)
                 .foregroundStyle(AppColor.text.textPrimary)
@@ -23,11 +24,10 @@ struct PrimaryActionButton: View {
                 .frame(height: Constants.Size.buttonHeight)
                 .background(AppColor.accent.accent)
                 .roundedCorners(radius)
-                .padding(.horizontal, Constants.Spacing.lg)
         }
     }
 }
 
 #Preview {
-    PrimaryActionButton(title: "Devam Et", radius: Constants.CornerRadius.card)
+    PrimaryActionButton(title: "continue", radius: Constants.CornerRadius.card) { }
 }

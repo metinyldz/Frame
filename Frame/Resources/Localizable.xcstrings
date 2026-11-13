@@ -1,11 +1,31 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Bir kare, bin hikâye." : {
+
+    },
     "CastDetailView" : {
 
     },
     "ContentDetailView" : {
 
+    },
+    "continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devam Et"
+          }
+        }
+      }
     },
     "error.network.badURL" : {
       "comment" : "Network error: the request URL could not be built.",
@@ -151,19 +171,16 @@
         }
       }
     },
+    "Film, dizi ve oyuncuların dünyasına tek dokunuşla gir." : {
+
+    },
     "Go To Cast Detail" : {
 
     },
     "Go To Content Detail" : {
 
     },
-    "Go To MainTabView" : {
-
-    },
     "LoginView!" : {
-
-    },
-    "OnboardingView" : {
 
     },
     "tab.home" : {
