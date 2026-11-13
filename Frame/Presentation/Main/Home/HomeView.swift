@@ -13,12 +13,14 @@ struct HomeView: View {
     var body: some View {
         VStack {
             Text("tab.home")
-            Button("Go To Content Detail") {
+            Button("home.goToContentDetail.title") {
                 navigationState.navigate(tab: .home, to: .contentDetail)
             }
-            Button("Go To Cast Detail") {
+            .accessibilityHint("home.goToContentDetail.accessibility.hint")
+            Button("home.goToCastDetail.title") {
                 navigationState.navigate(tab: .home, to: .castDetail)
             }
+            .accessibilityHint("home.goToCastDetail.accessibility.hint")
         }
     }
 }

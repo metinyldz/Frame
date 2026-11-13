@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentDetailView: View {
     var body: some View {
-        Text("ContentDetailView")
+        Text("Hello World")
     }
 }
 
