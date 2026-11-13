@@ -15,7 +15,7 @@ struct OnboardingView: View {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("OnboardingView")
             
             Button("Go To MainTabView") {
                 shouldOnboardingAppear = false
