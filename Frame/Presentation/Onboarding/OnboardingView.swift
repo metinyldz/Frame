@@ -38,7 +38,7 @@ struct OnboardingView: View {
             onboardingImage
                 .aspectRatio(contentMode: .fill)
                 .frame(maxWidth: 402)
-                .frame(maxHeight: min(580, screenHeight * 0.5))
+                .frame(height: screenHeight * 0.6)
 
             textContent(alignment: .leading)
                 .padding(.top, Constants.Spacing.lg)
@@ -51,6 +51,9 @@ struct OnboardingView: View {
                 .padding(.bottom, Constants.Spacing.lg)
         }
         .frame(maxWidth: .infinity)
+        .overlay(alignment: .topTrailing) {
+            skipButton
+        }
     }
 
     private var landscapeLayout: some View {
@@ -107,6 +110,23 @@ struct OnboardingView: View {
             shouldOnboardingAppear = false
         }
         .accessibilityHint("onboarding.continue.accessibility.hint")
+    }
+    
+    private var skipButton: some View {
+        Button {
+            shouldOnboardingAppear = false
+        } label: {
+            Text("onboarding.skip.title")
+                .font(.system(size: 15))
+                .fontWeight(.semibold)
+                .foregroundStyle(AppColor.text.textPrimary)
+                .padding(10)
+                .background(.ultraThinMaterial)
+                .clipShape(.capsule)
+                .padding(.top, Constants.Spacing.lg)
+                .padding(.trailing, Constants.Spacing.lg)
+        }
+        .accessibilityHint("onboarding.skip.accessibility.hint")
     }
 }
 

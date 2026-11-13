@@ -250,6 +250,42 @@
         }
       }
     },
+    "onboarding.skip.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the Skip button on onboarding.\nTR: Tanıtım ekranındaki Atla butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skips the introduction and opens the app."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanıtımı atlar ve uygulamayı açar."
+          }
+        }
+      }
+    },
+    "onboarding.skip.title" : {
+      "comment" : "EN: Skip button label on onboarding.\nTR: Tanıtım ekranındaki Atla butonu etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atla"
+          }
+        }
+      }
+    },
     "tab.home" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
       "extractionState" : "manual",
