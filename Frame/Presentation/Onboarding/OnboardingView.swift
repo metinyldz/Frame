@@ -61,8 +61,9 @@ struct OnboardingView: View {
             .scrollTargetBehavior(.paging)
             .frame(maxHeight: scrollContentHeight > 0 ? scrollContentHeight : nil)
             
-            Rectangle() // TODO: page indicator buraya gelecek.
-                .frame(width: 40, height: 15, alignment: .center)
+            Capsule() // TODO: page indicator buraya gelecek.
+                .frame(width: 22, height: 8, alignment: .center)
+                .foregroundStyle(AppColor.accent.accent)
             
             Spacer()
 
