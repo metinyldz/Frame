@@ -11,6 +11,9 @@ struct OnboardingView: View {
     @Binding var shouldOnboardingAppear: Bool
     @Environment(\.locale) private var locale
     @State private var scrollContentHeight: CGFloat = .zero
+    @State private var currentPage: Int? = 0
+    
+    private let pages: Int = 2
     
     /// Picks the localized onboarding artwork for the current app language (Turkish → TR, otherwise EN).
     private var onboardingImageName: String {
@@ -37,17 +40,14 @@ struct OnboardingView: View {
     private func portraitLayout(screenHeight: CGFloat, screenWidth: CGFloat) -> some View {
         VStack(spacing: .zero) {
             ScrollView(.horizontal) {
-                VStack(spacing: .zero) {
-                    onboardingImage
-                        .aspectRatio(contentMode: .fill)
-                        .frame(maxWidth: 402)
-                        .frame(height: screenHeight * 0.6)
-                    
-                    textContent(alignment: .leading)
-                        .padding(.top, Constants.Spacing.lg)
-                        .padding(.horizontal, Constants.Spacing.lg)
+                HStack(spacing: .zero) {
+                    ForEach(0..<pages, id: \.self) { index in
+                        onboardingPage(screenHeight: screenHeight)
+                            .frame(width: screenWidth)
+                            .id(index)
+                    }
                 }
-                .frame(width: screenWidth)
+                .scrollTargetLayout()
                 .onGeometryChange(for: CGFloat.self) { geometry in
                     geometry.size.height
                 } action: { newHeight in
@@ -55,14 +55,18 @@ struct OnboardingView: View {
                 }
 
             }
+            .scrollPosition(id: $currentPage)
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.paging)
             .frame(maxHeight: scrollContentHeight > 0 ? scrollContentHeight : nil)
             
+            Rectangle() // TODO: page indicator buraya gelecek.
+                .frame(width: 40, height: 15, alignment: .center)
+            
             Spacer()
 
-            continueButton
+            continueButton // TODO: 2. sayfada butonun text'i değişmeli.
                 .padding(.horizontal, Constants.Spacing.lg)
                 .padding(.bottom, Constants.Spacing.lg)
         }
@@ -72,6 +76,19 @@ struct OnboardingView: View {
         }
     }
 
+    private func onboardingPage(screenHeight: CGFloat) -> some View {
+        VStack(spacing: .zero) {
+            onboardingImage
+                .aspectRatio(contentMode: .fill)
+                .frame(maxWidth: 402)
+                .frame(height: screenHeight * 0.6)
+            
+            textContent(alignment: .leading)
+                .padding(.top, Constants.Spacing.lg)
+                .padding(.horizontal, Constants.Spacing.lg)
+        }
+    }
+    
     private var landscapeLayout: some View {
         HStack(spacing: .zero) {
             onboardingImage
