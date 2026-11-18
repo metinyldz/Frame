@@ -10,7 +10,8 @@ import SwiftUI
 struct OnboardingView: View {
     @Binding var shouldOnboardingAppear: Bool
     @Environment(\.locale) private var locale
-
+    @State private var scrollContentHeight: CGFloat = .zero
+    
     /// Picks the localized onboarding artwork for the current app language (Turkish → TR, otherwise EN).
     private var onboardingImageName: String {
         locale.language.languageCode == .turkish ? "onboardingDiscoverTR" : "onboardingDiscoverEN"
@@ -25,7 +26,7 @@ struct OnboardingView: View {
                 if geo.size.width > geo.size.height {
                     landscapeLayout
                 } else {
-                    portraitLayout(screenHeight: geo.size.height)
+                    portraitLayout(screenHeight: geo.size.height, screenWidth: geo.size.width)
                 }
             }
         }
@@ -33,17 +34,32 @@ struct OnboardingView: View {
 
     // MARK: - Layouts
 
-    private func portraitLayout(screenHeight: CGFloat) -> some View {
+    private func portraitLayout(screenHeight: CGFloat, screenWidth: CGFloat) -> some View {
         VStack(spacing: .zero) {
-            onboardingImage
-                .aspectRatio(contentMode: .fill)
-                .frame(maxWidth: 402)
-                .frame(height: screenHeight * 0.6)
+            ScrollView(.horizontal) {
+                VStack(spacing: .zero) {
+                    onboardingImage
+                        .aspectRatio(contentMode: .fill)
+                        .frame(maxWidth: 402)
+                        .frame(height: screenHeight * 0.6)
+                    
+                    textContent(alignment: .leading)
+                        .padding(.top, Constants.Spacing.lg)
+                        .padding(.horizontal, Constants.Spacing.lg)
+                }
+                .frame(width: screenWidth)
+                .onGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.size.height
+                } action: { newHeight in
+                    scrollContentHeight = newHeight
+                }
 
-            textContent(alignment: .leading)
-                .padding(.top, Constants.Spacing.lg)
-                .padding(.horizontal, Constants.Spacing.lg)
-
+            }
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .scrollIndicators(.hidden)
+            .scrollTargetBehavior(.paging)
+            .frame(maxHeight: scrollContentHeight > 0 ? scrollContentHeight : nil)
+            
             Spacer()
 
             continueButton
