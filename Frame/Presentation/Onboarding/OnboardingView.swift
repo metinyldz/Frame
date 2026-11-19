@@ -53,40 +53,24 @@ struct OnboardingView: View {
                 } action: { newHeight in
                     scrollContentHeight = newHeight
                 }
-
             }
             .scrollPosition(id: $currentPage)
             .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.paging)
             .frame(maxHeight: scrollContentHeight > 0 ? scrollContentHeight : nil)
-            
-            Capsule() // TODO: page indicator buraya gelecek.
-                .frame(width: 22, height: 8, alignment: .center)
-                .foregroundStyle(AppColor.accent.accent)
-            
+
             Spacer()
 
-            continueButton // TODO: 2. sayfada butonun text'i değişmeli.
-                .padding(.horizontal, Constants.Spacing.lg)
-                .padding(.bottom, Constants.Spacing.lg)
+            continueButton {
+                // TODO: 2. sayfada butonun text'i değişmeli.
+            }
+            .padding(.horizontal, Constants.Spacing.lg)
+            .padding(.bottom, Constants.Spacing.lg)
         }
         .frame(maxWidth: .infinity)
         .overlay(alignment: .topTrailing) {
             skipButton
-        }
-    }
-
-    private func onboardingPage(screenHeight: CGFloat) -> some View {
-        VStack(spacing: .zero) {
-            onboardingImage
-                .aspectRatio(contentMode: .fill)
-                .frame(maxWidth: 402)
-                .frame(height: screenHeight * 0.6)
-            
-            textContent(alignment: .leading)
-                .padding(.top, Constants.Spacing.lg)
-                .padding(.horizontal, Constants.Spacing.lg)
         }
     }
     
@@ -98,13 +82,18 @@ struct OnboardingView: View {
 
             VStack(spacing: .zero) {
                 Spacer()
+                
+                pageIndicator
+                    .padding(Constants.Spacing.sm)
 
                 textContent(alignment: .center)
 
                 Spacer()
 
-                continueButton
-                    .padding(.bottom, Constants.Spacing.lg)
+                continueButton {
+                    // TODO: 2. sayfada butonun text'i değişmeli. "shouldOnboardingAppear = false" ekle 2. sayfaya
+                }
+                .padding(.bottom, Constants.Spacing.lg)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.horizontal, Constants.Spacing.lg)
@@ -112,6 +101,23 @@ struct OnboardingView: View {
     }
 
     // MARK: - Subviews
+    
+    private func onboardingPage(screenHeight: CGFloat) -> some View {
+        VStack(spacing: .zero) {
+            onboardingImage
+                .aspectRatio(contentMode: .fill)
+                .frame(maxWidth: 402)
+                .frame(height: screenHeight * 0.6)
+            Group {
+                pageIndicator
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                textContent(alignment: .leading)
+                    .padding(.top, Constants.Spacing.lg)
+            }
+            .padding(.horizontal, Constants.Spacing.lg)
+        }
+    }
 
     private var onboardingImage: some View {
         Image(onboardingImageName)
@@ -139,9 +145,9 @@ struct OnboardingView: View {
         }
     }
 
-    private var continueButton: some View {
+    private func continueButton(completion: @escaping () -> Void) -> some View {
         PrimaryActionButton(title: "continue", radius: Constants.CornerRadius.card) {
-            shouldOnboardingAppear = false
+            completion()
         }
         .accessibilityHint("onboarding.continue.accessibility.hint")
     }
@@ -161,6 +167,19 @@ struct OnboardingView: View {
                 .padding(.trailing, Constants.Spacing.lg)
         }
         .accessibilityHint("onboarding.skip.accessibility.hint")
+    }
+
+    private var pageIndicator: some View {
+        // TODO: page indicator buraya gelecek.
+        HStack(spacing: Constants.Spacing.xxs) {
+            Capsule()
+                .frame(width: 22, height: 8)
+                .foregroundStyle(AppColor.accent.accent)
+
+            Capsule()
+                .frame(width: 8, height: 8)
+                .foregroundStyle(AppColor.text.textSecondary.opacity(0.35))
+        }
     }
 }
 
