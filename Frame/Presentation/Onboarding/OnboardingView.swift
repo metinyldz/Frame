@@ -20,10 +20,6 @@ struct OnboardingView: View {
         return min(max(index, .zero), max(pages.count - 1, .zero))
     }
 
-    private var activePage: OnboardingPageItem {
-        pages[activePageIndex]
-    }
-
     private var isLastPage: Bool {
         activePageIndex >= pages.count - 1
     }
@@ -33,11 +29,20 @@ struct OnboardingView: View {
     var body: some View {
         GeometryReader { geometry in
             if geometry.size.width > geometry.size.height {
-                landscapeLayout
+                landscapeLayout(size: geometry.size)
             } else {
                 portraitLayout(size: geometry.size)
             }
         }
+        .overlay(alignment: .topTrailing) {
+            if !isLastPage {
+                OnboardingSkipButton(action: dismissOnboarding)
+                    .padding(.top, Constants.Spacing.lg)
+                    .padding(.trailing, Constants.Spacing.lg)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut, value: isLastPage)
         .background(
             AppColor.backgrounds.background
                 .ignoresSafeArea()
@@ -64,52 +69,62 @@ struct OnboardingView: View {
             .padding(.bottom, Constants.Spacing.lg)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .topTrailing) {
-            if !isLastPage {
-                OnboardingSkipButton(action: dismissOnboarding)
-                    .padding(.top, Constants.Spacing.lg)
-                    .padding(.trailing, Constants.Spacing.lg)
-                    .transition(.opacity)
-            }
-        }
-        .animation(.easeInOut, value: isLastPage)
     }
 
-    private var landscapeLayout: some View {
-        HStack(spacing: .zero) {
-            OnboardingImageView(
-                englishImage: activePage.englishImage,
-                turkishImage: activePage.turkishImage,
-                accessibilityLabel: activePage.imageAccessibilityLabel,
-                contentMode: .fit
-            )
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    private func landscapeLayout(size: CGSize) -> some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: .zero) {
+                ForEach(pages) { page in
+                    HStack(spacing: .zero) {
+                        OnboardingImageView(
+                            englishImage: page.englishImage,
+                            turkishImage: page.turkishImage,
+                            accessibilityLabel: page.imageAccessibilityLabel,
+                            contentMode: .fit
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            VStack(spacing: .zero) {
-                Spacer(minLength: .zero)
+                        VStack(spacing: .zero) {
+                            Spacer(minLength: .zero)
 
-                OnboardingPageIndicatorView(
-                    pageCount: pages.count,
-                    currentPage: currentPage
-                )
-                .padding(Constants.Spacing.sm)
+                            OnboardingPageIndicatorView(
+                                pageCount: pages.count,
+                                currentPage: currentPage
+                            )
+                            .padding(Constants.Spacing.sm)
 
-                OnboardingTextContentView(
-                    title: activePage.title,
-                    subtitle: activePage.subtitle,
-                    alignment: .center
-                )
+                            OnboardingTextContentView(
+                                title: page.title,
+                                subtitle: page.subtitle,
+                                alignment: .center
+                            )
 
-                Spacer(minLength: .zero)
+                            Spacer(minLength: .zero)
 
-                OnboardingContinueButton(
-                    isLastPage: isLastPage,
-                    action: handleContinueTap
-                )
-                .padding(.bottom, Constants.Spacing.lg)
+                            Color.clear
+                                .frame(height: Constants.Size.buttonHeight + Constants.Spacing.lg)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .padding(.horizontal, Constants.Spacing.lg)
+                    }
+                    .frame(width: size.width, height: size.height)
+                    .id(page.id)
+                }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .scrollTargetLayout()
+        }
+        .scrollPosition(id: $currentPage)
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .scrollIndicators(.hidden)
+        .scrollTargetBehavior(.paging)
+        .overlay(alignment: .bottomTrailing) {
+            OnboardingContinueButton(
+                isLastPage: isLastPage,
+                action: handleContinueTap
+            )
             .padding(.horizontal, Constants.Spacing.lg)
+            .padding(.bottom, Constants.Spacing.lg)
+            .frame(width: size.width / 2)
         }
     }
 
