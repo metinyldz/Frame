@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct OnboardingCarouselView: View {
-    let size: CGSize
+    let pageWidth: CGFloat
+    let imageHeight: CGFloat
     let pages: [OnboardingPageItem]
     @Binding var currentPage: Int?
 
@@ -20,11 +21,9 @@ struct OnboardingCarouselView: View {
                 ForEach(pages) { page in
                     OnboardingPageView(
                         page: page,
-                        screenHeight: size.height,
-                        pageCount: pages.count,
-                        currentPage: currentPage
+                        imageHeight: imageHeight
                     )
-                    .frame(width: size.width)
+                    .frame(width: pageWidth)
                     .id(page.id)
                 }
             }
@@ -46,10 +45,8 @@ struct OnboardingCarouselView: View {
 
 #Preview {
     OnboardingCarouselView(
-        size: CGSize(
-            width: Constants.Size.screenWidth,
-            height: Constants.Size.screenHeight
-        ),
+        pageWidth: Constants.Size.screenWidth,
+        imageHeight: Constants.Size.screenHeight * 0.6,
         pages: OnboardingPageItem.defaultPages,
         currentPage: .constant(0)
     )

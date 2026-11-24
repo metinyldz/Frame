@@ -10,13 +10,11 @@ import SwiftUI
 struct OnboardingPageView: View {
     private enum Layout {
         static let maxImageWidth: CGFloat = Constants.Size.screenWidth
-        static let imageHeightRatio: CGFloat = 0.6
+        static let textTopSpacing: CGFloat = OnboardingPageIndicatorView.height + Constants.Spacing.lg
     }
 
     let page: OnboardingPageItem
-    let screenHeight: CGFloat
-    let pageCount: Int
-    let currentPage: Int?
+    let imageHeight: CGFloat
 
     var body: some View {
         VStack(spacing: .zero) {
@@ -27,21 +25,14 @@ struct OnboardingPageView: View {
                 contentMode: .fill
             )
             .frame(maxWidth: Layout.maxImageWidth)
-            .frame(height: screenHeight * Layout.imageHeightRatio)
+            .frame(height: imageHeight)
 
-            VStack(alignment: .leading, spacing: Constants.Spacing.lg) {
-                OnboardingPageIndicatorView(
-                    pageCount: pageCount,
-                    currentPage: currentPage
-                )
-
-                OnboardingTextContentView(
-                    title: page.title,
-                    subtitle: page.subtitle,
-                    alignment: .leading
-                )
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            OnboardingTextContentView(
+                title: page.title,
+                subtitle: page.subtitle,
+                alignment: .leading
+            )
+            .padding(.top, Layout.textTopSpacing)
             .padding(.horizontal, Constants.Spacing.lg)
         }
     }
@@ -50,9 +41,7 @@ struct OnboardingPageView: View {
 #Preview {
     OnboardingPageView(
         page: OnboardingPageItem.defaultPages[0],
-        screenHeight: Constants.Size.screenHeight,
-        pageCount: OnboardingPageItem.defaultPages.count,
-        currentPage: 0
+        imageHeight: Constants.Size.screenHeight * 0.6
     )
     .background(AppColor.backgrounds.background)
 }

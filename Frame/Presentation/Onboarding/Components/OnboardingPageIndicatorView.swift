@@ -8,24 +8,25 @@
 import SwiftUI
 
 struct OnboardingPageIndicatorView: View {
+    static let height: CGFloat = 8
+
     private enum Layout {
         static let activeWidth: CGFloat = 22
-        static let indicatorSize: CGFloat = 8
         static let inactiveOpacity: Double = 0.35
     }
 
     let pageCount: Int
-    let currentPage: Int?
+    let currentPage: Int
 
     var body: some View {
         HStack(spacing: Constants.Spacing.xxs) {
             ForEach(0..<pageCount, id: \.self) { index in
-                let isSelected = (currentPage ?? .zero) == index
+                let isSelected = currentPage == index
 
                 Capsule()
                     .frame(
-                        width: isSelected ? Layout.activeWidth : Layout.indicatorSize,
-                        height: Layout.indicatorSize
+                        width: isSelected ? Layout.activeWidth : Self.height,
+                        height: Self.height
                     )
                     .foregroundStyle(
                         isSelected

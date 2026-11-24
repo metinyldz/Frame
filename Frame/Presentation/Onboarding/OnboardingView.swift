@@ -8,10 +8,20 @@
 import SwiftUI
 
 struct OnboardingView: View {
+    private enum Layout {
+        static let portraitImageHeightRatio: CGFloat = 0.6
+        static let landscapeIndicatorPadding: CGFloat = Constants.Spacing.sm
+        static let landscapeIndicatorReservedHeight: CGFloat =
+            OnboardingPageIndicatorView.height + (landscapeIndicatorPadding * 2)
+        static let landscapeButtonReservedHeight: CGFloat =
+            Constants.Size.buttonHeight + Constants.Spacing.lg
+    }
+
     // MARK: - Properties
 
     @Binding var shouldOnboardingAppear: Bool
     @State private var currentPage: Int? = 0
+    @State private var landscapeMaxTextHeight: CGFloat = .zero
 
     private let pages: [OnboardingPageItem] = OnboardingPageItem.defaultPages
 
@@ -52,12 +62,24 @@ struct OnboardingView: View {
     // MARK: - Layouts
 
     private func portraitLayout(size: CGSize) -> some View {
-        VStack(spacing: .zero) {
+        let imageHeight = size.height * Layout.portraitImageHeightRatio
+
+        return VStack(spacing: .zero) {
             OnboardingCarouselView(
-                size: size,
+                pageWidth: size.width,
+                imageHeight: imageHeight,
                 pages: pages,
                 currentPage: $currentPage
             )
+            .overlay(alignment: .topLeading) {
+                OnboardingPageIndicatorView(
+                    pageCount: pages.count,
+                    currentPage: activePageIndex
+                )
+                .padding(.top, imageHeight)
+                .padding(.leading, Constants.Spacing.lg)
+                .allowsHitTesting(false)
+            }
 
             Spacer(minLength: .zero)
 
@@ -72,51 +94,36 @@ struct OnboardingView: View {
     }
 
     private func landscapeLayout(size: CGSize) -> some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: .zero) {
-                ForEach(pages) { page in
-                    HStack(spacing: .zero) {
-                        OnboardingImageView(
-                            englishImage: page.englishImage,
-                            turkishImage: page.turkishImage,
-                            accessibilityLabel: page.imageAccessibilityLabel,
-                            contentMode: .fit
-                        )
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        OnboardingLandscapeCarouselView(
+            size: size,
+            indicatorReservedHeight: Layout.landscapeIndicatorReservedHeight,
+            buttonReservedHeight: Layout.landscapeButtonReservedHeight,
+            pages: pages,
+            currentPage: $currentPage,
+            maxTextHeight: $landscapeMaxTextHeight
+        )
+        .overlay(alignment: .trailing) {
+            VStack(spacing: .zero) {
+                Spacer(minLength: .zero)
 
-                        VStack(spacing: .zero) {
-                            Spacer(minLength: .zero)
+                OnboardingPageIndicatorView(
+                    pageCount: pages.count,
+                    currentPage: activePageIndex
+                )
+                .padding(Layout.landscapeIndicatorPadding)
 
-                            OnboardingPageIndicatorView(
-                                pageCount: pages.count,
-                                currentPage: currentPage
-                            )
-                            .padding(Constants.Spacing.sm)
+                Color.clear
+                    .frame(height: landscapeMaxTextHeight)
 
-                            OnboardingTextContentView(
-                                title: page.title,
-                                subtitle: page.subtitle,
-                                alignment: .center
-                            )
+                Spacer(minLength: .zero)
 
-                            Spacer(minLength: .zero)
-
-                            Color.clear
-                                .frame(height: Constants.Size.buttonHeight + Constants.Spacing.lg)
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding(.horizontal, Constants.Spacing.lg)
-                    }
-                    .frame(width: size.width, height: size.height)
-                    .id(page.id)
-                }
+                Color.clear
+                    .frame(height: Layout.landscapeButtonReservedHeight)
             }
-            .scrollTargetLayout()
+            .padding(.horizontal, Constants.Spacing.lg)
+            .frame(width: size.width / 2, height: size.height)
+            .allowsHitTesting(false)
         }
-        .scrollPosition(id: $currentPage)
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-        .scrollIndicators(.hidden)
-        .scrollTargetBehavior(.paging)
         .overlay(alignment: .bottomTrailing) {
             OnboardingContinueButton(
                 isLastPage: isLastPage,
