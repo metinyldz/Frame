@@ -18,7 +18,6 @@ struct OnboardingPageIndicatorView: View {
     let currentPage: Int?
 
     var body: some View {
-        // TODO: page indicator buraya gelecek. - Onboarding
         HStack(spacing: Constants.Spacing.xxs) {
             ForEach(0..<pageCount, id: \.self) { index in
                 let isSelected = (currentPage ?? .zero) == index

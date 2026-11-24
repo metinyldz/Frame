@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct OnboardingTextContentView: View {
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     let alignment: TextAlignment
 
     private var isCentered: Bool {
@@ -19,20 +21,25 @@ struct OnboardingTextContentView: View {
             alignment: isCentered ? .center : .leading,
             spacing: Constants.Spacing.lg
         ) {
-            Text("onboarding.discover.title")
+            Text(title)
                 .font(AppFont.largeTitle.font)
 
-            Text("onboarding.discover.subtitle")
+            Text(subtitle)
                 .font(AppFont.body.font)
         }
         .multilineTextAlignment(alignment)
         .foregroundStyle(AppColor.text.textPrimary)
+        .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
     }
 }
 
 #Preview {
-    OnboardingTextContentView(alignment: .leading)
-        .padding()
-        .background(AppColor.backgrounds.background)
+    OnboardingTextContentView(
+        title: "onboarding.discover.title",
+        subtitle: "onboarding.discover.subtitle",
+        alignment: .leading
+    )
+    .padding()
+    .background(AppColor.backgrounds.background)
 }

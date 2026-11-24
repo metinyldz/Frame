@@ -8,16 +8,25 @@
 import SwiftUI
 
 struct OnboardingView: View {
-    // MARK: - Constants
-
-    private enum Layout {
-        static let pageCount: Int = 2
-    }
-
     // MARK: - Properties
 
     @Binding var shouldOnboardingAppear: Bool
     @State private var currentPage: Int? = 0
+
+    private let pages: [OnboardingPageItem] = OnboardingPageItem.defaultPages
+
+    private var activePageIndex: Int {
+        let index = currentPage ?? .zero
+        return min(max(index, .zero), max(pages.count - 1, .zero))
+    }
+
+    private var activePage: OnboardingPageItem {
+        pages[activePageIndex]
+    }
+
+    private var isLastPage: Bool {
+        activePageIndex >= pages.count - 1
+    }
 
     // MARK: - Body
 
@@ -41,44 +50,63 @@ struct OnboardingView: View {
         VStack(spacing: .zero) {
             OnboardingCarouselView(
                 size: size,
-                pageCount: Layout.pageCount,
+                pages: pages,
                 currentPage: $currentPage
             )
 
             Spacer(minLength: .zero)
 
-            OnboardingContinueButton(action: handleContinueTap)
-                .padding(.horizontal, Constants.Spacing.lg)
-                .padding(.bottom, Constants.Spacing.lg)
+            OnboardingContinueButton(
+                isLastPage: isLastPage,
+                action: handleContinueTap
+            )
+            .padding(.horizontal, Constants.Spacing.lg)
+            .padding(.bottom, Constants.Spacing.lg)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .topTrailing) {
-            OnboardingSkipButton(action: dismissOnboarding)
-                .padding(.top, Constants.Spacing.lg)
-                .padding(.trailing, Constants.Spacing.lg)
+            if !isLastPage {
+                OnboardingSkipButton(action: dismissOnboarding)
+                    .padding(.top, Constants.Spacing.lg)
+                    .padding(.trailing, Constants.Spacing.lg)
+                    .transition(.opacity)
+            }
         }
+        .animation(.easeInOut, value: isLastPage)
     }
 
     private var landscapeLayout: some View {
         HStack(spacing: .zero) {
-            OnboardingImageView(contentMode: .fit)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            OnboardingImageView(
+                englishImage: activePage.englishImage,
+                turkishImage: activePage.turkishImage,
+                accessibilityLabel: activePage.imageAccessibilityLabel,
+                contentMode: .fit
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             VStack(spacing: .zero) {
                 Spacer(minLength: .zero)
 
                 OnboardingPageIndicatorView(
-                    pageCount: Layout.pageCount,
+                    pageCount: pages.count,
                     currentPage: currentPage
                 )
                 .padding(Constants.Spacing.sm)
 
-                OnboardingTextContentView(alignment: .center)
+                OnboardingTextContentView(
+                    title: activePage.title,
+                    subtitle: activePage.subtitle,
+                    alignment: .center
+                )
 
                 Spacer(minLength: .zero)
 
-                OnboardingContinueButton(action: handleContinueTap)
-                    .padding(.bottom, Constants.Spacing.lg)
+                OnboardingContinueButton(
+                    isLastPage: isLastPage,
+                    action: handleContinueTap
+                )
+                .padding(.bottom, Constants.Spacing.lg)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.horizontal, Constants.Spacing.lg)
@@ -88,7 +116,14 @@ struct OnboardingView: View {
     // MARK: - Actions
 
     private func handleContinueTap() {
-        // TODO: 2. sayfada butonun text'i değişmeli. "shouldOnboardingAppear = false" ekle 2. sayfaya
+        guard !isLastPage else {
+            dismissOnboarding()
+            return
+        }
+
+        withAnimation(.easeInOut) {
+            currentPage = activePageIndex + 1
+        }
     }
 
     private func dismissOnboarding() {

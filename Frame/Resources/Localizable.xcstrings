@@ -310,6 +310,60 @@
         }
       }
     },
+    "onboarding.favorites.image.accessibility" : {
+      "comment" : "EN: VoiceOver description of the second onboarding page artwork.\nTR: İkinci tanıtım sayfası görselinin VoiceOver açıklaması.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustration of favorite movie and TV show cards saved to a personal collection."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişisel koleksiyona kaydedilmiş favori film ve dizi kartları illüstrasyonu."
+          }
+        }
+      }
+    },
+    "onboarding.favorites.subtitle" : {
+      "comment" : "EN: Second onboarding page supporting text below the headline.\nTR: İkinci tanıtım sayfasında başlığın altındaki açıklama metni.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the movies and shows you love, build your watchlist and pick up right where you left off."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sevdiğin film ve dizileri kaydet, izleme listeni oluştur ve kaldığın yerden devam et."
+          }
+        }
+      }
+    },
+    "onboarding.favorites.title" : {
+      "comment" : "EN: Second onboarding page headline about saving favorites and lists.\nTR: Favorileri ve listeleri kaydetmeyi anlatan ikinci tanıtım sayfası başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorites, always with you."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerin her an yanında."
+          }
+        }
+      }
+    },
     "onboarding.skip.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Skip button on onboarding.\nTR: Tanıtım ekranındaki Atla butonu için VoiceOver ipucu.",
       "extractionState" : "manual",
@@ -342,6 +396,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atla"
+          }
+        }
+      }
+    },
+    "onboarding.startExploring.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the Start Exploring button on onboarding.\nTR: Tanıtım ekranındaki Keşfetmeye Başla butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completes the introduction and opens the app to start exploring."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanıtımı tamamlar ve keşfetmeye başlamak için uygulamayı açar."
+          }
+        }
+      }
+    },
+    "onboarding.startExploring.title" : {
+      "comment" : "EN: Primary button label on the final onboarding page.\nTR: Tanıtım ekranının son sayfasındaki Keşfetmeye Başla butonu etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Exploring"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keşfetmeye Başla"
           }
         }
       }

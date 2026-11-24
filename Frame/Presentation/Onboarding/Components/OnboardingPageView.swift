@@ -13,15 +13,21 @@ struct OnboardingPageView: View {
         static let imageHeightRatio: CGFloat = 0.6
     }
 
+    let page: OnboardingPageItem
     let screenHeight: CGFloat
     let pageCount: Int
     let currentPage: Int?
 
     var body: some View {
         VStack(spacing: .zero) {
-            OnboardingImageView(contentMode: .fill)
-                .frame(maxWidth: Layout.maxImageWidth)
-                .frame(height: screenHeight * Layout.imageHeightRatio)
+            OnboardingImageView(
+                englishImage: page.englishImage,
+                turkishImage: page.turkishImage,
+                accessibilityLabel: page.imageAccessibilityLabel,
+                contentMode: .fill
+            )
+            .frame(maxWidth: Layout.maxImageWidth)
+            .frame(height: screenHeight * Layout.imageHeightRatio)
 
             VStack(alignment: .leading, spacing: Constants.Spacing.lg) {
                 OnboardingPageIndicatorView(
@@ -29,7 +35,11 @@ struct OnboardingPageView: View {
                     currentPage: currentPage
                 )
 
-                OnboardingTextContentView(alignment: .leading)
+                OnboardingTextContentView(
+                    title: page.title,
+                    subtitle: page.subtitle,
+                    alignment: .leading
+                )
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Constants.Spacing.lg)
@@ -39,8 +49,9 @@ struct OnboardingPageView: View {
 
 #Preview {
     OnboardingPageView(
+        page: OnboardingPageItem.defaultPages[0],
         screenHeight: Constants.Size.screenHeight,
-        pageCount: 2,
+        pageCount: OnboardingPageItem.defaultPages.count,
         currentPage: 0
     )
     .background(AppColor.backgrounds.background)

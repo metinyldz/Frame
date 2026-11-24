@@ -9,22 +9,23 @@ import SwiftUI
 
 struct OnboardingCarouselView: View {
     let size: CGSize
-    let pageCount: Int
+    let pages: [OnboardingPageItem]
     @Binding var currentPage: Int?
 
     @State private var scrollContentHeight: CGFloat = .zero
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: .zero) {
-                ForEach(0..<pageCount, id: \.self) { index in
+            HStack(alignment: .top, spacing: .zero) {
+                ForEach(pages) { page in
                     OnboardingPageView(
+                        page: page,
                         screenHeight: size.height,
-                        pageCount: pageCount,
+                        pageCount: pages.count,
                         currentPage: currentPage
                     )
                     .frame(width: size.width)
-                    .id(index)
+                    .id(page.id)
                 }
             }
             .scrollTargetLayout()
@@ -49,7 +50,7 @@ struct OnboardingCarouselView: View {
             width: Constants.Size.screenWidth,
             height: Constants.Size.screenHeight
         ),
-        pageCount: 2,
+        pages: OnboardingPageItem.defaultPages,
         currentPage: .constant(0)
     )
     .background(AppColor.backgrounds.background)
