@@ -489,6 +489,24 @@
           }
         }
       }
+    },
+    "tab.undecided" : {
+      "comment" : "EN: Tab bar item for users who cannot decide what to watch.\nTR: Ne izleyeceğine karar veremeyen kullanıcılar için sekme çubuğu öğesi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undecided"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kararsızım"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

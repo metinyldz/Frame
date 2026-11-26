@@ -11,6 +11,7 @@ enum MainTab { //: CaseIterable, Identifiable
     case home
     case search
     case library
+    case undecided
 
 //    var id: Self { self }
 
@@ -19,15 +20,30 @@ enum MainTab { //: CaseIterable, Identifiable
         case .home: "tab.home"
         case .search: "tab.search"
         case .library: "tab.library"
+        case .undecided: "tab.undecided"
         }
     }
 
     var icon: String {
         switch self {
-        case .home: "homeTab"
-        case .search: "searchTab"
-        case .library: "libraryTab"
+        case .home: "iconPlayRectangle"
+        case .search: "iconMagnifyingglass"
+        case .library: "iconHeart"
+        case .undecided: "iconDice"
         }
+    }
+
+    var selectedIcon: String {
+        switch self {
+        case .home: "iconPlayRectangleFill"
+        case .search: "iconMagnifyingglassFill"
+        case .library: "iconHeartFill"
+        case .undecided: "iconDiceFill"
+        }
+    }
+
+    func icon(isSelected: Bool) -> String {
+        isSelected ? selectedIcon : icon
     }
 }
 
@@ -39,12 +55,14 @@ class NavigationState {
     var homePath = NavigationPath()
     var searchPath = NavigationPath()
     var libraryPath = NavigationPath()
+    var undecidedPath = NavigationPath()
 
     var isTabBarHidden: Bool {
         switch selectedTab {
         case .home: !homePath.isEmpty
         case .search: !searchPath.isEmpty
         case .library: !libraryPath.isEmpty
+        case .undecided: !undecidedPath.isEmpty
         }
     }
 
@@ -53,6 +71,7 @@ class NavigationState {
         case .home: \.homePath
         case .search: \.searchPath
         case .library: \.libraryPath
+        case .undecided: \.undecidedPath
         }
     }
 

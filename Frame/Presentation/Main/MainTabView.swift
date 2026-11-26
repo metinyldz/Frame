@@ -15,7 +15,11 @@ struct MainTabView: View {
         if #available(iOS 18.0, *) {
             @Bindable var navigationState = navigationState
             TabView(selection: $navigationState.selectedTab) {
-                Tab(MainTab.home.title, image: MainTab.home.icon, value: MainTab.home) {
+                Tab(
+                    MainTab.home.title,
+                    image: MainTab.home.icon(isSelected: navigationState.selectedTab == .home),
+                    value: MainTab.home
+                ) {
                     NavigationStack(path: $navigationState.homePath) {
                         HomeView()
                             .navigationDestination(for: Route.self) { route in
@@ -24,7 +28,11 @@ struct MainTabView: View {
                     }
                 }
 
-                Tab(MainTab.search.title, image: MainTab.search.icon, value: MainTab.search) {
+                Tab(
+                    MainTab.search.title,
+                    image: MainTab.search.icon(isSelected: navigationState.selectedTab == .search),
+                    value: MainTab.search
+                ) {
                     NavigationStack(path: $navigationState.searchPath) {
                         SearchView()
                             .navigationDestination(for: Route.self) { route in
@@ -33,9 +41,26 @@ struct MainTabView: View {
                     }
                 }
 
-                Tab(MainTab.library.title, image: MainTab.library.icon, value: MainTab.library) {
+                Tab(
+                    MainTab.library.title,
+                    image: MainTab.library.icon(isSelected: navigationState.selectedTab == .library),
+                    value: MainTab.library
+                ) {
                     NavigationStack(path: $navigationState.libraryPath) {
-                        FavoritesView()
+                        LibraryView()
+                            .navigationDestination(for: Route.self) { route in
+                                factory.make(route: route)
+                            }
+                    }
+                }
+
+                Tab(
+                    MainTab.undecided.title,
+                    image: MainTab.undecided.icon(isSelected: navigationState.selectedTab == .undecided),
+                    value: MainTab.undecided
+                ) {
+                    NavigationStack(path: $navigationState.undecidedPath) {
+                        UndecidedView()
                             .navigationDestination(for: Route.self) { route in
                                 factory.make(route: route)
                             }
@@ -43,6 +68,7 @@ struct MainTabView: View {
                 }
             }
             .tabBarFade(isHidden: navigationState.isTabBarHidden)
+            .tint(AppColor.accent.accentInk)
         } else {
             // Fallback on earlier versions
             Color.red
