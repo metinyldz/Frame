@@ -8,32 +8,47 @@
 import SwiftUI
 
 enum AppIcon {
-    static let playRectangle = Image(.iconPlayRectangle)
-    static let playRectangleFill = Image(.iconPlayRectangleFill)
-    static let magnifyingglass = Image(.iconMagnifyingglass)
-    static let heart = Image(.iconHeart)
-    static let heartFill = Image(.iconHeartFill)
-    static let dice = Image(.iconDice)
-    static let diceFill = Image(.iconDiceFill)
-    static let starFill = Image(.iconStarFill)
-    static let chevronRight = Image(.iconChevronRight)
-    static let chevronLeft = Image(.iconChevronLeft)
-    static let xmark = Image(.iconXmark)
-    static let film = Image(.iconFilm)
-    static let tv = Image(.iconTv)
-    static let person = Image(.iconPerson)
-    static let sparkles = Image(.iconSparkles)
-    static let bolt = Image(.iconBolt)
-    static let cup = Image(.iconCup)
-    static let moon = Image(.iconMoon)
-    static let faceSmiling = Image(.iconFaceSmiling)
-    static let shuffle = Image(.iconShuffle)
-    static let arrowClockwise = Image(.iconArrowClockwise)
-    static let wifiSlash = Image(.iconWifiSlash)
-    static let calendar = Image(.iconCalendar)
-    static let mappin = Image(.iconMappin)
-    static let sidebarLeft = Image(.iconSidebarLeft)
-    static let clock = Image(.iconClock)
-    static let checkmark = Image(.iconCheckmark)
-    static let photo = Image(.iconPhoto)
+    enum icons {
+        static let arrowClockwise = Image(.iconArrowClockwise)
+        static let bolt = Image(.iconBolt)
+        static let calendar = Image(.iconCalendar)
+        static let checkmark = Image(.iconCheckmark)
+        static let chevronLeft = Image(.iconChevronLeft)
+        static let chevronRight = Image(.iconChevronRight)
+        static let clock = Image(.iconClock)
+        static let cup = Image(.iconCup)
+        static let faceSmiling = Image(.iconFaceSmiling)
+        static let film = Image(.iconFilm)
+        static let mappin = Image(.iconMappin)
+        static let moon = Image(.iconMoon)
+        static let person = Image(.iconPerson)
+        static let photo = Image(.iconPhoto)
+        static let shuffle = Image(.iconShuffle)
+        static let sidebarLeft = Image(.iconSidebarLeft)
+        static let sparkles = Image(.iconSparkles)
+        static let starFill = Image(.iconStarFill)
+        static let tv = Image(.iconTv)
+        static let wifiSlash = Image(.iconWifiSlash)
+        static let xmark = Image(.iconXmark)
+    }
+
+    enum mainTab {
+        enum tabIcons {
+            static let dice = Image(.iconDice)
+            static let diceFill = Image(.iconDiceFill)
+            static let heart = Image(.iconHeart)
+            static let heartFill = Image(.iconHeartFill)
+            static let magnifyingglass = Image(.iconMagnifyingglass)
+            static let magnifyingglassFill = Image(.iconMagnifyingglassFill)
+            static let playRectangle = Image(.iconPlayRectangle)
+            static let playRectangleFill = Image(.iconPlayRectangleFill)
+        }
+    }
+
+    enum onboarding {
+        static let discoverEN = Image(.onboardingDiscoverEN)
+        static let discoverTR = Image(.onboardingDiscoverTR)
+        static let favoritesHeroEN = Image(.onboardingFavoritesHeroEN)
+        static let favoritesHeroTR = Image(.onboardingFavoritesHeroTR)
+    }
 }
