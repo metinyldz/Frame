@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CastDetailView: View {
     var body: some View {
-        Text("Hello World")
+        Text("home.goToCastDetail.title")
     }
 }
 
