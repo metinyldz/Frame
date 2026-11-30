@@ -21,7 +21,7 @@ struct MainTabView: View {
                     value: MainTab.home
                 ) {
                     NavigationStack(path: $navigationState.homePath) {
-                        HomeView()
+                        ExploreView()
                             .navigationDestination(for: Route.self) { route in
                                 factory.make(route: route)
                             }

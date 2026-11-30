@@ -1,5 +1,5 @@
 //
-//  HomeView.swift
+//  ExploreView.swift
 //  Frame
 //
 //  Created by Metin Yıldız on 3.11.2026.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct HomeView: View {
+struct ExploreView: View {
     @Environment(NavigationState.self) private var navigationState
 
     var body: some View {
@@ -26,6 +26,6 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView()
+    ExploreView()
         .environment(NavigationState())
 }
