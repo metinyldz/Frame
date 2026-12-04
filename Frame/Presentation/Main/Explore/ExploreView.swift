@@ -10,6 +10,7 @@ import SwiftUI
 struct ExploreView: View {
     private enum Layout {
         static let brandIconSize: CGFloat = 22
+        static let brandIconCornerRadius: CGFloat = 5
         static let titleTopSpacing: CGFloat = 26
         static let seeAllSpacing: CGFloat = 2
         static let seeAllIconSize: CGFloat = 10
@@ -18,23 +19,32 @@ struct ExploreView: View {
     }
 
     var body: some View {
-        VStack(spacing: .zero) {
-            infoHeader
-                .padding(.top, Constants.Spacing.md)
-                .padding(.horizontal, Constants.Spacing.screenHorizontal)
+        ZStack {
+            Color.white.ignoresSafeArea()
             
-            trendingThisWeek
-                .padding(.top, Constants.Spacing.lg)
-            
-            Spacer()
+            VStack(spacing: .zero) {
+                ScrollView(showsIndicators: false) {
+                    infoHeader
+                        .padding(.top, Constants.Spacing.md)
+                        .padding(.horizontal, Constants.Spacing.screenHorizontal)
+                    
+                    trendingThisWeek
+                        .padding(.top, Constants.Spacing.lg)
+                    
+                    Spacer()
+                }
+            }
         }
     }
     
     private var infoHeader: some View {
         VStack(spacing: .zero) {
-            HStack(spacing: .zero) {
-                Rectangle() // TODO: Add app icon
+            HStack(spacing: Constants.Spacing.xs) {
+                AppIcon.appIcon
+                    .resizable()
+                    .scaledToFit()
                     .frame(width: Layout.brandIconSize, height: Layout.brandIconSize)
+                    .clipShape(RoundedRectangle(cornerRadius: Layout.brandIconCornerRadius, style: .continuous))
                     .accessibilityHidden(true)
                 
                 Text(verbatim: "FRAME")

@@ -8,7 +8,7 @@
 import SwiftUI
 
 enum AppIcon {
-    static let appIcon = Image("AppIcon")
+    static let appIcon = Image(.appLogo)
 
     enum icons {
         static let arrowClockwise = Image(.iconArrowClockwise)

@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "2025" : {
+
+    },
     "continue" : {
       "comment" : "EN: Primary button label on onboarding.\nTR: Tanıtım ekranındaki ana buton etiketi.",
       "extractionState" : "manual",
@@ -507,6 +510,9 @@
           }
         }
       }
+    },
+    "Son Fener" : {
+
     },
     "tab.home" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
