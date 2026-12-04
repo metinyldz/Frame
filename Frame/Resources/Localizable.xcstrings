@@ -19,6 +19,9 @@
         }
       }
     },
+    "Deniz Arslan" : {
+
+    },
     "error.network.badURL" : {
       "comment" : "Network error: the request URL could not be built.",
       "extractionState" : "extracted_with_value",
@@ -195,6 +198,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vizyondakiler"
+          }
+        }
+      }
+    },
+    "explore.popularActors.title" : {
+      "comment" : "EN: Section header title for popular actors on the Explore screen.\nTR: Keşfet ekranındaki popüler oyuncular bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular Actors"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler Oyuncular"
           }
         }
       }
@@ -453,6 +474,9 @@
           }
         }
       }
+    },
+    "Kum Saati, ..." : {
+
     },
     "onboarding.continue.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",

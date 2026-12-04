@@ -35,6 +35,10 @@ enum AppIcon {
     }
 
     enum mainTab {
+        enum explore {
+            static let personPlaceholder = Image(.personPlaceholder)
+        }
+
         enum tabIcons {
             static let dice = Image(.iconDice)
             static let diceFill = Image(.iconDiceFill)

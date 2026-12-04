@@ -14,9 +14,24 @@ private enum Layout {
 
 struct ExploreContentSectionView<Content: View>: View {
     let title: LocalizedStringKey
-    let seeAllAccessibilityHint: LocalizedStringKey
-    let onSeeAllTap: () -> Void
+    let showsSeeAll: Bool
+    let seeAllAccessibilityHint: LocalizedStringKey?
+    let onSeeAllTap: (() -> Void)?
     @ViewBuilder let content: () -> Content
+
+    init(
+        title: LocalizedStringKey,
+        showsSeeAll: Bool = true,
+        seeAllAccessibilityHint: LocalizedStringKey? = nil,
+        onSeeAllTap: (() -> Void)? = nil,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.title = title
+        self.showsSeeAll = showsSeeAll
+        self.seeAllAccessibilityHint = seeAllAccessibilityHint
+        self.onSeeAllTap = onSeeAllTap
+        self.content = content
+    }
 
     var body: some View {
         VStack(spacing: .zero) {
@@ -27,23 +42,10 @@ struct ExploreContentSectionView<Content: View>: View {
                     .foregroundStyle(AppColor.text.textPrimary)
                     .accessibilityAddTraits(.isHeader)
 
-                Spacer()
-
-                Button(action: onSeeAllTap) {
-                    HStack(spacing: Layout.seeAllSpacing) {
-                        Text("explore.seeAll.title")
-                            .font(AppFont.subheadline.font)
-                            .foregroundStyle(AppColor.text.textSecondary)
-
-                        Image(systemName: "chevron.right")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: Layout.seeAllIconSize, height: Layout.seeAllIconSize)
-                            .foregroundStyle(AppColor.text.textSecondary)
-                            .accessibilityHidden(true)
-                    }
+                if showsSeeAll, let onSeeAllTap {
+                    Spacer()
+                    seeAllButton(action: onSeeAllTap)
                 }
-                .accessibilityHint(seeAllAccessibilityHint)
             }
             .padding(.horizontal, Constants.Spacing.screenHorizontal)
 
@@ -59,17 +61,52 @@ struct ExploreContentSectionView<Content: View>: View {
             .padding(.top, Constants.Spacing.md)
         }
     }
+
+    @ViewBuilder
+    private func seeAllButton(action: @escaping () -> Void) -> some View {
+        let button = Button(action: action) {
+            HStack(spacing: Layout.seeAllSpacing) {
+                Text("explore.seeAll.title")
+                    .font(AppFont.subheadline.font)
+                    .foregroundStyle(AppColor.text.textSecondary)
+
+                Image(systemName: "chevron.right")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: Layout.seeAllIconSize, height: Layout.seeAllIconSize)
+                    .foregroundStyle(AppColor.text.textSecondary)
+                    .accessibilityHidden(true)
+            }
+        }
+
+        if let seeAllAccessibilityHint {
+            button.accessibilityHint(seeAllAccessibilityHint)
+        } else {
+            button
+        }
+    }
 }
 
 #Preview {
-    ExploreContentSectionView(
-        title: "explore.trendingThisWeek.title",
-        seeAllAccessibilityHint: "explore.trendingThisWeek.seeAll.accessibility.hint"
-    ) {
-        // Preview action
-    } content: {
-        ForEach(0..<5, id: \.self) { _ in
-            ContentPosterCard(posterWidth: 168, title: "Son Fener", year: "2025")
+    VStack(spacing: Constants.Spacing.xxl) {
+        ExploreContentSectionView(
+            title: "explore.trendingThisWeek.title",
+            seeAllAccessibilityHint: "explore.trendingThisWeek.seeAll.accessibility.hint"
+        ) {
+            // Preview action
+        } content: {
+            ForEach(0..<5, id: \.self) { _ in
+                ContentPosterCard(posterWidth: 168, title: "Son Fener", year: "2025")
+            }
+        }
+
+        ExploreContentSectionView(
+            title: "explore.popularActors.title",
+            showsSeeAll: false
+        ) {
+            ForEach(0..<5, id: \.self) { _ in
+                ContentPosterCard(posterWidth: 128, title: "Kum Saati", year: "2026")
+            }
         }
     }
 }

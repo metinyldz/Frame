@@ -33,6 +33,9 @@ struct ExploreView: View {
                     popularSeries
                         .padding(.top, Constants.Spacing.xxl)
                     
+                    popularActors
+                        .padding(.top, Constants.Spacing.xxl)
+                    
                     nowPlaying
                         .padding(.top, Constants.Spacing.xxl)
                     
@@ -105,6 +108,21 @@ struct ExploreView: View {
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 128, title: "Kuzey Hattı", year: "2025")
+            }
+        }
+    }
+    
+    private var popularActors: some View {
+        ExploreContentSectionView(
+            title: "explore.popularActors.title",
+            showsSeeAll: false
+        ) {
+            ForEach(0..<27, id: \.self) { _ in
+                PersonCard(
+                    cardSize: CGSize(width: 80, height: 80),
+                    title: "Metin Yıldız",
+                    description: "Kum Saati, Frame, Derin Mavi, . asd as dasdas das ."
+                )
             }
         }
     }
