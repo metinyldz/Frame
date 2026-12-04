@@ -51,26 +51,4 @@ enum Constants {
         static let thumbnailHeight: CGFloat = 84
         static let featuredCardHeight: CGFloat = 460
     }
- 
-    enum FontSize {
-        static let tabLabel: CGFloat = 10
-        static let caption: CGFloat = 12
-        static let footnote: CGFloat = 13
-        static let subheadline: CGFloat = 15
-        static let body: CGFloat = 17
-        static let title3: CGFloat = 20
-        static let title2: CGFloat = 22
-        static let title1: CGFloat = 28
-        static let largeTitle: CGFloat = 34
-    }
- 
-    enum LineHeight {
-        static let footnote: CGFloat = 18
-        static let subheadline: CGFloat = 20
-        static let body: CGFloat = 22
-        static let title3: CGFloat = 25
-        static let title2: CGFloat = 28
-        static let title1: CGFloat = 34
-        static let largeTitle: CGFloat = 41
-    }
 }

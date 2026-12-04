@@ -8,59 +8,88 @@
 import SwiftUI
  
 enum AppFont {
-    enum largeTitle {
-        static let size: CGFloat = 34
-        static let lineHeight: CGFloat = 41
-        static let weight: Font.Weight = .bold
-        static let font: Font = .largeTitle.bold()
+    enum Weight: Int, CaseIterable, Sendable {
+        case ultraLight = 100
+        case thin = 200
+        case light = 300
+        case regular = 400
+        case medium = 500
+        case semibold = 600
+        case bold = 700
+        case extraBold = 800
+        case black = 900
+
+        /// Alias for Extra Light (200) in CSS and design tools.
+        static let extraLight: Self = .thin
+        /// Alias for Apple / SwiftUI Heavy (800).
+        static let heavy: Self = .extraBold
+
+        var displayName: String {
+            switch self {
+            case .ultraLight: "ultraLight"
+            case .thin: "thin / extraLight"
+            case .light: "light"
+            case .regular: "regular"
+            case .medium: "medium"
+            case .semibold: "semibold"
+            case .bold: "bold"
+            case .extraBold: "extraBold / heavy"
+            case .black: "black"
+            }
+        }
+
+        var fontWeight: Font.Weight {
+            switch self {
+            case .ultraLight: .ultraLight
+            case .thin: .thin
+            case .light: .light
+            case .regular: .regular
+            case .medium: .medium
+            case .semibold: .semibold
+            case .bold: .bold
+            case .extraBold: .heavy
+            case .black: .black
+            }
+        }
     }
- 
-    enum title1 {
-        static let size: CGFloat = 28
-        static let lineHeight: CGFloat = 34
-        static let weight: Font.Weight = .bold
-        static let font: Font = .title.bold()
+
+    struct Style: Sendable {
+        let size: CGFloat
+        let lineHeight: CGFloat
+        let weight: Font.Weight
+        private let baseFont: Font
+
+        init(size: CGFloat, lineHeight: CGFloat, weight: Weight, baseFont: Font) {
+            self.size = size
+            self.lineHeight = lineHeight
+            self.weight = weight.fontWeight
+            self.baseFont = baseFont
+        }
+
+        var font: Font {
+            baseFont.weight(weight)
+        }
+
+        func font(_ weight: Weight) -> Font {
+            baseFont.weight(weight.fontWeight)
+        }
     }
- 
-    enum title2 {
-        static let size: CGFloat = 22
-        static let lineHeight: CGFloat = 28
-        static let weight: Font.Weight = .bold
-        static let font: Font = .title2.bold()
+
+    static func system(
+        size: CGFloat,
+        weight: Weight = .regular,
+        design: Font.Design = .default
+    ) -> Font {
+        .system(size: size, weight: weight.fontWeight, design: design)
     }
- 
-    enum title3 {
-        static let size: CGFloat = 20
-        static let lineHeight: CGFloat = 25
-        static let weight: Font.Weight = .semibold
-        static let font: Font = .title3.weight(.semibold)
-    }
- 
-    enum headline {
-        static let size: CGFloat = 17
-        static let lineHeight: CGFloat = 22
-        static let weight: Font.Weight = .semibold
-        static let font: Font = .headline
-    }
- 
-    enum body {
-        static let size: CGFloat = 17
-        static let lineHeight: CGFloat = 22
-        static let weight: Font.Weight = .regular
-        static let font: Font = .body
-    }
- 
-    enum subheadline {
-        static let size: CGFloat = 15
-        static let lineHeight: CGFloat = 20
-        static let weight: Font.Weight = .regular
-        static let font: Font = .subheadline
-    }
- 
-    enum footnote {
-        static let size: CGFloat = 13
-        static let lineHeight: CGFloat = 18
-        static let weight: Font.Weight = .regular
-        static let font: Font = .footnote
-    }
+
+    static let largeTitle = Style(size: 34, lineHeight: 41, weight: .bold, baseFont: .largeTitle)
+    static let title1 = Style(size: 28, lineHeight: 34, weight: .bold, baseFont: .title)
+    static let title2 = Style(size: 22, lineHeight: 28, weight: .bold, baseFont: .title2)
+    static let title3 = Style(size: 20, lineHeight: 25, weight: .semibold, baseFont: .title3)
+    static let headline = Style(size: 17, lineHeight: 22, weight: .semibold, baseFont: .headline)
+    static let body = Style(size: 17, lineHeight: 22, weight: .regular, baseFont: .body)
+    static let subheadline = Style(size: 15, lineHeight: 20, weight: .regular, baseFont: .subheadline)
+    static let footnote = Style(size: 13, lineHeight: 18, weight: .regular, baseFont: .footnote)
+    static let caption = Style(size: 12, lineHeight: 16, weight: .regular, baseFont: .caption)
 }
