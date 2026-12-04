@@ -8,15 +8,23 @@
 import SwiftUI
 
 struct ExploreView: View {
-    
+    private enum Layout {
+        static let brandIconSize: CGFloat = 22
+        static let titleTopSpacing: CGFloat = 26
+        static let seeAllSpacing: CGFloat = 2
+        static let seeAllIconSize: CGFloat = 10
+        static let posterWidth: CGFloat = 168
+        static let posterHeight: CGFloat = posterWidth / Constants.Size.posterAspectRatio
+    }
+
     var body: some View {
         VStack(spacing: .zero) {
             infoHeader
-                .padding(.top, 16)
-                .padding(.horizontal, 16)
+                .padding(.top, Constants.Spacing.md)
+                .padding(.horizontal, Constants.Spacing.screenHorizontal)
             
             trendingThisWeek
-                .padding(.top, 24)
+                .padding(.top, Constants.Spacing.lg)
             
             Spacer()
         }
@@ -26,7 +34,7 @@ struct ExploreView: View {
         VStack(spacing: .zero) {
             HStack(spacing: .zero) {
                 Rectangle() // TODO: Add app icon
-                    .frame(width: 22, height: 22)
+                    .frame(width: Layout.brandIconSize, height: Layout.brandIconSize)
                     .accessibilityHidden(true)
                 
                 Text(verbatim: "FRAME")
@@ -40,7 +48,7 @@ struct ExploreView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .accessibilityAddTraits(.isHeader)
-                .padding(.top, 26)
+                .padding(.top, Layout.titleTopSpacing)
         }
     }
     
@@ -58,7 +66,7 @@ struct ExploreView: View {
                 Button {
                     //TODO: Add to navigate sections
                 } label: {
-                    HStack(spacing: 2) {
+                    HStack(spacing: Layout.seeAllSpacing) {
                         Text("explore.seeAll.title")
                             .font(AppFont.subheadline.font)
                             .foregroundStyle(AppColor.text.textSecondary)
@@ -67,22 +75,22 @@ struct ExploreView: View {
                         Image(systemName: "chevron.right")
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: 10, height: 10)
+                            .frame(width: Layout.seeAllIconSize, height: Layout.seeAllIconSize)
                             .foregroundStyle(AppColor.text.textSecondary)
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Constants.Spacing.screenHorizontal)
             
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    Spacer(minLength: 12)
+                HStack(spacing: Constants.Spacing.sm) {
+                    Spacer(minLength: Constants.Spacing.sm)
                     
                     ForEach(0..<3) { _ in
-                        VStack(spacing: 8) {
+                        VStack(spacing: Constants.Spacing.xs) {
                             Rectangle() // TODO: Add image
-                                .frame(width: 168, height: 252)
-                                .roundedCorners(12.0)
+                                .frame(width: Layout.posterWidth, height: Layout.posterHeight)
+                                .roundedCorners(Constants.CornerRadius.poster)
                             
                             Text("Son Fener")
                                 .font(AppFont.headline.font)
@@ -96,10 +104,10 @@ struct ExploreView: View {
                         }
                     }
                     
-                    Spacer(minLength: 12)
+                    Spacer(minLength: Constants.Spacing.sm)
                 }
             }
-            .padding(.top, 16)
+            .padding(.top, Constants.Spacing.md)
         }
     }
 }
