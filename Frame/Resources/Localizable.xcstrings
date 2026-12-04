@@ -1,9 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "2025" : {
-
-    },
     "continue" : {
       "comment" : "EN: Primary button label on onboarding.\nTR: Tanıtım ekranındaki ana buton etiketi.",
       "extractionState" : "manual",
@@ -166,6 +163,114 @@
         }
       }
     },
+    "explore.nowPlaying.seeAll.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the See All button in the Now Playing section on Explore.\nTR: Keşfet ekranındaki Vizyondakiler bölümünde yer alan Tümünü Gör butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the full list of movies now playing in theaters."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vizyondaki filmlerin tamamını açar."
+          }
+        }
+      }
+    },
+    "explore.nowPlaying.title" : {
+      "comment" : "EN: Section header title for movies currently playing in theaters on the Explore screen.\nTR: Keşfet ekranındaki vizyondaki filmler bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now Playing"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vizyondakiler"
+          }
+        }
+      }
+    },
+    "explore.popularMovies.seeAll.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the See All button in the Popular Movies section on Explore.\nTR: Keşfet ekranındaki Popüler Filmler bölümünde yer alan Tümünü Gör butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the full list of popular movies."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler filmlerin tamamını açar."
+          }
+        }
+      }
+    },
+    "explore.popularMovies.title" : {
+      "comment" : "EN: Section header title for popular movies on the Explore screen.\nTR: Keşfet ekranındaki popüler filmler bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular Movies"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler Filmler"
+          }
+        }
+      }
+    },
+    "explore.popularSeries.seeAll.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the See All button in the Popular Series section on Explore.\nTR: Keşfet ekranındaki Popüler Diziler bölümünde yer alan Tümünü Gör butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the full list of popular TV shows."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler dizilerin tamamını açar."
+          }
+        }
+      }
+    },
+    "explore.popularSeries.title" : {
+      "comment" : "EN: Section header title for popular TV shows on the Explore screen.\nTR: Keşfet ekranındaki popüler diziler bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular TV Shows"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler Diziler"
+          }
+        }
+      }
+    },
     "explore.seeAll.title" : {
       "comment" : "EN: Button label to view all items in a section on the Explore screen.\nTR: Keşfet ekranında bir bölümdeki tüm öğeleri görüntülemek için kullanılan buton etiketi.",
       "extractionState" : "manual",
@@ -198,6 +303,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keşfet"
+          }
+        }
+      }
+    },
+    "explore.topRated.seeAll.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the See All button in the Top Rated section on Explore.\nTR: Keşfet ekranındaki En Yüksek Puanlılar bölümünde yer alan Tümünü Gör butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the full list of top rated content."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En yüksek puanlı içeriklerin tamamını açar."
+          }
+        }
+      }
+    },
+    "explore.topRated.title" : {
+      "comment" : "EN: Section header title for top rated content on the Explore screen.\nTR: Keşfet ekranındaki en yüksek puanlı içerikler bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top Rated"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Yüksek Puanlılar"
           }
         }
       }
@@ -510,9 +651,6 @@
           }
         }
       }
-    },
-    "Son Fener" : {
-
     },
     "tab.home" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
