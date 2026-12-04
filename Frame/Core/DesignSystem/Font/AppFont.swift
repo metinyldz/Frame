@@ -57,12 +57,23 @@ enum AppFont {
         let size: CGFloat
         let lineHeight: CGFloat
         let weight: Font.Weight
+        let tracking: CGFloat
+        let isUppercase: Bool
         private let baseFont: Font
 
-        init(size: CGFloat, lineHeight: CGFloat, weight: Weight, baseFont: Font) {
+        init(
+            size: CGFloat,
+            lineHeight: CGFloat,
+            weight: Weight,
+            baseFont: Font,
+            tracking: CGFloat = 0,
+            isUppercase: Bool = false
+        ) {
             self.size = size
             self.lineHeight = lineHeight
             self.weight = weight.fontWeight
+            self.tracking = tracking
+            self.isUppercase = isUppercase
             self.baseFont = baseFont
         }
 
@@ -83,6 +94,8 @@ enum AppFont {
         .system(size: size, weight: weight.fontWeight, design: design)
     }
 
+    // MARK: - Base Styles
+
     static let largeTitle = Style(size: 34, lineHeight: 41, weight: .bold, baseFont: .largeTitle)
     static let title1 = Style(size: 28, lineHeight: 34, weight: .bold, baseFont: .title)
     static let title2 = Style(size: 22, lineHeight: 28, weight: .bold, baseFont: .title2)
@@ -92,4 +105,20 @@ enum AppFont {
     static let subheadline = Style(size: 15, lineHeight: 20, weight: .regular, baseFont: .subheadline)
     static let footnote = Style(size: 13, lineHeight: 18, weight: .regular, baseFont: .footnote)
     static let caption = Style(size: 12, lineHeight: 16, weight: .regular, baseFont: .caption)
+
+    // MARK: - Extended Styles
+
+    static let display = Style(size: 40, lineHeight: 48, weight: .heavy, baseFont: .system(size: 40), tracking: -1.0)
+    static let largeTitleHeavy = Style(size: 34, lineHeight: 41, weight: .heavy, baseFont: .largeTitle, tracking: -0.68)
+    static let title1Heavy = Style(size: 28, lineHeight: 34, weight: .heavy, baseFont: .title, tracking: -0.56)
+    static let bodyLong = Style(size: 17, lineHeight: 24, weight: .regular, baseFont: .body)
+    static let subheadlineMedium = Style(size: 15, lineHeight: 20, weight: .medium, baseFont: .subheadline)
+    static let subheadlineSemibold = Style(size: 15, lineHeight: 20, weight: .semibold, baseFont: .subheadline)
+    static let subheadlineBold = Style(size: 15, lineHeight: 20, weight: .bold, baseFont: .subheadline)
+    static let footnoteMedium = Style(size: 13, lineHeight: 18, weight: .medium, baseFont: .footnote)
+    static let footnoteSemibold = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote)
+    static let eyebrow = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote, tracking: 1.04, isUppercase: true)
+    static let captionMedium = Style(size: 12, lineHeight: 16, weight: .medium, baseFont: .caption)
+    static let captionBold = Style(size: 12, lineHeight: 16, weight: .bold, baseFont: .caption)
+    static let wordmark = Style(size: 13, lineHeight: 16, weight: .heavy, baseFont: .system(size: 13), tracking: 2.6, isUppercase: true)
 }

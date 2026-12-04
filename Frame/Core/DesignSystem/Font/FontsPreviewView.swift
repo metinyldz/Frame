@@ -26,7 +26,20 @@ struct FontsPreviewView: View {
         Style(name: "body", size: AppFont.body.size, lineHeight: AppFont.body.lineHeight, font: AppFont.body.font),
         Style(name: "subheadline", size: AppFont.subheadline.size, lineHeight: AppFont.subheadline.lineHeight, font: AppFont.subheadline.font),
         Style(name: "footnote", size: AppFont.footnote.size, lineHeight: AppFont.footnote.lineHeight, font: AppFont.footnote.font),
-        Style(name: "caption", size: AppFont.caption.size, lineHeight: AppFont.caption.lineHeight, font: AppFont.caption.font)
+        Style(name: "caption", size: AppFont.caption.size, lineHeight: AppFont.caption.lineHeight, font: AppFont.caption.font),
+        Style(name: "display", size: AppFont.display.size, lineHeight: AppFont.display.lineHeight, font: AppFont.display.font),
+        Style(name: "largeTitleHeavy", size: AppFont.largeTitleHeavy.size, lineHeight: AppFont.largeTitleHeavy.lineHeight, font: AppFont.largeTitleHeavy.font),
+        Style(name: "title1Heavy", size: AppFont.title1Heavy.size, lineHeight: AppFont.title1Heavy.lineHeight, font: AppFont.title1Heavy.font),
+        Style(name: "bodyLong", size: AppFont.bodyLong.size, lineHeight: AppFont.bodyLong.lineHeight, font: AppFont.bodyLong.font),
+        Style(name: "subheadlineMedium", size: AppFont.subheadlineMedium.size, lineHeight: AppFont.subheadlineMedium.lineHeight, font: AppFont.subheadlineMedium.font),
+        Style(name: "subheadlineSemibold", size: AppFont.subheadlineSemibold.size, lineHeight: AppFont.subheadlineSemibold.lineHeight, font: AppFont.subheadlineSemibold.font),
+        Style(name: "subheadlineBold", size: AppFont.subheadlineBold.size, lineHeight: AppFont.subheadlineBold.lineHeight, font: AppFont.subheadlineBold.font),
+        Style(name: "footnoteMedium", size: AppFont.footnoteMedium.size, lineHeight: AppFont.footnoteMedium.lineHeight, font: AppFont.footnoteMedium.font),
+        Style(name: "footnoteSemibold", size: AppFont.footnoteSemibold.size, lineHeight: AppFont.footnoteSemibold.lineHeight, font: AppFont.footnoteSemibold.font),
+        Style(name: "eyebrow", size: AppFont.eyebrow.size, lineHeight: AppFont.eyebrow.lineHeight, font: AppFont.eyebrow.font),
+        Style(name: "captionMedium", size: AppFont.captionMedium.size, lineHeight: AppFont.captionMedium.lineHeight, font: AppFont.captionMedium.font),
+        Style(name: "captionBold", size: AppFont.captionBold.size, lineHeight: AppFont.captionBold.lineHeight, font: AppFont.captionBold.font),
+        Style(name: "wordmark", size: AppFont.wordmark.size, lineHeight: AppFont.wordmark.lineHeight, font: AppFont.wordmark.font)
     ]
  
     var body: some View {
@@ -47,7 +60,7 @@ struct FontsPreviewView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Weights")
-                        .font(AppFont.title3.font(.bold))
+                        .font(AppFont.title3.font)
                         .foregroundStyle(AppColor.text.textPrimary)
 
                     ForEach(AppFont.Weight.allCases, id: \.rawValue) { weight in

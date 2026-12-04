@@ -17,7 +17,7 @@ struct OnboardingSkipButton: View {
     var body: some View {
         Button(action: action) {
             Text("onboarding.skip.title")
-                .font(AppFont.subheadline.font(.semibold))
+                .font(AppFont.subheadlineSemibold.font)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .padding(Layout.contentPadding)
                 .background(.ultraThinMaterial, in: .capsule)
