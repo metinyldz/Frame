@@ -163,6 +163,78 @@
         }
       }
     },
+    "explore.seeAll.title" : {
+      "comment" : "EN: Button label to view all items in a section on the Explore screen.\nTR: Keşfet ekranında bir bölümdeki tüm öğeleri görüntülemek için kullanılan buton etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See All"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Gör"
+          }
+        }
+      }
+    },
+    "explore.title" : {
+      "comment" : "EN: Main screen title on the Explore tab.\nTR: Keşfet sekmesindeki ana ekran başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keşfet"
+          }
+        }
+      }
+    },
+    "explore.trendingThisWeek.seeAll.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for the See All button in the Trending This Week section on Explore.\nTR: Keşfet ekranındaki Bu Haftanın Trendleri bölümünde yer alan Tümünü Gör butonu için VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the full list of this week's trending content."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu haftanın trend içeriklerinin tamamını açar."
+          }
+        }
+      }
+    },
+    "explore.trendingThisWeek.title" : {
+      "comment" : "EN: Section header title for weekly trending content on the Explore screen.\nTR: Keşfet ekranındaki haftalık trend içerikler bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trending This Week"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Haftanın Trendleri"
+          }
+        }
+      }
+    },
     "Hello World" : {
 
     },
