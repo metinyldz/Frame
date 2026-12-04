@@ -14,7 +14,7 @@ struct PersonCard: View {
     
     var body: some View {
         VStack(spacing: .zero) {
-            AppIcon.mainTab.explore.personPlaceholder
+            AppIcon.mainTab.explore.personPlaceholder // TODO: Add real Image
                 .resizable()
                 .frame(width: cardSize.width, height: cardSize.height)
                 .aspectRatio(contentMode: .fit)
