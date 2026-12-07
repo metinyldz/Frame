@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ExploreView: View {
     @Environment(NavigationState.self) private var navigationState
+    @StateObject private var viewModel = ExploreViewModel()
     private enum Layout {
         static let brandIconSize: CGFloat = 22
         static let brandIconCornerRadius: CGFloat = 5
@@ -75,12 +76,12 @@ struct ExploreView: View {
     }
     
     private var trendingThisWeek: some View {
-        ExploreContentSectionView(
-            title: "explore.trendingThisWeek.title",
+        let title = "explore.trendingThisWeek.title"
+        return ExploreContentSectionView(
+            title: LocalizedStringKey(title),
             seeAllAccessibilityHint: "explore.trendingThisWeek.seeAll.accessibility.hint"
         ) {
-            // TODO: Add to navigate sections
-            navigationState.navigate(tab: .explore, to: .contentList)
+            navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 168, title: "Son Fener", year: "2025")
@@ -89,11 +90,12 @@ struct ExploreView: View {
     }
     
     private var popularMovies: some View {
-        ExploreContentSectionView(
-            title: "explore.popularMovies.title",
+        let title = "explore.popularMovies.title"
+        return ExploreContentSectionView(
+            title: LocalizedStringKey(title),
             seeAllAccessibilityHint: "explore.popularMovies.seeAll.accessibility.hint"
         ) {
-            // TODO: Add to navigate sections
+            navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 128, title: "Kum Saati", year: "2026")
@@ -102,11 +104,12 @@ struct ExploreView: View {
     }
     
     private var popularSeries: some View {
-        ExploreContentSectionView(
-            title: "explore.popularSeries.title",
+        let title = "explore.popularSeries.title"
+        return ExploreContentSectionView(
+            title: LocalizedStringKey(title),
             seeAllAccessibilityHint: "explore.popularSeries.seeAll.accessibility.hint"
         ) {
-            // TODO: Add to navigate sections
+            navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 128, title: "Kuzey Hattı", year: "2025")
@@ -130,11 +133,12 @@ struct ExploreView: View {
     }
     
     private var nowPlaying: some View {
-        ExploreContentSectionView(
-            title: "explore.nowPlaying.title",
+        let title = "explore.nowPlaying.title"
+        return ExploreContentSectionView(
+            title: LocalizedStringKey(title),
             seeAllAccessibilityHint: "explore.nowPlaying.seeAll.accessibility.hint"
         ) {
-            // TODO: Add to navigate sections
+            navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 128, title: "Yüksek İrtifa", year: "2024")
@@ -143,19 +147,28 @@ struct ExploreView: View {
     }
     
     private var topRated: some View {
-        ExploreContentSectionView(
-            title: "explore.topRated.title",
+        let title = "explore.topRated.title"
+        return ExploreContentSectionView(
+            title: LocalizedStringKey(title),
             seeAllAccessibilityHint: "explore.topRated.seeAll.accessibility.hint"
         ) {
-            // TODO: Add to navigate sections
+            navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 128, title: "Derin Mavi", year: "2025")
             }
         }
     }
+
+    private func navigateToContentList(title: String) {
+        navigationState.navigate(
+            tab: .explore,
+            to: .contentList(title: title, items: viewModel.makeMockContentListItems())
+        )
+    }
 }
 
 #Preview {
     ExploreView()
+        .environment(NavigationState())
 }

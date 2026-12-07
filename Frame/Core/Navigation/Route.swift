@@ -10,5 +10,5 @@ import Foundation
 enum Route: Hashable {
     case contentDetail
     case castDetail
-    case contentList
+    case contentList(title: String, items: [ContentListItem])
 }

@@ -10,6 +10,10 @@ import SwiftUI
 enum AppIcon {
     static let appIcon = Image(.appLogo)
 
+    enum common {
+        static let posterPlaceholderFilmCard = Image(.posterPlaceholderFilmCard)
+    }
+
     enum icons {
         static let arrowClockwise = Image(.iconArrowClockwise)
         static let bolt = Image(.iconBolt)

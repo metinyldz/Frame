@@ -20,8 +20,8 @@ class Factory {
             ContentDetailView()
         case .castDetail:
             CastDetailView()
-        case .contentList:
-            ContentListView()
+        case .contentList(let title, let items):
+            ContentListView(title: title, items: items)
         }
     }
 }
