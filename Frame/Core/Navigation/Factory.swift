@@ -20,6 +20,8 @@ class Factory {
             ContentDetailView()
         case .castDetail:
             CastDetailView()
+        case .contentList:
+            ContentListView()
         }
     }
 }

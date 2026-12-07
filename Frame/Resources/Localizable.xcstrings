@@ -19,9 +19,6 @@
         }
       }
     },
-    "Deniz Arslan" : {
-
-    },
     "error.network.badURL" : {
       "comment" : "Network error: the request URL could not be built.",
       "extractionState" : "extracted_with_value",
@@ -474,9 +471,6 @@
           }
         }
       }
-    },
-    "Kum Saati, ..." : {
-
     },
     "onboarding.continue.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",

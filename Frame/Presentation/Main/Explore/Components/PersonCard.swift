@@ -39,6 +39,6 @@ struct PersonCard: View {
     PersonCard(
         cardSize: CGSize(width: 80, height: 80),
         title: "Deniz Arslan",
-        description: "KumSaati, Derin Mavi"
+        description: "Kum Saati, Derin Mavi"
     )
 }

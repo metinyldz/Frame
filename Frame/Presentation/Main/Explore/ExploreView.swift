@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ExploreView: View {
+    @Environment(NavigationState.self) private var navigationState
     private enum Layout {
         static let brandIconSize: CGFloat = 22
         static let brandIconCornerRadius: CGFloat = 5
@@ -79,6 +80,7 @@ struct ExploreView: View {
             seeAllAccessibilityHint: "explore.trendingThisWeek.seeAll.accessibility.hint"
         ) {
             // TODO: Add to navigate sections
+            navigationState.navigate(tab: .explore, to: .contentList)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(posterWidth: 168, title: "Son Fener", year: "2025")

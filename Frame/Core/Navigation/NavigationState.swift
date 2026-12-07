@@ -8,7 +8,7 @@
 import SwiftUI
 
 enum MainTab { //: CaseIterable, Identifiable
-    case home
+    case explore
     case search
     case library
     case undecided
@@ -17,7 +17,7 @@ enum MainTab { //: CaseIterable, Identifiable
 
     var title: LocalizedStringKey {
         switch self {
-        case .home: "tab.home"
+        case .explore: "tab.home"
         case .search: "tab.search"
         case .library: "tab.library"
         case .undecided: "tab.undecided"
@@ -26,7 +26,7 @@ enum MainTab { //: CaseIterable, Identifiable
 
     var icon: String {
         switch self {
-        case .home: "iconPlayRectangle"
+        case .explore: "iconPlayRectangle"
         case .search: "iconMagnifyingglass"
         case .library: "iconHeart"
         case .undecided: "iconDice"
@@ -35,7 +35,7 @@ enum MainTab { //: CaseIterable, Identifiable
 
     var selectedIcon: String {
         switch self {
-        case .home: "iconPlayRectangleFill"
+        case .explore: "iconPlayRectangleFill"
         case .search: "iconMagnifyingglassFill"
         case .library: "iconHeartFill"
         case .undecided: "iconDiceFill"
@@ -50,7 +50,7 @@ enum MainTab { //: CaseIterable, Identifiable
 @MainActor
 @Observable
 class NavigationState {
-    var selectedTab: MainTab = .home
+    var selectedTab: MainTab = .explore
     
     var homePath = NavigationPath()
     var searchPath = NavigationPath()
@@ -59,7 +59,7 @@ class NavigationState {
 
     var isTabBarHidden: Bool {
         switch selectedTab {
-        case .home: !homePath.isEmpty
+        case .explore: !homePath.isEmpty
         case .search: !searchPath.isEmpty
         case .library: !libraryPath.isEmpty
         case .undecided: !undecidedPath.isEmpty
@@ -68,7 +68,7 @@ class NavigationState {
 
     private func keyPath(for tab: MainTab) -> ReferenceWritableKeyPath<NavigationState, NavigationPath> {
         switch tab {
-        case .home: \.homePath
+        case .explore: \.homePath
         case .search: \.searchPath
         case .library: \.libraryPath
         case .undecided: \.undecidedPath

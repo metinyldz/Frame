@@ -16,9 +16,9 @@ struct MainTabView: View {
             @Bindable var navigationState = navigationState
             TabView(selection: $navigationState.selectedTab) {
                 Tab(
-                    MainTab.home.title,
-                    image: MainTab.home.icon(isSelected: navigationState.selectedTab == .home),
-                    value: MainTab.home
+                    MainTab.explore.title,
+                    image: MainTab.explore.icon(isSelected: navigationState.selectedTab == .explore),
+                    value: MainTab.explore
                 ) {
                     NavigationStack(path: $navigationState.homePath) {
                         ExploreView()
