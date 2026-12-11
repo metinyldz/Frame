@@ -79,6 +79,10 @@ class NavigationState {
         self[keyPath: keyPath(for: tab)].append(route)
     }
 
+    func navigate(to route: Route) {
+        navigate(tab: selectedTab, to: route)
+    }
+
     func pop(tab: MainTab) {
         let path = keyPath(for: tab)
         guard !self[keyPath: path].isEmpty else { return }

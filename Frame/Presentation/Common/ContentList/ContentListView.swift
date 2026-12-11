@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ContentListView: View {
+    @Environment(NavigationState.self) private var navigationState
+
     private enum Layout {
         static let columnCount = 2
         static let titleTracking: CGFloat = -0.68
@@ -32,10 +34,17 @@ struct ContentListView: View {
 
                     LazyVGrid(columns: columns, spacing: Constants.Spacing.lg) {
                         ForEach(items) { item in
-                            ContentPosterCard(
-                                title: item.title,
-                                year: item.year
-                            )
+                            Button {
+                                navigateToContentDetail(for: item)
+                            } label: {
+                                ContentPosterCard(
+                                    title: item.title,
+                                    year: item.year
+                                )
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("home.goToContentDetail.accessibility.hint")
                         }
                     }
                 }
@@ -54,6 +63,10 @@ struct ContentListView: View {
             .foregroundStyle(AppColor.text.textPrimary)
             .accessibilityAddTraits(.isHeader)
     }
+
+    private func navigateToContentDetail(for item: ContentListItem) {
+        navigationState.navigate(to: .contentDetail)
+    }
 }
 
 #Preview {
@@ -61,5 +74,6 @@ struct ContentListView: View {
         title: "explore.popularMovies.title",
         items: ExploreViewModel().makeMockContentListItems()
     )
+    .environment(NavigationState())
     .environment(\.locale, Locale(identifier: "tr"))
 }
