@@ -84,7 +84,12 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 168, title: "Son Fener", year: "2025")
+                ContentPosterCard(
+                    posterWidth: 168,
+                    rate: "8,0",
+                    title: "Son Fener",
+                    year: "2025"
+                )
             }
         }
     }
@@ -98,7 +103,12 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 128, title: "Kum Saati", year: "2026")
+                ContentPosterCard(
+                    posterWidth: 128,
+                    rate: "8,0",
+                    title: "Kum Saati",
+                    year: "2026"
+                )
             }
         }
     }
@@ -112,7 +122,12 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 128, title: "Kuzey Hattı", year: "2025")
+                ContentPosterCard(
+                    posterWidth: 128,
+                    rate: "8,0",
+                    title: "Kuzey Hattı",
+                    year: "2025"
+                )
             }
         }
     }
@@ -141,7 +156,12 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 128, title: "Yüksek İrtifa", year: "2024")
+                ContentPosterCard(
+                    posterWidth: 128,
+                    rate: "8,0",
+                    title: "Yüksek İrtifa",
+                    year: "2024"
+                )
             }
         }
     }
@@ -155,7 +175,12 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 128, title: "Derin Mavi", year: "2025")
+                ContentPosterCard(
+                    posterWidth: 128,
+                    rate: "8,0",
+                    title: "Derin Mavi",
+                    year: "2025"
+                )
             }
         }
     }

@@ -120,5 +120,6 @@ enum AppFont {
     static let eyebrow = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote, tracking: 1.04, isUppercase: true)
     static let captionMedium = Style(size: 12, lineHeight: 16, weight: .medium, baseFont: .caption)
     static let captionBold = Style(size: 12, lineHeight: 16, weight: .bold, baseFont: .caption)
+    static let heading13 = Style(size: 12, lineHeight: 14, weight: .bold, baseFont: .caption)
     static let wordmark = Style(size: 13, lineHeight: 16, weight: .heavy, baseFont: .system(size: 13), tracking: 2.6, isUppercase: true)
 }

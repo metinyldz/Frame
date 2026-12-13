@@ -96,7 +96,12 @@ struct ExploreContentSectionView<Content: View>: View {
             // Preview action
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 168, title: "Son Fener", year: "2025")
+                ContentPosterCard(
+                    posterWidth: 168,
+                    rate: "8,0",
+                    title: "Son Fener",
+                    year: "2025"
+                )
             }
         }
 
@@ -105,7 +110,12 @@ struct ExploreContentSectionView<Content: View>: View {
             showsSeeAll: false
         ) {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(posterWidth: 128, title: "Kum Saati", year: "2026")
+                ContentPosterCard(
+                    posterWidth: 128,
+                    rate: "8,0",
+                    title: "Kum Saati",
+                    year: "2026"
+                )
             }
         }
     }
