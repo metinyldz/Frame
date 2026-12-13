@@ -38,7 +38,7 @@ struct ContentListView: View {
                                 navigateToContentDetail(for: item)
                             } label: {
                                 ContentPosterCard(
-                                    rate: "8,0",
+                                    rate: item.rate,
                                     title: item.title,
                                     year: item.year
                                 )

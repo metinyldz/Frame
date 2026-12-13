@@ -47,6 +47,8 @@ enum Constants {
  
         // Posters
         static let posterAspectRatio: CGFloat = 2 / 3
+        static let posterWidth: CGFloat = 128
+        static let featuredPosterWidth: CGFloat = 168
         static let thumbnailWidth: CGFloat = 56
         static let thumbnailHeight: CGFloat = 84
         static let featuredCardHeight: CGFloat = 460

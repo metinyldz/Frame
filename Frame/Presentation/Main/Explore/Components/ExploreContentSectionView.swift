@@ -97,7 +97,7 @@ struct ExploreContentSectionView<Content: View>: View {
         } content: {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(
-                    posterWidth: 168,
+                    posterWidth: Constants.Size.featuredPosterWidth,
                     rate: "8,0",
                     title: "Son Fener",
                     year: "2025"
@@ -111,7 +111,7 @@ struct ExploreContentSectionView<Content: View>: View {
         ) {
             ForEach(0..<5, id: \.self) { _ in
                 ContentPosterCard(
-                    posterWidth: 128,
+                    posterWidth: Constants.Size.posterWidth,
                     rate: "8,0",
                     title: "Kum Saati",
                     year: "2026"

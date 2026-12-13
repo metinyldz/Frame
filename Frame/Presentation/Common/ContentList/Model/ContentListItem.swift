@@ -9,6 +9,7 @@ import Foundation
 
 struct ContentListItem: Identifiable, Hashable {
     let id: Int
+    let rate: String
     let title: String
     let year: String
 }

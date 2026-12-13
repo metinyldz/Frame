@@ -8,6 +8,12 @@
 import SwiftUI
 
 struct ContentPosterCard: View {
+    private enum Layout {
+        static let ratingBadgeSpacing: CGFloat = 3
+        static let ratingStarSize: CGFloat = 13
+        static let ratingBadgeHorizontalPadding: CGFloat = 7
+    }
+
     var posterWidth: CGFloat? = nil
     var imageUrl: URL?
     var rate: String
@@ -19,22 +25,9 @@ struct ContentPosterCard: View {
             posterImage
                 .roundedCorners(Constants.CornerRadius.poster)
                 .overlay(alignment: .topLeading) {
-                    HStack(spacing: 3) {
-                        AppIcon.icons.starFill
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 13, height: 13)
-                            .foregroundStyle(AppColor.accent.accent)
-
-                        Text(verbatim: rate)
-                            .font(AppFont.heading13.font)
-                            .foregroundStyle(AppColor.text.textPrimary)
+                    if !rate.isEmpty {
+                        ratingBadge
                     }
-                    .padding(.horizontal, 7)
-                    .frame(height: Constants.Size.ratingBadgeHeight)
-                    .background(AppColor.backgrounds.background, in: Capsule())
-                    .padding([.top, .leading], Constants.Spacing.xs)
                 }
 
             Text(title)
@@ -50,6 +43,26 @@ struct ContentPosterCard: View {
                 .lineLimit(1)
         }
         .frame(width: posterWidth)
+    }
+
+    private var ratingBadge: some View {
+        HStack(spacing: Layout.ratingBadgeSpacing) {
+            AppIcon.icons.starFill
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: Layout.ratingStarSize, height: Layout.ratingStarSize)
+                .foregroundStyle(AppColor.accent.accent)
+                .accessibilityHidden(true)
+
+            Text(verbatim: rate)
+                .font(AppFont.captionBold.font)
+                .foregroundStyle(AppColor.text.textPrimary)
+        }
+        .padding(.horizontal, Layout.ratingBadgeHorizontalPadding)
+        .frame(height: Constants.Size.ratingBadgeHeight)
+        .background(AppColor.backgrounds.background, in: Capsule())
+        .padding([.top, .leading], Constants.Spacing.xs)
     }
 
     @ViewBuilder
@@ -74,5 +87,10 @@ struct ContentPosterCard: View {
 }
 
 #Preview {
-    ContentPosterCard(posterWidth: 128, rate: "8,0", title: "Son Fener", year: "2025")
+    ContentPosterCard(
+        posterWidth: Constants.Size.posterWidth,
+        rate: "8,0",
+        title: "Son Fener",
+        year: "2025"
+    )
 }
