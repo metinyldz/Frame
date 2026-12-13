@@ -11,7 +11,11 @@ struct ContentPosterCard: View {
     private enum Layout {
         static let ratingBadgeSpacing: CGFloat = 3
         static let ratingStarSize: CGFloat = 13
-        static let ratingBadgeHorizontalPadding: CGFloat = 7
+        static let ratingBadgeLeadingPadding: CGFloat = 5
+        static let ratingBadgeTrailingPadding: CGFloat = 7
+        static let ratingBadgeBackgroundOpacity: Double = 0.92
+        static let textSpacing: CGFloat = 2
+        static let textHorizontalPadding: CGFloat = 2
     }
 
     var posterWidth: CGFloat? = nil
@@ -21,26 +25,32 @@ struct ContentPosterCard: View {
     var year: String
 
     var body: some View {
-        VStack(spacing: Constants.Spacing.xs) {
+        VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
             posterImage
+                .background(AppColor.backgrounds.fill)
                 .roundedCorners(Constants.CornerRadius.poster)
+                .posterShadow()
                 .overlay(alignment: .topLeading) {
                     if !rate.isEmpty {
                         ratingBadge
                     }
                 }
 
-            Text(title)
-                .font(AppFont.headline.font)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .foregroundStyle(AppColor.text.textPrimary)
-                .lineLimit(1)
+            VStack(alignment: .leading, spacing: Layout.textSpacing) {
+                Text(title)
+                    .font(AppFont.subheadlineSemibold.font)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(AppColor.text.textPrimary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
 
-            Text(year)
-                .font(AppFont.footnote.font)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .foregroundStyle(AppColor.text.textSecondary)
-                .lineLimit(1)
+                Text(year)
+                    .font(AppFont.footnote.font)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(AppColor.text.textSecondary)
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, Layout.textHorizontalPadding)
         }
         .frame(width: posterWidth)
     }
@@ -57,11 +67,17 @@ struct ContentPosterCard: View {
 
             Text(verbatim: rate)
                 .font(AppFont.captionBold.font)
+                .monospacedDigit()
                 .foregroundStyle(AppColor.text.textPrimary)
         }
-        .padding(.horizontal, Layout.ratingBadgeHorizontalPadding)
+        .padding(.leading, Layout.ratingBadgeLeadingPadding)
+        .padding(.trailing, Layout.ratingBadgeTrailingPadding)
         .frame(height: Constants.Size.ratingBadgeHeight)
-        .background(AppColor.backgrounds.background, in: Capsule())
+        .background(
+            AppColor.backgrounds.surface.opacity(Layout.ratingBadgeBackgroundOpacity),
+            in: Capsule()
+        )
+        .ratingBadgeShadow()
         .padding([.top, .leading], Constants.Spacing.xs)
     }
 

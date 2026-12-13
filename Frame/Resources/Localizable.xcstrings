@@ -1,6 +1,186 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "contentDetail.addToFavorites.title" : {
+      "comment" : "EN: Button title to add the current movie or series to favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya diziyi favorilere eklemek için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Favorites"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilere Ekle"
+          }
+        }
+      }
+    },
+    "contentDetail.addedToFavorites.title" : {
+      "comment" : "EN: Button title shown when the current movie or series is already in favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya dizi favorilerde olduğunda gösterilen buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added to Favorites"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilere Eklendi"
+          }
+        }
+      }
+    },
+    "contentDetail.back.accessibility.label" : {
+      "comment" : "EN: Accessibility label for the floating back button on ContentDetail.\nTR: İçerik detay ekranındaki sabit geri düğmesi için erişilebilirlik etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri"
+          }
+        }
+      }
+    },
+    "contentDetail.cast.accessibility.hint" : {
+      "comment" : "EN: VoiceOver hint for tapping an actor card on ContentDetail.\nTR: İçerik detay ekranında bir oyuncu kartına dokunulduğunda okunan VoiceOver ipucu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens actor details."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncu detaylarını açar."
+          }
+        }
+      }
+    },
+    "contentDetail.cast.title" : {
+      "comment" : "EN: Section header for the cast carousel on ContentDetail.\nTR: İçerik detay ekranındaki oyuncular bölümü başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cast"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncular"
+          }
+        }
+      }
+    },
+    "contentDetail.overview.title" : {
+      "comment" : "EN: Section header for the overview text on ContentDetail.\nTR: İçerik detay ekranındaki konu bölümü başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overview"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konu"
+          }
+        }
+      }
+    },
+    "contentDetail.rating.sourceSuffix" : {
+      "comment" : "EN: Suffix displayed next to the rating score on ContentDetail.\nTR: İçerik detay ekranında puanın yanında gösterilen kaynak eki.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 10 · TMDB"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ 10 · TMDB"
+          }
+        }
+      }
+    },
+    "contentDetail.readLess.title" : {
+      "comment" : "EN: Button title to collapse the expanded overview text on ContentDetail.\nTR: İçerik detay ekranında genişletilmiş konu metnini daraltmak için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Less"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Az Göster"
+          }
+        }
+      }
+    },
+    "contentDetail.readMore.title" : {
+      "comment" : "EN: Button title to expand the truncated overview text on ContentDetail.\nTR: İçerik detay ekranında kısaltılmış konu metnini genişletmek için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read More"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devamını Oku"
+          }
+        }
+      }
+    },
+    "contentDetail.similar.title" : {
+      "comment" : "EN: Section header for the similar titles carousel on ContentDetail.\nTR: İçerik detay ekranındaki benzer yapımlar bölümü başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Similar Titles"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzer Yapımlar"
+          }
+        }
+      }
+    },
     "continue" : {
       "comment" : "EN: Primary button label on onboarding.\nTR: Tanıtım ekranındaki ana buton etiketi.",
       "extractionState" : "manual",

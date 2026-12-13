@@ -11,6 +11,7 @@ enum AppIcon {
     static let appIcon = Image(.appLogo)
 
     enum common {
+        static let personPlaceholder = Image(.personPlaceholder)
         static let posterPlaceholderFilmCard = Image(.posterPlaceholderFilmCard)
     }
 
@@ -25,6 +26,8 @@ enum AppIcon {
         static let cup = Image(.iconCup)
         static let faceSmiling = Image(.iconFaceSmiling)
         static let film = Image(.iconFilm)
+        static let heart = Image(.iconHeart)
+        static let heartFill = Image(.iconHeartFill)
         static let mappin = Image(.iconMappin)
         static let moon = Image(.iconMoon)
         static let person = Image(.iconPerson)
