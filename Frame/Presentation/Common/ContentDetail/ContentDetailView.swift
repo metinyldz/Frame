@@ -9,15 +9,11 @@ import SwiftUI
 
 struct ContentDetailView: View {
     @Environment(NavigationState.self) private var navigationState
-    @Environment(\.dismiss) private var dismiss
     @State private var viewModel: ContentDetailViewModel
 
     private enum Layout {
         static let contentTopOffset: CGFloat = 240
         static let contentBottomPadding: CGFloat = 58
-        static let backButtonTopOffset: CGFloat = 4
-        static let backButtonBackgroundOpacity: Double = 0.92
-        static let backButtonIconSize: CGFloat = 20
         static let posterWidth: CGFloat = 120
         static let posterHeight: CGFloat = 180
         static let headerTextSpacing: CGFloat = 6
@@ -38,7 +34,7 @@ struct ContentDetailView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack(alignment: .top) {
             AppColor.backgrounds.background
                 .ignoresSafeArea()
 
@@ -69,31 +65,7 @@ struct ContentDetailView: View {
                 }
             }
             .ignoresSafeArea(edges: .top)
-
-            backButton
-                .padding(.top, Layout.backButtonTopOffset)
-                .padding(.leading, Constants.Spacing.screenHorizontal)
         }
-        .toolbar(.hidden, for: .navigationBar)
-    }
-
-    private var backButton: some View {
-        Button(action: handleBackTap) {
-            AppIcon.icons.chevronLeft
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: Layout.backButtonIconSize, height: Layout.backButtonIconSize)
-                .foregroundStyle(AppColor.text.textPrimary)
-                .frame(width: Constants.Size.iconButton, height: Constants.Size.iconButton)
-                .background(
-                    AppColor.backgrounds.surface.opacity(Layout.backButtonBackgroundOpacity),
-                    in: Circle()
-                )
-                .floatingButtonShadow()
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("contentDetail.back.accessibility.label")
     }
 
     private var headerSection: some View {
@@ -291,14 +263,6 @@ struct ContentDetailView: View {
                 .padding(.horizontal, Constants.Spacing.screenHorizontal)
             }
             .scrollClipDisabled()
-        }
-    }
-
-    private func handleBackTap() {
-        if navigationState.isTabBarHidden {
-            navigationState.pop(tab: navigationState.selectedTab)
-        } else {
-            dismiss()
         }
     }
 }

@@ -12,13 +12,8 @@ struct CastDetailHeroView: View {
         static let height: CGFloat = 450
         static let borderWidth: CGFloat = 1
         static let borderOpacity: Double = 0.06
-        static let headCenterXRatio: CGFloat = 0.50
-        static let headCenterYRatio: CGFloat = 0.40
-        static let headRadiusRatio: CGFloat = 0.17
-        static let svgDiagonalDivisor: CGFloat = 2
-        static let shoulderRadiusXRatio: CGFloat = 0.37
-        static let shoulderRadiusYRatio: CGFloat = 0.36
-        static let silhouetteColor = Color(red: 196 / 255, green: 200 / 255, blue: 207 / 255)
+        static let placeholderIconSize: CGFloat = 136
+        static let placeholderIconOpacity: Double = 0.3
         static let gradientClearEndLocation: CGFloat = 0.55
         static let gradientMidLocation: CGFloat = 0.88
         static let gradientMidOpacity: Double = 0.88
@@ -27,43 +22,17 @@ struct CastDetailHeroView: View {
     let profileImageURL: URL?
 
     var body: some View {
-        // TODO: Load real profile image from profileImageURL when available
-        Canvas { context, size in
-            context.fill(
-                Path(CGRect(origin: .zero, size: size)),
-                with: .color(AppColor.backgrounds.fill)
-            )
+        ZStack {
+            AppColor.backgrounds.fill
 
-            let normalizedLength = hypot(size.width, size.height) / sqrt(Layout.svgDiagonalDivisor)
-            let headRadius = normalizedLength * Layout.headRadiusRatio
-            let centerX = size.width * Layout.headCenterXRatio
-            let headCenterY = size.height * Layout.headCenterYRatio
-
-            let headRect = CGRect(
-                x: centerX - headRadius,
-                y: headCenterY - headRadius,
-                width: headRadius * 2,
-                height: headRadius * 2
-            )
-            context.fill(
-                Path(ellipseIn: headRect),
-                with: .color(Layout.silhouetteColor)
-            )
-
-            let shoulderRx = size.width * Layout.shoulderRadiusXRatio
-            let shoulderRy = size.height * Layout.shoulderRadiusYRatio
-            let shoulderRect = CGRect(
-                x: centerX - shoulderRx,
-                y: size.height - shoulderRy,
-                width: shoulderRx * 2,
-                height: shoulderRy * 2
-            )
-            context.fill(
-                Path(ellipseIn: shoulderRect),
-                with: .color(Layout.silhouetteColor)
-            )
+            // TODO: Load real profile image from profileImageURL when available
+            Image(systemName: "person.fill")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Layout.placeholderIconSize, height: Layout.placeholderIconSize)
+                .foregroundStyle(AppColor.text.textSecondary.opacity(Layout.placeholderIconOpacity))
         }
-        .containerRelativeFrame(.horizontal)
+        .frame(maxWidth: .infinity)
         .frame(height: Layout.height)
         .clipped()
         .overlay {

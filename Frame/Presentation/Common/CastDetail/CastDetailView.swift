@@ -9,16 +9,12 @@ import SwiftUI
 
 struct CastDetailView: View {
     @Environment(NavigationState.self) private var navigationState
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var viewModel: CastDetailViewModel
 
     private enum Layout {
         static let contentTopOffset: CGFloat = 386
         static let contentBottomPadding: CGFloat = 58
-        static let backButtonTopOffset: CGFloat = 4
-        static let backButtonBackgroundOpacity: Double = 0.92
-        static let backButtonIconSize: CGFloat = 20
         static let infoCardTopSpacing: CGFloat = 20
         static let biographyCollapsedLineLimit: Int = 4
         static let biographyLineSpacing: CGFloat = 2
@@ -41,7 +37,7 @@ struct CastDetailView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack(alignment: .top) {
             AppColor.backgrounds.background
                 .ignoresSafeArea()
 
@@ -69,31 +65,7 @@ struct CastDetailView: View {
                 }
             }
             .ignoresSafeArea(edges: .top)
-
-            backButton
-                .padding(.top, Layout.backButtonTopOffset)
-                .padding(.leading, Constants.Spacing.screenHorizontal)
         }
-        .toolbar(.hidden, for: .navigationBar)
-    }
-
-    private var backButton: some View {
-        Button(action: handleBackTap) {
-            AppIcon.icons.chevronLeft
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: Layout.backButtonIconSize, height: Layout.backButtonIconSize)
-                .foregroundStyle(AppColor.text.textPrimary)
-                .frame(width: Constants.Size.iconButton, height: Constants.Size.iconButton)
-                .background(
-                    AppColor.backgrounds.surface.opacity(Layout.backButtonBackgroundOpacity),
-                    in: Circle()
-                )
-                .floatingButtonShadow()
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("contentDetail.back.accessibility.label")
     }
 
     private var nameSection: some View {
@@ -203,14 +175,6 @@ struct CastDetailView: View {
                 }
             }
             .padding(.horizontal, Constants.Spacing.screenHorizontal)
-        }
-    }
-
-    private func handleBackTap() {
-        if navigationState.isTabBarHidden {
-            navigationState.pop(tab: navigationState.selectedTab)
-        } else {
-            dismiss()
         }
     }
 }

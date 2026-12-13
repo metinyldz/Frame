@@ -40,13 +40,6 @@ enum AppShadow {
         }
     }
 
-    enum floatingButton {
-        static let color = Color(.framePrimaryText).opacity(0.18)
-        static let radius: CGFloat = 3
-        static let x: CGFloat = 0
-        static let y: CGFloat = 1
-    }
-
     enum ratingBadge {
         static let color = Color.black.opacity(0.12)
         static let radius: CGFloat = 3
@@ -78,14 +71,6 @@ extension View {
                     radius: AppShadow.detailPoster.ambient.radius,
                     x: AppShadow.detailPoster.ambient.x,
                     y: AppShadow.detailPoster.ambient.y)
-    }
-
-    func floatingButtonShadow() -> some View {
-        self
-            .shadow(color: AppShadow.floatingButton.color,
-                    radius: AppShadow.floatingButton.radius,
-                    x: AppShadow.floatingButton.x,
-                    y: AppShadow.floatingButton.y)
     }
 
     func ratingBadgeShadow() -> some View {

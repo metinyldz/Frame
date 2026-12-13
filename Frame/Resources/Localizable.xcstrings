@@ -127,24 +127,6 @@
         }
       }
     },
-    "contentDetail.back.accessibility.label" : {
-      "comment" : "EN: Accessibility label for the floating back button on ContentDetail.\nTR: İçerik detay ekranındaki sabit geri düğmesi için erişilebilirlik etiketi.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geri"
-          }
-        }
-      }
-    },
     "contentDetail.cast.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for tapping an actor card on ContentDetail.\nTR: İçerik detay ekranında bir oyuncu kartına dokunulduğunda okunan VoiceOver ipucu.",
       "extractionState" : "manual",
