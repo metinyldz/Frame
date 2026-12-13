@@ -14,7 +14,7 @@ struct SearchView: View {
         VStack {
             Text("tab.search")
             Button("home.goToContentDetail.title") {
-                navigationState.navigate(tab: .search, to: .contentDetail)
+                navigationState.navigate(tab: .search, to: .contentDetail(title: "2026", items: "2 sa 18 dk"))
             }
             .accessibilityHint("home.goToContentDetail.accessibility.hint")
             Button("home.goToCastDetail.title") {

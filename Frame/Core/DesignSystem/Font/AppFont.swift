@@ -57,7 +57,7 @@ enum AppFont {
         let size: CGFloat
         let lineHeight: CGFloat
         let weight: Font.Weight
-        let tracking: CGFloat
+        let trackingEm: CGFloat
         let isUppercase: Bool
         private let baseFont: Font
 
@@ -66,13 +66,13 @@ enum AppFont {
             lineHeight: CGFloat,
             weight: Weight,
             baseFont: Font,
-            tracking: CGFloat = 0,
+            trackingEm: CGFloat = 0,
             isUppercase: Bool = false
         ) {
             self.size = size
             self.lineHeight = lineHeight
             self.weight = weight.fontWeight
-            self.tracking = tracking
+            self.trackingEm = trackingEm
             self.isUppercase = isUppercase
             self.baseFont = baseFont
         }
@@ -84,6 +84,16 @@ enum AppFont {
         func font(_ weight: Weight) -> Font {
             baseFont.weight(weight.fontWeight)
         }
+
+        /// SwiftUI point tracking calculated from `size * trackingEm`.
+        var tracking: CGFloat {
+            AppFont.tracking(em: trackingEm, size: size)
+        }
+
+        /// Calculates SwiftUI point tracking for a custom `em` value using this style's `size`.
+        func tracking(em: CGFloat) -> CGFloat {
+            AppFont.tracking(em: em, size: size)
+        }
     }
 
     static func system(
@@ -92,6 +102,11 @@ enum AppFont {
         design: Font.Design = .default
     ) -> Font {
         .system(size: size, weight: weight.fontWeight, design: design)
+    }
+
+    /// Converts an `em`-based letter-spacing value (e.g. `-0.02`) into SwiftUI points for the given font size.
+    static func tracking(em: CGFloat, size: CGFloat) -> CGFloat {
+        size * em
     }
 
     // MARK: - Base Styles
@@ -108,17 +123,17 @@ enum AppFont {
 
     // MARK: - Extended Styles
 
-    static let display = Style(size: 40, lineHeight: 48, weight: .heavy, baseFont: .system(size: 40), tracking: -1.0)
-    static let largeTitleHeavy = Style(size: 34, lineHeight: 41, weight: .heavy, baseFont: .largeTitle, tracking: -0.68)
-    static let title1Heavy = Style(size: 28, lineHeight: 34, weight: .heavy, baseFont: .title, tracking: -0.56)
+    static let display = Style(size: 40, lineHeight: 48, weight: .heavy, baseFont: .system(size: 40), trackingEm: -0.025)
+    static let largeTitleHeavy = Style(size: 34, lineHeight: 41, weight: .heavy, baseFont: .largeTitle, trackingEm: -0.02)
+    static let title1Heavy = Style(size: 28, lineHeight: 34, weight: .heavy, baseFont: .title, trackingEm: -0.02)
     static let bodyLong = Style(size: 17, lineHeight: 24, weight: .regular, baseFont: .body)
     static let subheadlineMedium = Style(size: 15, lineHeight: 20, weight: .medium, baseFont: .subheadline)
     static let subheadlineSemibold = Style(size: 15, lineHeight: 20, weight: .semibold, baseFont: .subheadline)
     static let subheadlineBold = Style(size: 15, lineHeight: 20, weight: .bold, baseFont: .subheadline)
     static let footnoteMedium = Style(size: 13, lineHeight: 18, weight: .medium, baseFont: .footnote)
     static let footnoteSemibold = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote)
-    static let eyebrow = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote, tracking: 1.04, isUppercase: true)
+    static let eyebrow = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote, trackingEm: 0.08, isUppercase: true)
     static let captionMedium = Style(size: 12, lineHeight: 16, weight: .medium, baseFont: .caption)
     static let captionBold = Style(size: 12, lineHeight: 16, weight: .bold, baseFont: .caption)
-    static let wordmark = Style(size: 13, lineHeight: 16, weight: .heavy, baseFont: .system(size: 13), tracking: 2.6, isUppercase: true)
+    static let wordmark = Style(size: 13, lineHeight: 16, weight: .heavy, baseFont: .system(size: 13), trackingEm: 0.2, isUppercase: true)
 }

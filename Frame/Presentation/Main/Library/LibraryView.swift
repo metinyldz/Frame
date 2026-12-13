@@ -14,7 +14,7 @@ struct LibraryView: View {
         VStack {
             Text("tab.library")
             Button("home.goToContentDetail.title") {
-                navigationState.navigate(tab: .library, to: .contentDetail)
+                navigationState.navigate(tab: .library, to: .contentDetail(title: "2026", items: "2 sa 18 dk"))
             }
             .accessibilityHint("home.goToContentDetail.accessibility.hint")
             Button("home.goToCastDetail.title") {

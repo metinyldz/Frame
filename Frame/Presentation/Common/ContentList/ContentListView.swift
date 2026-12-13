@@ -12,7 +12,7 @@ struct ContentListView: View {
 
     private enum Layout {
         static let columnCount = 2
-        static let titleTracking: CGFloat = -0.68
+        static let titleTrackingEm: CGFloat = -0.02
     }
 
     let title: String
@@ -59,14 +59,14 @@ struct ContentListView: View {
     private var headerTitle: some View {
         Text(LocalizedStringKey(title))
             .font(AppFont.largeTitle.font)
-            .tracking(Layout.titleTracking)
+            .tracking(AppFont.largeTitle.tracking(em: Layout.titleTrackingEm))
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(AppColor.text.textPrimary)
             .accessibilityAddTraits(.isHeader)
     }
 
     private func navigateToContentDetail(for item: ContentListItem) {
-        navigationState.navigate(to: .contentDetail)
+        navigationState.navigate(to: .contentDetail(title: "2026", items: "2 sa 18 dk"))
     }
 }
 
