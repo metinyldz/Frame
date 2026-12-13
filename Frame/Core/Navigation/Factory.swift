@@ -18,8 +18,8 @@ class Factory {
         switch route {
         case .contentDetail(let title, let durations):
             ContentDetailView(year: title, duration: durations)
-        case .castDetail:
-            CastDetailView()
+        case .castDetail(let id, let name):
+            CastDetailView(personId: id, personName: name)
         case .contentList(let title, let items):
             ContentListView(title: title, items: items)
         }

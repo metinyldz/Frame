@@ -18,7 +18,7 @@ struct SearchView: View {
             }
             .accessibilityHint("home.goToContentDetail.accessibility.hint")
             Button("home.goToCastDetail.title") {
-                navigationState.navigate(tab: .search, to: .castDetail)
+                navigationState.navigate(tab: .search, to: .castDetail())
             }
             .accessibilityHint("home.goToCastDetail.accessibility.hint")
         }

@@ -247,7 +247,9 @@ struct ContentDetailView: View {
                 HStack(alignment: .top, spacing: Constants.Spacing.sm) {
                     ForEach(viewModel.content.cast) { member in
                         Button {
-                            navigationState.navigate(to: .castDetail)
+                            navigationState.navigate(
+                                to: .castDetail(id: member.id, name: member.name)
+                            )
                         } label: {
                             ContentDetailCastCard(item: member)
                         }

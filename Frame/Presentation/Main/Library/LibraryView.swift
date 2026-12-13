@@ -18,7 +18,7 @@ struct LibraryView: View {
             }
             .accessibilityHint("home.goToContentDetail.accessibility.hint")
             Button("home.goToCastDetail.title") {
-                navigationState.navigate(tab: .library, to: .castDetail)
+                navigationState.navigate(tab: .library, to: .castDetail())
             }
             .accessibilityHint("home.goToCastDetail.accessibility.hint")
         }

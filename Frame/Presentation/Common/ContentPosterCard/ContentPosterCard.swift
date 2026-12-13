@@ -8,6 +8,25 @@
 import SwiftUI
 
 struct ContentPosterCard: View {
+    enum TextSize {
+        case regular
+        case compact
+
+        var titleFont: Font {
+            switch self {
+            case .regular: AppFont.subheadlineSemibold.font
+            case .compact: AppFont.footnoteSemibold.font
+            }
+        }
+
+        var yearFont: Font {
+            switch self {
+            case .regular: AppFont.footnote.font
+            case .compact: AppFont.caption.font
+            }
+        }
+    }
+
     private enum Layout {
         static let ratingBadgeSpacing: CGFloat = 3
         static let ratingStarSize: CGFloat = 13
@@ -19,6 +38,7 @@ struct ContentPosterCard: View {
     }
 
     var posterWidth: CGFloat? = nil
+    var textSize: TextSize = .regular
     var imageUrl: URL?
     var rate: String
     var title: String
@@ -38,14 +58,14 @@ struct ContentPosterCard: View {
 
             VStack(alignment: .leading, spacing: Layout.textSpacing) {
                 Text(title)
-                    .font(AppFont.subheadlineSemibold.font)
+                    .font(textSize.titleFont)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .foregroundStyle(AppColor.text.textPrimary)
                     .lineLimit(1)
                     .truncationMode(.tail)
 
                 Text(year)
-                    .font(AppFont.footnote.font)
+                    .font(textSize.yearFont)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .foregroundStyle(AppColor.text.textSecondary)
                     .lineLimit(1)

@@ -1,6 +1,96 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "castDetail.biography.title" : {
+      "comment" : "EN: Section header for the biography text on CastDetail.\nTR: Oyuncu detay ekranındaki biyografi bölümü başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biography"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyografi"
+          }
+        }
+      }
+    },
+    "castDetail.birthDate.label" : {
+      "comment" : "EN: Label for the birth date row in the info card on CastDetail.\nTR: Oyuncu detay ekranındaki bilgi kartında doğum tarihi satırı etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date of Birth"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğum tarihi"
+          }
+        }
+      }
+    },
+    "castDetail.birthPlace.label" : {
+      "comment" : "EN: Label for the place of birth row in the info card on CastDetail.\nTR: Oyuncu detay ekranındaki bilgi kartında doğum yeri satırı etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place of Birth"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğum yeri"
+          }
+        }
+      }
+    },
+    "castDetail.department.acting" : {
+      "comment" : "EN: Subtitle label shown below the actor name when known_for_department is Acting.\nTR: Oyuncu adının altında known_for_department Acting olduğunda gösterilen alt başlık.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actor"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncu"
+          }
+        }
+      }
+    },
+    "castDetail.knownFor.title" : {
+      "comment" : "EN: Section header for the filmography grid on CastDetail.\nTR: Oyuncu detay ekranındaki yer aldığı yapımlar bölümü başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known For"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yer Aldığı Yapımlar"
+          }
+        }
+      }
+    },
     "contentDetail.addToFavorites.title" : {
       "comment" : "EN: Button title to add the current movie or series to favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya diziyi favorilere eklemek için kullanılan buton başlığı.",
       "extractionState" : "manual",
