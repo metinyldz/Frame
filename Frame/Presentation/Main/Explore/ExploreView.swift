@@ -14,6 +14,7 @@ struct ExploreView: View {
         static let brandIconSize: CGFloat = 22
         static let brandIconCornerRadius: CGFloat = 5
         static let titleTopSpacing: CGFloat = 26
+        static let placeholderRuntime = "2 sa 18 dk"
     }
 
     var body: some View {
@@ -84,7 +85,7 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
+                posterCardButton(
                     posterWidth: Constants.Size.featuredPosterWidth,
                     rate: "8,0",
                     title: "Son Fener",
@@ -103,7 +104,7 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
+                posterCardButton(
                     posterWidth: Constants.Size.posterWidth,
                     rate: "8,0",
                     title: "Kum Saati",
@@ -122,7 +123,7 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
+                posterCardButton(
                     posterWidth: Constants.Size.posterWidth,
                     rate: "8,0",
                     title: "Kuzey Hattı",
@@ -133,16 +134,24 @@ struct ExploreView: View {
     }
     
     private var popularActors: some View {
-        ExploreContentSectionView(
+        let actorName = "Metin Yıldız"
+        return ExploreContentSectionView(
             title: "explore.popularActors.title",
             showsSeeAll: false
         ) {
-            ForEach(0..<27, id: \.self) { _ in
-                PersonCard(
-                    cardSize: CGSize(width: 80, height: 80),
-                    title: "Metin Yıldız",
-                    description: "Kum Saati, Frame, Derin Mavi, . asd as dasdas das ."
-                )
+            ForEach(0..<27, id: \.self) { index in
+                Button {
+                    navigateToCastDetail(id: index, name: actorName)
+                } label: {
+                    PersonCard(
+                        cardSize: CGSize(width: 80, height: 80),
+                        title: actorName,
+                        description: "Kum Saati, Frame, Derin Mavi, . asd as dasdas das ."
+                    )
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("contentDetail.cast.accessibility.hint")
             }
         }
     }
@@ -156,7 +165,7 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
+                posterCardButton(
                     posterWidth: Constants.Size.posterWidth,
                     rate: "8,0",
                     title: "Yüksek İrtifa",
@@ -175,7 +184,7 @@ struct ExploreView: View {
             navigateToContentList(title: title)
         } content: {
             ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
+                posterCardButton(
                     posterWidth: Constants.Size.posterWidth,
                     rate: "8,0",
                     title: "Derin Mavi",
@@ -189,6 +198,41 @@ struct ExploreView: View {
         navigationState.navigate(
             tab: .explore,
             to: .contentList(title: title, items: viewModel.makeMockContentListItems())
+        )
+    }
+
+    private func posterCardButton(
+        posterWidth: CGFloat,
+        rate: String,
+        title: String,
+        year: String
+    ) -> some View {
+        Button {
+            navigateToContentDetail(year: year)
+        } label: {
+            ContentPosterCard(
+                posterWidth: posterWidth,
+                rate: rate,
+                title: title,
+                year: year
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("home.goToContentDetail.accessibility.hint")
+    }
+
+    private func navigateToContentDetail(year: String) {
+        navigationState.navigate(
+            tab: .explore,
+            to: .contentDetail(title: year, items: Layout.placeholderRuntime)
+        )
+    }
+
+    private func navigateToCastDetail(id: Int, name: String) {
+        navigationState.navigate(
+            tab: .explore,
+            to: .castDetail(id: id, name: name)
         )
     }
 }
