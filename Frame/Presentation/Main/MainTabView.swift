@@ -67,7 +67,6 @@ struct MainTabView: View {
                     }
                 }
             }
-            .tabBarFade(isHidden: navigationState.isTabBarHidden)
             .tint(AppColor.accent.accentInk)
         } else {
             // Fallback on earlier versions
