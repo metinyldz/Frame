@@ -652,42 +652,6 @@
     "Hello World" : {
 
     },
-    "home.goToCastDetail.accessibility.hint" : {
-      "comment" : "EN: VoiceOver hint for the Go To Cast Detail button on Home.\nTR: Ana sayfadaki Oyuncu Detayına Git butonu için VoiceOver ipucu.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the cast detail screen."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oyuncu detay ekranını açar."
-          }
-        }
-      }
-    },
-    "home.goToCastDetail.title" : {
-      "comment" : "EN: Button label on Home that navigates to the cast detail screen.\nTR: Ana sayfada oyuncu detay ekranına giden butonun etiketi.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go To Cast Detail"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oyuncu Detayına Git"
-          }
-        }
-      }
-    },
     "home.goToContentDetail.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Go To Content Detail button on Home.\nTR: Ana sayfadaki İçerik Detayına Git butonu için VoiceOver ipucu.",
       "extractionState" : "manual",
@@ -702,24 +666,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İçerik detay ekranını açar."
-          }
-        }
-      }
-    },
-    "home.goToContentDetail.title" : {
-      "comment" : "EN: Button label on Home that navigates to the content detail screen.\nTR: Ana sayfada içerik detay ekranına giden butonun etiketi.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go To Content Detail"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İçerik Detayına Git"
           }
         }
       }
