@@ -62,13 +62,13 @@ struct ExploreView: View {
                     .accessibilityHidden(true)
                 
                 Text(verbatim: "FRAME")
-                    .font(AppFont.wordmark.font)
+                    .font(AppFont.captionWordmark.font)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .foregroundStyle(AppColor.text.textPrimary)
             }
             
             Text("explore.title")
-                .font(AppFont.largeTitle.font)
+                .font(AppFont.heading5.font)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .accessibilityAddTraits(.isHeader)

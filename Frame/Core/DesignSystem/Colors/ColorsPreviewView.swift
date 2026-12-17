@@ -50,7 +50,7 @@ struct ColorsPreviewView: View {
                 ForEach(groups) { group in
                     VStack(alignment: .leading, spacing: 12) {
                         Text(group.name)
-                            .font(AppFont.title3.font)
+                            .font(AppFont.heading10.font)
                             .foregroundStyle(Color(.framePrimaryText))
                         LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
                             ForEach(group.swatches) { swatch in
@@ -84,12 +84,12 @@ private struct SwatchRow: View {
  
             VStack(alignment: .leading, spacing: 2) {
                 Text(swatch.name)
-                    .font(AppFont.subheadlineSemibold.font)
+                    .font(AppFont.linkSemibold.font)
                     .foregroundStyle(Color(.framePrimaryText))
                 Text("Dark \(Self.describe(swatch.resource, scheme: .dark))")
                 Text("Light \(Self.describe(swatch.resource, scheme: .light))")
             }
-            .font(AppFont.caption.font.monospaced())
+            .font(AppFont.heading13.font.monospaced())
             .foregroundStyle(Color(.frameSecondaryText))
             Spacer(minLength: 0)
         }

@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Benzer Yapımlar" : {
+
+    },
+    "Bilim Kurgu" : {
+
+    },
     "castDetail.biography.title" : {
       "comment" : "EN: Section header for the biography text on CastDetail.\nTR: Oyuncu detay ekranındaki biyografi bölümü başlığı.",
       "extractionState" : "manual",
@@ -91,24 +97,6 @@
         }
       }
     },
-    "contentDetail.addToFavorites.title" : {
-      "comment" : "EN: Button title to add the current movie or series to favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya diziyi favorilere eklemek için kullanılan buton başlığı.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to Favorites"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorilere Ekle"
-          }
-        }
-      }
-    },
     "contentDetail.addedToFavorites.title" : {
       "comment" : "EN: Button title shown when the current movie or series is already in favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya dizi favorilerde olduğunda gösterilen buton başlığı.",
       "extractionState" : "manual",
@@ -123,6 +111,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favorilere Eklendi"
+          }
+        }
+      }
+    },
+    "contentDetail.addToFavorites.title" : {
+      "comment" : "EN: Button title to add the current movie or series to favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya diziyi favorilere eklemek için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Favorites"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilere Ekle"
           }
         }
       }
@@ -270,6 +276,9 @@
           }
         }
       }
+    },
+    "Devamını Oku" : {
+
     },
     "error.network.badURL" : {
       "comment" : "Network error: the request URL could not be built.",
@@ -649,6 +658,9 @@
         }
       }
     },
+    "Favorilere Ekle" : {
+
+    },
     "Hello World" : {
 
     },
@@ -669,6 +681,9 @@
           }
         }
       }
+    },
+    "Konu" : {
+
     },
     "onboarding.continue.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",
@@ -867,6 +882,9 @@
           }
         }
       }
+    },
+    "Oyuncular" : {
+
     },
     "tab.home" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",

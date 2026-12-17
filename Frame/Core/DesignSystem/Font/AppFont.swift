@@ -109,31 +109,55 @@ enum AppFont {
         size * em
     }
 
-    // MARK: - Base Styles
+    // MARK: - Heading 3 · 44
+    static let heading3 = Style(size: 44, lineHeight: 52, weight: .heavy, baseFont: .system(size: 44), trackingEm: -0.025)
 
-    static let largeTitle = Style(size: 34, lineHeight: 41, weight: .bold, baseFont: .largeTitle)
-    static let title1 = Style(size: 28, lineHeight: 34, weight: .bold, baseFont: .title)
-    static let title2 = Style(size: 22, lineHeight: 28, weight: .bold, baseFont: .title2)
-    static let title3 = Style(size: 20, lineHeight: 25, weight: .semibold, baseFont: .title3)
-    static let headline = Style(size: 17, lineHeight: 22, weight: .semibold, baseFont: .headline)
-    static let body = Style(size: 17, lineHeight: 22, weight: .regular, baseFont: .body)
-    static let subheadline = Style(size: 15, lineHeight: 20, weight: .regular, baseFont: .subheadline)
-    static let footnote = Style(size: 13, lineHeight: 18, weight: .regular, baseFont: .footnote)
-    static let caption = Style(size: 12, lineHeight: 16, weight: .regular, baseFont: .caption)
+    // MARK: - Heading 4 · 40
+    static let heading4 = Style(size: 40, lineHeight: 48, weight: .heavy, baseFont: .system(size: 40), trackingEm: -0.025)
 
-    // MARK: - Extended Styles
+    // MARK: - Heading 5 · 34
+    static let heading5 = Style(size: 34, lineHeight: 41, weight: .bold, baseFont: .largeTitle, trackingEm: -0.02)
+    static let heading5Heavy = Style(size: 34, lineHeight: 41, weight: .heavy, baseFont: .largeTitle, trackingEm: -0.02)
 
-    static let display = Style(size: 40, lineHeight: 48, weight: .heavy, baseFont: .system(size: 40), trackingEm: -0.025)
-    static let largeTitleHeavy = Style(size: 34, lineHeight: 41, weight: .heavy, baseFont: .largeTitle, trackingEm: -0.02)
-    static let title1Heavy = Style(size: 28, lineHeight: 34, weight: .heavy, baseFont: .title, trackingEm: -0.02)
-    static let bodyLong = Style(size: 17, lineHeight: 24, weight: .regular, baseFont: .body)
-    static let subheadlineMedium = Style(size: 15, lineHeight: 20, weight: .medium, baseFont: .subheadline)
-    static let subheadlineSemibold = Style(size: 15, lineHeight: 20, weight: .semibold, baseFont: .subheadline)
-    static let subheadlineBold = Style(size: 15, lineHeight: 20, weight: .bold, baseFont: .subheadline)
-    static let footnoteMedium = Style(size: 13, lineHeight: 18, weight: .medium, baseFont: .footnote)
-    static let footnoteSemibold = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote)
-    static let eyebrow = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote, trackingEm: 0.08, isUppercase: true)
-    static let captionMedium = Style(size: 12, lineHeight: 16, weight: .medium, baseFont: .caption)
-    static let captionBold = Style(size: 12, lineHeight: 16, weight: .bold, baseFont: .caption)
-    static let wordmark = Style(size: 13, lineHeight: 16, weight: .heavy, baseFont: .system(size: 13), trackingEm: 0.2, isUppercase: true)
+    // MARK: - Heading 6 · 28
+    static let heading6 = Style(size: 28, lineHeight: 34, weight: .bold, baseFont: .title, trackingEm: -0.02)
+    static let heading6Heavy = Style(size: 28, lineHeight: 34, weight: .heavy, baseFont: .title, trackingEm: -0.02)
+
+    // MARK: - Heading 9 · 22
+    static let heading9 = Style(size: 22, lineHeight: 28, weight: .bold, baseFont: .title2, trackingEm: -0.01)
+
+    // MARK: - Heading 10 · 20
+    static let heading10 = Style(size: 20, lineHeight: 25, weight: .semibold, baseFont: .title3)
+    static let heading10Wordmark = Style(size: 20, lineHeight: 24, weight: .heavy, baseFont: .system(size: 20), trackingEm: 0.2, isUppercase: true)
+
+    // MARK: - Heading 12 · 17
+    static let heading12 = Style(size: 17, lineHeight: 22, weight: .regular, baseFont: .body)
+    static let heading12Semibold = Style(size: 17, lineHeight: 22, weight: .semibold, baseFont: .headline)
+    static let heading12Long = Style(size: 17, lineHeight: 24, weight: .regular, baseFont: .body)
+    static let heading12Relaxed = Style(size: 17, lineHeight: 26, weight: .regular, baseFont: .body)
+
+    // MARK: - Link · 15
+    static let link = Style(size: 15, lineHeight: 20, weight: .regular, baseFont: .subheadline)
+    static let linkMedium = Style(size: 15, lineHeight: 20, weight: .medium, baseFont: .subheadline)
+    static let linkSemibold = Style(size: 15, lineHeight: 20, weight: .semibold, baseFont: .subheadline)
+    static let linkBold = Style(size: 15, lineHeight: 20, weight: .bold, baseFont: .subheadline)
+    static let linkRelaxed = Style(size: 15, lineHeight: 21, weight: .regular, baseFont: .subheadline)
+
+    // MARK: - Caption · 13
+    static let caption = Style(size: 13, lineHeight: 18, weight: .regular, baseFont: .footnote)
+    static let captionMedium = Style(size: 13, lineHeight: 18, weight: .medium, baseFont: .footnote)
+    static let captionSemibold = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote)
+    static let captionCompact = Style(size: 13, lineHeight: 17, weight: .semibold, baseFont: .footnote)
+    static let captionEyebrow = Style(size: 13, lineHeight: 18, weight: .semibold, baseFont: .footnote, trackingEm: 0.08, isUppercase: true)
+    static let captionWordmark = Style(size: 13, lineHeight: 16, weight: .heavy, baseFont: .system(size: 13), trackingEm: 0.2, isUppercase: true)
+
+    // MARK: - Heading 13 · 12
+    static let heading13 = Style(size: 12, lineHeight: 16, weight: .regular, baseFont: .caption)
+    static let heading13Medium = Style(size: 12, lineHeight: 16, weight: .medium, baseFont: .caption)
+    static let heading13Semibold = Style(size: 12, lineHeight: 16, weight: .semibold, baseFont: .caption)
+    static let heading13Bold = Style(size: 12, lineHeight: 16, weight: .bold, baseFont: .caption)
+    static let heading13Tall = Style(size: 12, lineHeight: 17, weight: .regular, baseFont: .caption)
+
+    // MARK: - System · 10
+    static let system = Style(size: 10, lineHeight: 12, weight: .medium, baseFont: .caption2)
 }

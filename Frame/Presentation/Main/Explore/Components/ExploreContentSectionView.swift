@@ -37,7 +37,7 @@ struct ExploreContentSectionView<Content: View>: View {
         VStack(spacing: .zero) {
             HStack(spacing: .zero) {
                 Text(title)
-                    .font(AppFont.title2.font)
+                    .font(AppFont.heading9.font)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .foregroundStyle(AppColor.text.textPrimary)
                     .accessibilityAddTraits(.isHeader)
@@ -67,7 +67,7 @@ struct ExploreContentSectionView<Content: View>: View {
         let button = Button(action: action) {
             HStack(spacing: Layout.seeAllSpacing) {
                 Text("explore.seeAll.title")
-                    .font(AppFont.subheadline.font)
+                    .font(AppFont.link.font)
                     .foregroundStyle(AppColor.text.textSecondary)
 
                 Image(systemName: "chevron.right")

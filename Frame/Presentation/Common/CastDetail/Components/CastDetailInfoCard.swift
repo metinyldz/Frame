@@ -65,13 +65,13 @@ struct CastDetailInfoCard: View {
                             .accessibilityHidden(true)
 
                         Text(row.label)
-                            .font(AppFont.subheadline.font)
+                            .font(AppFont.link.font)
                             .foregroundStyle(AppColor.text.textSecondary)
 
                         Spacer(minLength: Constants.Spacing.sm)
 
                         Text(verbatim: row.value)
-                            .font(AppFont.subheadlineMedium.font)
+                            .font(AppFont.linkMedium.font)
                             .foregroundStyle(AppColor.text.textPrimary)
                             .multilineTextAlignment(.trailing)
                             .lineLimit(1)

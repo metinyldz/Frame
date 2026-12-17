@@ -8,267 +8,243 @@
 import SwiftUI
 
 struct ContentDetailView: View {
-    @Environment(NavigationState.self) private var navigationState
-    @State private var viewModel: ContentDetailViewModel
-
-    private enum Layout {
-        static let contentTopOffset: CGFloat = 240
-        static let contentBottomPadding: CGFloat = 58
-        static let posterWidth: CGFloat = 120
-        static let posterHeight: CGFloat = 180
-        static let headerTextSpacing: CGFloat = 6
-        static let headerTextBottomPadding: CGFloat = 2
-        static let headerTitleLineLimit: Int = 2
-        static let ratingGroupSpacing: CGFloat = 6
-        static let headerStarSize: CGFloat = 16
-        static let borderWidth: CGFloat = 1
-        static let favoriteButtonHorizontalPadding: CGFloat = 20
-        static let favoriteIconSize: CGFloat = 20
-        static let overviewCollapsedLineLimit: Int = 3
-        static let overviewLineSpacing: CGFloat = 2
-        static let overviewAnimationDuration: Double = 0.2
-    }
-
-    init(year: String? = nil, duration: String? = nil) {
-        _viewModel = State(initialValue: ContentDetailViewModel(year: year, duration: duration))
-    }
-
     var body: some View {
-        ZStack(alignment: .top) {
-            AppColor.backgrounds.background
-                .ignoresSafeArea()
-
-            ScrollView(showsIndicators: false) {
-                ZStack(alignment: .top) {
-                    ContentDetailBackdropView(backdropURL: viewModel.content.backdropURL)
-
-                    VStack(alignment: .leading, spacing: .zero) {
-                        headerSection
-                            .padding(.top, Layout.contentTopOffset)
-
-                        genreChipsSection
-                            .padding(.top, Constants.Spacing.md)
-
-                        favoriteButtonSection
-                            .padding(.top, Constants.Spacing.md)
-
-                        overviewSection
-                            .padding(.top, Constants.Spacing.lg)
-
-                        castSection
-                            .padding(.top, Constants.Spacing.md)
-
-                        similarSection
-                            .padding(.top, Constants.Spacing.xl)
-                    }
-                    .padding(.bottom, Layout.contentBottomPadding)
-                }
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: .zero) {
+                header
+                    .padding(.top, 180)
+                    .padding(.horizontal, 16)
+                
+                genreList
+                    .padding(.top, 16)
+                
+                favoriteButton
+                    .padding(.top, 24)
+                    .padding(.horizontal, 16)
+                
+                overview
+                    .padding(.top, 24)
+                    .padding(.horizontal, 16)
+                
+                castList
+                    .padding(.top, 24)
+                
+                relatedContents
+                    .padding(.top, 40)
             }
-            .ignoresSafeArea(edges: .top)
         }
     }
-
-    private var headerSection: some View {
-        HStack(alignment: .bottom, spacing: Constants.Spacing.md) {
-            // TODO: Load real poster image from viewModel.content.posterURL
+    
+    private var header: some View {
+        HStack(spacing: 16) {
             AppIcon.common.posterPlaceholderFilmCard
                 .resizable()
-                .scaledToFill()
-                .frame(width: Layout.posterWidth, height: Layout.posterHeight)
-                .background(AppColor.backgrounds.fill)
-                .roundedCorners(Constants.CornerRadius.poster)
-                .detailPosterShadow()
-
-            VStack(alignment: .leading, spacing: Layout.headerTextSpacing) {
-                Text(verbatim: viewModel.content.title)
-                    .font(AppFont.title1Heavy.font)
-                    .tracking(AppFont.title1Heavy.tracking)
-                    .foregroundStyle(AppColor.text.textPrimary)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(Layout.headerTitleLineLimit)
+                .frame(width: 120, height: 180)
+                .roundedCorners(12)
+                .clipped()
+          
+            VStack(spacing: 6) {
+                Text(verbatim: "Kum Saati")
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text(verbatim: "\(viewModel.content.releaseYear) · \(viewModel.content.runtimeText)")
-                    .font(AppFont.subheadline.font)
+                    .font(AppFont.heading6Heavy.font)
+                    .foregroundStyle(AppColor.text.textPrimary)
+                
+                Text(verbatim: "2026 · 2 sa 18 dk")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .font(AppFont.link.font)
                     .foregroundStyle(AppColor.text.textSecondary)
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                ratingRow
+                
+                HStack(spacing: .zero) {
+                    AppIcon.icons.starFill
+                        .renderingMode(.template)
+                        .foregroundStyle(AppColor.accent.accent)
+                    
+                    Text(verbatim: "8,4/ 10 · TMDB")
+                        .font(AppFont.linkBold.font)
+                        .foregroundStyle(AppColor.text.textSecondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.bottom, Layout.headerTextBottomPadding)
-        }
-        .padding(.horizontal, Constants.Spacing.screenHorizontal)
-    }
-
-    private var ratingRow: some View {
-        HStack(alignment: .center, spacing: Layout.ratingGroupSpacing) {
-            HStack(alignment: .center, spacing: Constants.Spacing.xxs) {
-                AppIcon.icons.starFill
-                    .renderingMode(.template)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Layout.headerStarSize, height: Layout.headerStarSize)
-                    .foregroundStyle(AppColor.accent.accent)
-                    .accessibilityHidden(true)
-
-                Text(verbatim: viewModel.content.voteAverageText)
-                    .font(AppFont.subheadlineBold.font)
-                    .monospacedDigit()
-                    .foregroundStyle(AppColor.text.textPrimary)
-            }
-
-            Text("contentDetail.rating.sourceSuffix")
-                .font(AppFont.footnote.font)
-                .foregroundStyle(AppColor.text.textSecondary)
         }
     }
-
-    private var genreChipsSection: some View {
+    
+    private var genreList: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Constants.Spacing.xs) {
-                ForEach(viewModel.content.genres, id: \.self) { genre in
-                    Text(verbatim: genre)
-                        .font(AppFont.footnoteMedium.font)
-                        .foregroundStyle(AppColor.text.textPrimary)
+            HStack(spacing: 8) {
+                Spacer(minLength: 16)
+                
+                ForEach(0..<5, id: \.self) { _ in
+                    Text("Bilim Kurgu")
                         .lineLimit(1)
-                        .padding(.horizontal, Constants.Spacing.sm)
-                        .frame(height: Constants.Size.chipHeight)
+                        .padding(8)
                         .background(AppColor.backgrounds.surface, in: Capsule())
-                        .overlay {
-                            Capsule()
-                                .strokeBorder(AppColor.lines.separator, lineWidth: Layout.borderWidth)
-                        }
+                        .overlay(Capsule().strokeBorder(AppColor.lines.separator, lineWidth: 1))
                 }
+                
+                Spacer(minLength: 16)
             }
-            .padding(.horizontal, Constants.Spacing.screenHorizontal)
         }
     }
-
-    private var favoriteButtonSection: some View {
+    
+    private var favoriteButton: some View {
         Button {
-            viewModel.toggleFavorite()
+            print("Favoriye eklendi")
         } label: {
-            HStack(spacing: Constants.Spacing.xs) {
-                (viewModel.isFavorite ? AppIcon.icons.heartFill : AppIcon.icons.heart)
-                    .renderingMode(.template)
+            HStack(spacing: 8) {
+                AppIcon.icons.heart
                     .resizable()
-                    .scaledToFit()
-                    .frame(width: Layout.favoriteIconSize, height: Layout.favoriteIconSize)
+                    .renderingMode(.template)
+                    .frame(width: 20, height: 20)
                     .foregroundStyle(AppColor.accent.accent)
-                    .accessibilityHidden(true)
-
-                Text(viewModel.isFavorite ? "contentDetail.addedToFavorites.title" : "contentDetail.addToFavorites.title")
-                    .font(AppFont.headline.font)
+                
+                Text("Favorilere Ekle")
                     .foregroundStyle(AppColor.text.textPrimary)
+                    .font(AppFont.heading12Semibold.font)
             }
-            .padding(.horizontal, Layout.favoriteButtonHorizontalPadding)
             .frame(maxWidth: .infinity)
-            .frame(height: Constants.Size.buttonHeight)
-            .background(
-                AppColor.backgrounds.surface,
-                in: RoundedRectangle(cornerRadius: Constants.CornerRadius.card, style: .continuous)
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: Constants.CornerRadius.card, style: .continuous)
-                    .strokeBorder(AppColor.lines.separator, lineWidth: Layout.borderWidth)
-            }
+            .padding(.vertical, 14)
         }
-        .buttonStyle(.plain)
-        .padding(.horizontal, Constants.Spacing.screenHorizontal)
-    }
+        .background(AppColor.backgrounds.surface, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(AppColor.lines.separator, lineWidth: 1))
 
-    private var overviewSection: some View {
-        VStack(alignment: .leading, spacing: .zero) {
-            Text("contentDetail.overview.title")
-                .font(AppFont.title3.font)
-                .foregroundStyle(AppColor.text.textPrimary)
+    }
+    
+    private var overview: some View {
+        VStack(spacing: 8) {
+            Text("Konu")
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityAddTraits(.isHeader)
-
-            Text(verbatim: viewModel.content.overview)
-                .font(AppFont.bodyLong.font)
-                .lineSpacing(Layout.overviewLineSpacing)
+                .lineLimit(1)
+                .font(AppFont.heading10.font)
                 .foregroundStyle(AppColor.text.textPrimary)
-                .multilineTextAlignment(.leading)
-                .lineLimit(viewModel.isOverviewExpanded ? nil : Layout.overviewCollapsedLineLimit)
+            
+            Text(verbatim: "Çölün ortasında zamanı durduran bir kum saati bulan genç haritacı Mira, kaybolan kervanların izini sürerken bin yıllık bir sırrın parçası olduğunu fark eder. Zaman daraldıkça geçmişi değiştirmenin bedelini de öğrenecektir.")
+                .lineLimit(nil)
+                .font(AppFont.heading12Long.font)
+                .foregroundStyle(AppColor.text.textPrimary)
+            HStack(spacing: .zero) {
+                Button {
+                    // TODO: Toggle the text between to show more or less
+                } label: {
+                    Text("Devamını Oku")
+                        .font(AppFont.linkSemibold.font)
+                        .foregroundStyle(AppColor.accent.accent)
+                }
+                .frame(height: 44)
+                
+                Spacer()
+            }
+        }
+    }
+    
+    private var castList: some View {
+        VStack(spacing: .zero) {
+            Text("Oyuncular")
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, Constants.Spacing.xs)
-
-            Button {
-                withAnimation(.easeInOut(duration: Layout.overviewAnimationDuration)) {
-                    viewModel.toggleOverview()
-                }
-            } label: {
-                Text(viewModel.isOverviewExpanded ? "contentDetail.readLess.title" : "contentDetail.readMore.title")
-                    .font(AppFont.subheadlineSemibold.font)
-                    .foregroundStyle(AppColor.accent.accentInk)
-                    .frame(height: Constants.Size.minTapTarget, alignment: .center)
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(.horizontal, Constants.Spacing.screenHorizontal)
-    }
-
-    private var castSection: some View {
-        VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
-            ContentDetailSectionHeader(title: "contentDetail.cast.title")
-
+                .font(AppFont.heading9.font)
+                .foregroundStyle(AppColor.text.textPrimary)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
+            
+            
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: Constants.Spacing.sm) {
-                    ForEach(viewModel.content.cast) { member in
-                        Button {
-                            navigationState.navigate(
-                                to: .castDetail(id: member.id, name: member.name)
-                            )
-                        } label: {
-                            ContentDetailCastCard(item: member)
+                HStack(spacing: 12) {
+                    Spacer(minLength: 16)
+                    
+                    ForEach(0..<5, id: \.self) { _ in
+                        VStack(spacing: .zero) {
+                            AppIcon.common.personPlaceholder
+                                .resizable()
+                                .frame(width: 80, height: 80)
+                                .aspectRatio(contentMode: .fit)
+                                .padding(.bottom, 8)
+                            
+                            Text(verbatim: "Deniz Arslan")
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .font(AppFont.captionSemibold.font)
+                                .foregroundStyle(AppColor.text.textPrimary)
+                                .lineLimit(2)
+                            
+                            Text(verbatim: "Mira")
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .font(AppFont.heading13.font)
+                                .foregroundStyle(AppColor.text.textSecondary)
+                                .lineLimit(2)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("contentDetail.cast.accessibility.hint")
+                        .frame(width: 80)
                     }
+                    
+                    Spacer(minLength: 16)
                 }
-                .padding(.horizontal, Constants.Spacing.screenHorizontal)
             }
         }
     }
-
-    private var similarSection: some View {
-        VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
-            ContentDetailSectionHeader(title: "contentDetail.similar.title")
-
+    
+    private var relatedContents: some View {
+        VStack(spacing: .zero) {
+            Text("Benzer Yapımlar")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .font(AppFont.heading9.font)
+                .foregroundStyle(AppColor.text.textPrimary)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
+            
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: Constants.Spacing.sm) {
-                    ForEach(viewModel.content.similarItems) { item in
-                        Button {
-                            navigationState.navigate(
-                                to: .contentDetail(
-                                    title: item.year,
-                                    items: viewModel.content.runtimeText
-                                )
-                            )
-                        } label: {
-                            ContentPosterCard(
-                                posterWidth: Constants.Size.posterWidth,
-                                rate: item.rate,
-                                title: item.title,
-                                year: item.year
-                            )
+                HStack(spacing: 12) {
+                    Spacer(minLength: 16)
+                    
+                    ForEach(0..<5, id: \.self) { _ in
+                        VStack(spacing: .zero) {
+                            AppIcon.common.posterPlaceholderFilmCard
+                                .resizable()
+                                .frame(width: 128, height: 192)
+                                .roundedCorners(12)
+                                .clipped()
+                                .overlay(alignment: .topLeading) {
+                                    HStack(spacing: 3) {
+                                        AppIcon.icons.starFill
+                                            .resizable()
+                                            .renderingMode(.template)
+                                            .frame(width: 13, height: 13)
+                                            .foregroundStyle(AppColor.accent.accent)
+                                            .aspectRatio(contentMode: .fit)
+                                            .padding(.leading, 8)
+                                        
+                                        Text(verbatim: "8,0")
+                                            .font(AppFont.heading13Bold.font)
+                                            .foregroundStyle(AppColor.text.textPrimary)
+                                            .lineLimit(1)
+                                            .padding(.trailing, 8)
+                                            .padding(.vertical, 4)
+                                        
+                                    }
+                                    .background(AppColor.backgrounds.surface, in: Capsule())
+                                    .padding(.top, 8)
+                                    .padding(.leading, 8)
+                                }
+                                .padding(.bottom, 8)
+                            
+                            Text(verbatim: "Yörünge")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .font(AppFont.linkSemibold.font)
+                                .foregroundStyle(AppColor.text.textPrimary)
+                                .lineLimit(2)
+                            
+                            Text(verbatim: "2026")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .font(AppFont.caption.font)
+                                .foregroundStyle(AppColor.text.textSecondary)
+                                .lineLimit(2)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("home.goToContentDetail.accessibility.hint")
+                        .frame(width: 128)
                     }
+                    
+                    Spacer(minLength: 16)
                 }
-                .padding(.horizontal, Constants.Spacing.screenHorizontal)
             }
-            .scrollClipDisabled()
         }
     }
 }
 
 #Preview {
-    ContentDetailView(year: "2026", duration: "2 sa 18 dk")
-        .environment(NavigationState())
-        .environment(\.locale, Locale(identifier: "tr"))
+    ContentDetailView()
 }

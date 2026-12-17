@@ -17,7 +17,7 @@ struct PrimaryActionButton: View {
             action()
         } label: {
             Text(LocalizedStringKey(title))
-                .font(AppFont.headline.font)
+                .font(AppFont.heading12Semibold.font)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .frame(maxWidth: .infinity)
                 .frame(height: Constants.Size.buttonHeight)

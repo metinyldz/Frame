@@ -18,28 +18,36 @@ struct FontsPreviewView: View {
     }
       
     static let styles: [Style] = [
-        Style(name: "largeTitle", size: AppFont.largeTitle.size, lineHeight: AppFont.largeTitle.lineHeight, font: AppFont.largeTitle.font),
-        Style(name: "title1", size: AppFont.title1.size, lineHeight: AppFont.title1.lineHeight, font: AppFont.title1.font),
-        Style(name: "title2", size: AppFont.title2.size, lineHeight: AppFont.title2.lineHeight, font: AppFont.title2.font),
-        Style(name: "title3", size: AppFont.title3.size, lineHeight: AppFont.title3.lineHeight, font: AppFont.title3.font),
-        Style(name: "headline", size: AppFont.headline.size, lineHeight: AppFont.headline.lineHeight, font: AppFont.headline.font),
-        Style(name: "body", size: AppFont.body.size, lineHeight: AppFont.body.lineHeight, font: AppFont.body.font),
-        Style(name: "subheadline", size: AppFont.subheadline.size, lineHeight: AppFont.subheadline.lineHeight, font: AppFont.subheadline.font),
-        Style(name: "footnote", size: AppFont.footnote.size, lineHeight: AppFont.footnote.lineHeight, font: AppFont.footnote.font),
+        Style(name: "heading3", size: AppFont.heading3.size, lineHeight: AppFont.heading3.lineHeight, font: AppFont.heading3.font),
+        Style(name: "heading4", size: AppFont.heading4.size, lineHeight: AppFont.heading4.lineHeight, font: AppFont.heading4.font),
+        Style(name: "heading5", size: AppFont.heading5.size, lineHeight: AppFont.heading5.lineHeight, font: AppFont.heading5.font),
+        Style(name: "heading5Heavy", size: AppFont.heading5Heavy.size, lineHeight: AppFont.heading5Heavy.lineHeight, font: AppFont.heading5Heavy.font),
+        Style(name: "heading6", size: AppFont.heading6.size, lineHeight: AppFont.heading6.lineHeight, font: AppFont.heading6.font),
+        Style(name: "heading6Heavy", size: AppFont.heading6Heavy.size, lineHeight: AppFont.heading6Heavy.lineHeight, font: AppFont.heading6Heavy.font),
+        Style(name: "heading9", size: AppFont.heading9.size, lineHeight: AppFont.heading9.lineHeight, font: AppFont.heading9.font),
+        Style(name: "heading10", size: AppFont.heading10.size, lineHeight: AppFont.heading10.lineHeight, font: AppFont.heading10.font),
+        Style(name: "heading10Wordmark", size: AppFont.heading10Wordmark.size, lineHeight: AppFont.heading10Wordmark.lineHeight, font: AppFont.heading10Wordmark.font),
+        Style(name: "heading12", size: AppFont.heading12.size, lineHeight: AppFont.heading12.lineHeight, font: AppFont.heading12.font),
+        Style(name: "heading12Semibold", size: AppFont.heading12Semibold.size, lineHeight: AppFont.heading12Semibold.lineHeight, font: AppFont.heading12Semibold.font),
+        Style(name: "heading12Long", size: AppFont.heading12Long.size, lineHeight: AppFont.heading12Long.lineHeight, font: AppFont.heading12Long.font),
+        Style(name: "heading12Relaxed", size: AppFont.heading12Relaxed.size, lineHeight: AppFont.heading12Relaxed.lineHeight, font: AppFont.heading12Relaxed.font),
+        Style(name: "link", size: AppFont.link.size, lineHeight: AppFont.link.lineHeight, font: AppFont.link.font),
+        Style(name: "linkMedium", size: AppFont.linkMedium.size, lineHeight: AppFont.linkMedium.lineHeight, font: AppFont.linkMedium.font),
+        Style(name: "linkSemibold", size: AppFont.linkSemibold.size, lineHeight: AppFont.linkSemibold.lineHeight, font: AppFont.linkSemibold.font),
+        Style(name: "linkBold", size: AppFont.linkBold.size, lineHeight: AppFont.linkBold.lineHeight, font: AppFont.linkBold.font),
+        Style(name: "linkRelaxed", size: AppFont.linkRelaxed.size, lineHeight: AppFont.linkRelaxed.lineHeight, font: AppFont.linkRelaxed.font),
         Style(name: "caption", size: AppFont.caption.size, lineHeight: AppFont.caption.lineHeight, font: AppFont.caption.font),
-        Style(name: "display", size: AppFont.display.size, lineHeight: AppFont.display.lineHeight, font: AppFont.display.font),
-        Style(name: "largeTitleHeavy", size: AppFont.largeTitleHeavy.size, lineHeight: AppFont.largeTitleHeavy.lineHeight, font: AppFont.largeTitleHeavy.font),
-        Style(name: "title1Heavy", size: AppFont.title1Heavy.size, lineHeight: AppFont.title1Heavy.lineHeight, font: AppFont.title1Heavy.font),
-        Style(name: "bodyLong", size: AppFont.bodyLong.size, lineHeight: AppFont.bodyLong.lineHeight, font: AppFont.bodyLong.font),
-        Style(name: "subheadlineMedium", size: AppFont.subheadlineMedium.size, lineHeight: AppFont.subheadlineMedium.lineHeight, font: AppFont.subheadlineMedium.font),
-        Style(name: "subheadlineSemibold", size: AppFont.subheadlineSemibold.size, lineHeight: AppFont.subheadlineSemibold.lineHeight, font: AppFont.subheadlineSemibold.font),
-        Style(name: "subheadlineBold", size: AppFont.subheadlineBold.size, lineHeight: AppFont.subheadlineBold.lineHeight, font: AppFont.subheadlineBold.font),
-        Style(name: "footnoteMedium", size: AppFont.footnoteMedium.size, lineHeight: AppFont.footnoteMedium.lineHeight, font: AppFont.footnoteMedium.font),
-        Style(name: "footnoteSemibold", size: AppFont.footnoteSemibold.size, lineHeight: AppFont.footnoteSemibold.lineHeight, font: AppFont.footnoteSemibold.font),
-        Style(name: "eyebrow", size: AppFont.eyebrow.size, lineHeight: AppFont.eyebrow.lineHeight, font: AppFont.eyebrow.font),
         Style(name: "captionMedium", size: AppFont.captionMedium.size, lineHeight: AppFont.captionMedium.lineHeight, font: AppFont.captionMedium.font),
-        Style(name: "captionBold", size: AppFont.captionBold.size, lineHeight: AppFont.captionBold.lineHeight, font: AppFont.captionBold.font),
-        Style(name: "wordmark", size: AppFont.wordmark.size, lineHeight: AppFont.wordmark.lineHeight, font: AppFont.wordmark.font)
+        Style(name: "captionSemibold", size: AppFont.captionSemibold.size, lineHeight: AppFont.captionSemibold.lineHeight, font: AppFont.captionSemibold.font),
+        Style(name: "captionCompact", size: AppFont.captionCompact.size, lineHeight: AppFont.captionCompact.lineHeight, font: AppFont.captionCompact.font),
+        Style(name: "captionEyebrow", size: AppFont.captionEyebrow.size, lineHeight: AppFont.captionEyebrow.lineHeight, font: AppFont.captionEyebrow.font),
+        Style(name: "captionWordmark", size: AppFont.captionWordmark.size, lineHeight: AppFont.captionWordmark.lineHeight, font: AppFont.captionWordmark.font),
+        Style(name: "heading13", size: AppFont.heading13.size, lineHeight: AppFont.heading13.lineHeight, font: AppFont.heading13.font),
+        Style(name: "heading13Medium", size: AppFont.heading13Medium.size, lineHeight: AppFont.heading13Medium.lineHeight, font: AppFont.heading13Medium.font),
+        Style(name: "heading13Semibold", size: AppFont.heading13Semibold.size, lineHeight: AppFont.heading13Semibold.lineHeight, font: AppFont.heading13Semibold.font),
+        Style(name: "heading13Bold", size: AppFont.heading13Bold.size, lineHeight: AppFont.heading13Bold.lineHeight, font: AppFont.heading13Bold.font),
+        Style(name: "heading13Tall", size: AppFont.heading13Tall.size, lineHeight: AppFont.heading13Tall.lineHeight, font: AppFont.heading13Tall.font),
+        Style(name: "system", size: AppFont.system.size, lineHeight: AppFont.system.lineHeight, font: AppFont.system.font)
     ]
  
     var body: some View {
@@ -48,7 +56,7 @@ struct FontsPreviewView: View {
                 ForEach(Self.styles) { style in
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(style.name) · \(Int(style.size)) / \(Int(style.lineHeight))")
-                            .font(AppFont.caption.font.monospaced())
+                            .font(AppFont.heading13.font.monospaced())
                             .foregroundStyle(AppColor.text.textSecondary)
                         Text("Kum Saati")
                             .font(style.font)
@@ -60,16 +68,16 @@ struct FontsPreviewView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Weights")
-                        .font(AppFont.title3.font)
+                        .font(AppFont.heading10.font)
                         .foregroundStyle(AppColor.text.textPrimary)
 
                     ForEach(AppFont.Weight.allCases, id: \.rawValue) { weight in
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(weight.rawValue) · \(weight.displayName)")
-                                .font(AppFont.caption.font.monospaced())
+                                .font(AppFont.heading13.font.monospaced())
                                 .foregroundStyle(AppColor.text.textSecondary)
                             Text("FRAME · Kum Saati")
-                                .font(AppFont.body.font(weight))
+                                .font(AppFont.heading12.font(weight))
                                 .foregroundStyle(AppColor.text.textPrimary)
                         }
                     }

@@ -20,13 +20,13 @@ struct PersonCard: View {
                 .aspectRatio(contentMode: .fit)
             
             Text(title)
-                .font(AppFont.eyebrow.font)
+                .font(AppFont.captionEyebrow.font)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .lineLimit(2)
             
             Text(description)
-                .font(AppFont.caption.font)
+                .font(AppFont.heading13.font)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(AppColor.text.textSecondary)
                 .lineLimit(1)

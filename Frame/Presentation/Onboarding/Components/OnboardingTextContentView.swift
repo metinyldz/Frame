@@ -22,10 +22,10 @@ struct OnboardingTextContentView: View {
             spacing: Constants.Spacing.lg
         ) {
             Text(title)
-                .font(AppFont.largeTitleHeavy.font)
+                .font(AppFont.heading5Heavy.font)
 
             Text(subtitle)
-                .font(AppFont.bodyLong.font)
+                .font(AppFont.heading12Long.font)
         }
         .multilineTextAlignment(alignment)
         .foregroundStyle(AppColor.text.textPrimary)

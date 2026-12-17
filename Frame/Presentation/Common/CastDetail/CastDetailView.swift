@@ -23,6 +23,7 @@ struct CastDetailView: View {
         static let gridRowSpacing: CGFloat = 20
         static let actingDepartmentKey = "Acting"
         static let placeholderRuntime = "2 sa 18 dk"
+        static let sectionHeaderTrackingEm: CGFloat = -0.01
     }
 
     private let gridColumns: [GridItem] = Array(
@@ -71,8 +72,8 @@ struct CastDetailView: View {
     private var nameSection: some View {
         VStack(alignment: .leading, spacing: .zero) {
             Text(verbatim: viewModel.person.name)
-                .font(AppFont.largeTitleHeavy.font)
-                .tracking(AppFont.largeTitleHeavy.tracking)
+                .font(AppFont.heading5Heavy.font)
+                .tracking(AppFont.heading5Heavy.tracking)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
@@ -93,7 +94,7 @@ struct CastDetailView: View {
                     Text(verbatim: department)
                 }
             }
-            .font(AppFont.body.font)
+            .font(AppFont.heading12.font)
             .foregroundStyle(AppColor.text.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -119,13 +120,13 @@ struct CastDetailView: View {
     private var biographySection: some View {
         VStack(alignment: .leading, spacing: .zero) {
             Text("castDetail.biography.title")
-                .font(AppFont.title3.font)
+                .font(AppFont.heading10.font)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
 
             Text(verbatim: viewModel.person.resolvedBiography)
-                .font(AppFont.bodyLong.font)
+                .font(AppFont.heading12Long.font)
                 .lineSpacing(Layout.biographyLineSpacing)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .multilineTextAlignment(.leading)
@@ -139,7 +140,7 @@ struct CastDetailView: View {
                 }
             } label: {
                 Text(viewModel.isBiographyExpanded ? "contentDetail.readLess.title" : "contentDetail.readMore.title")
-                    .font(AppFont.subheadlineSemibold.font)
+                    .font(AppFont.linkSemibold.font)
                     .foregroundStyle(AppColor.accent.accentInk)
                     .frame(height: Constants.Size.minTapTarget, alignment: .center)
             }
@@ -150,7 +151,14 @@ struct CastDetailView: View {
 
     private var knownForSection: some View {
         VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
-            ContentDetailSectionHeader(title: "castDetail.knownFor.title")
+            Text("castDetail.knownFor.title")
+                .font(AppFont.heading9.font)
+                .tracking(AppFont.heading9.tracking(em: Layout.sectionHeaderTrackingEm))
+                .foregroundStyle(AppColor.text.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(height: Constants.Size.minTapTarget)
+                .padding(.horizontal, Constants.Spacing.screenHorizontal)
+                .accessibilityAddTraits(.isHeader)
 
             LazyVGrid(columns: gridColumns, spacing: Layout.gridRowSpacing) {
                 ForEach(viewModel.person.knownForItems) { item in

@@ -14,15 +14,15 @@ struct ContentPosterCard: View {
 
         var titleFont: Font {
             switch self {
-            case .regular: AppFont.subheadlineSemibold.font
-            case .compact: AppFont.footnoteSemibold.font
+            case .regular: AppFont.linkSemibold.font
+            case .compact: AppFont.captionSemibold.font
             }
         }
 
         var yearFont: Font {
             switch self {
-            case .regular: AppFont.footnote.font
-            case .compact: AppFont.caption.font
+            case .regular: AppFont.caption.font
+            case .compact: AppFont.heading13.font
             }
         }
     }
@@ -86,7 +86,7 @@ struct ContentPosterCard: View {
                 .accessibilityHidden(true)
 
             Text(verbatim: rate)
-                .font(AppFont.captionBold.font)
+                .font(AppFont.heading13Bold.font)
                 .monospacedDigit()
                 .foregroundStyle(AppColor.text.textPrimary)
         }

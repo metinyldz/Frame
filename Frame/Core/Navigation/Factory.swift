@@ -16,8 +16,8 @@ class Factory {
     @ViewBuilder
     private func destination(for route: Route) -> some View {
         switch route {
-        case .contentDetail(let title, let durations):
-            ContentDetailView(year: title, duration: durations)
+        case .contentDetail:
+            ContentDetailView()
                 .toolbarVisibility(.hidden, for: .tabBar)
         case .castDetail(let id, let name):
             CastDetailView(personId: id, personName: name)

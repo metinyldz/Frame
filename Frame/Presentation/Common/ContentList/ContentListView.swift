@@ -58,8 +58,8 @@ struct ContentListView: View {
 
     private var headerTitle: some View {
         Text(LocalizedStringKey(title))
-            .font(AppFont.largeTitle.font)
-            .tracking(AppFont.largeTitle.tracking(em: Layout.titleTrackingEm))
+            .font(AppFont.heading5.font)
+            .tracking(AppFont.heading5.tracking(em: Layout.titleTrackingEm))
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(AppColor.text.textPrimary)
             .accessibilityAddTraits(.isHeader)
