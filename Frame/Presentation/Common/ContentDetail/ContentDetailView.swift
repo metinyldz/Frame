@@ -10,6 +10,8 @@ import SwiftUI
 struct ContentDetailView: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
+            // TODO: Add background Color
+            // TODO: Add Poster Image
             VStack(spacing: .zero) {
                 header
                     .padding(.top, 180)
