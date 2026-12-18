@@ -1,12 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Benzer Yapımlar" : {
-
-    },
-    "Bilim Kurgu" : {
-
-    },
     "castDetail.biography.title" : {
       "comment" : "EN: Section header for the biography text on CastDetail.\nTR: Oyuncu detay ekranındaki biyografi bölümü başlığı.",
       "extractionState" : "manual",
@@ -276,9 +270,6 @@
           }
         }
       }
-    },
-    "Devamını Oku" : {
-
     },
     "error.network.badURL" : {
       "comment" : "Network error: the request URL could not be built.",
@@ -658,9 +649,6 @@
         }
       }
     },
-    "Favorilere Ekle" : {
-
-    },
     "Hello World" : {
 
     },
@@ -681,9 +669,6 @@
           }
         }
       }
-    },
-    "Konu" : {
-
     },
     "onboarding.continue.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",
@@ -882,9 +867,6 @@
           }
         }
       }
-    },
-    "Oyuncular" : {
-
     },
     "tab.home" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
