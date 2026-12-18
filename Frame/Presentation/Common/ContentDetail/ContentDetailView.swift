@@ -10,31 +10,55 @@ import SwiftUI
 struct ContentDetailView: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
-            // TODO: Add background Color
-            // TODO: Add Poster Image
-            VStack(spacing: .zero) {
-                header
-                    .padding(.top, 180)
-                    .padding(.horizontal, 16)
+            ZStack(alignment: .top) {
+                // TODO: Add Poster Image
+                AppIcon.common.posterPlaceholderFilmCard
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 330)
+                    .clipped()
+                    .overlay {
+                        LinearGradient(
+                            stops: [
+                                .init(color: AppColor.backgrounds.background.opacity(0), location: 0.45),
+                                .init(color: AppColor.backgrounds.background.opacity(0.85), location: 0.86),
+                                .init(color: AppColor.backgrounds.background, location: 1)
+                            ],
+                            startPoint: .top, endPoint: .bottom
+                        )
+                    }
                 
-                genreList
-                    .padding(.top, 16)
-                
-                favoriteButton
-                    .padding(.top, 24)
-                    .padding(.horizontal, 16)
-                
-                overview
-                    .padding(.top, 24)
-                    .padding(.horizontal, 16)
-                
-                castList
-                    .padding(.top, 24)
-                
-                relatedContents
-                    .padding(.top, 40)
+                VStack(spacing: .zero) {
+                    header
+                        .padding(.top, 240)
+                        .padding(.horizontal, 16)
+                    
+                    genreList
+                        .padding(.top, 16)
+                    
+                    favoriteButton
+                        .padding(.top, 24)
+                        .padding(.horizontal, 16)
+                    
+                    overview
+                        .padding(.top, 24)
+                        .padding(.horizontal, 16)
+                    
+                    castList
+                        .padding(.top, 24)
+                    
+                    relatedContents
+                        .padding(.top, 40)
+                }
             }
         }
+        .ignoresSafeArea(edges: .top)
+        .background(AppColor.backgrounds.background)
+    }
+    
+    private var backdropImage: some View {
+        EmptyView()
     }
     
     private var header: some View {
