@@ -9,41 +9,34 @@ import SwiftUI
 
 struct ContentListView: View {
     @Environment(NavigationState.self) private var navigationState
-    @State private var containerSize: CGSize = .zero
 
     private enum Layout {
-        static let minColumnCount = 2
-        static let maxPosterHeight: CGFloat = 240
+        static let columnCount = 2
+        static let columnSpacing: CGFloat = Constants.Spacing.md
         static let posterHeightRatio: CGFloat = 0.58
         static let titleTrackingEm: CGFloat = -0.02
     }
 
-    private struct GridMetrics {
-        let columns: [GridItem]
-        let textSize: ContentPosterCard.TextSize
-    }
+    private let columns: [GridItem] = Array(
+        repeating: GridItem(.flexible(), spacing: Layout.columnSpacing),
+        count: Layout.columnCount
+    )
 
     let title: String
     let items: [ContentListItem]
 
     var body: some View {
-        let metrics = gridMetrics(for: containerSize)
-
-        ZStack {
-            AppColor.backgrounds.surface
-                .ignoresSafeArea()
-
+        GeometryReader { geometry in
             ScrollView(showsIndicators: false) {
                 VStack(spacing: Constants.Spacing.md) {
                     headerTitle
 
-                    LazyVGrid(columns: metrics.columns, spacing: Constants.Spacing.lg) {
+                    LazyVGrid(columns: columns, spacing: Constants.Spacing.lg) {
                         ForEach(items) { item in
                             Button {
                                 navigateToContentDetail(for: item)
                             } label: {
                                 ContentPosterCard(
-                                    textSize: metrics.textSize,
                                     rate: item.rate,
                                     title: item.title,
                                     year: item.year
@@ -55,48 +48,22 @@ struct ContentListView: View {
                         }
                     }
                 }
+                .frame(maxWidth: maxGridWidth(for: geometry.size.height))
                 .padding(.top, Constants.Spacing.md)
                 .padding(.horizontal, Constants.Spacing.screenHorizontal)
                 .padding(.bottom, Constants.Spacing.lg)
-            }
-            .onGeometryChange(for: CGSize.self) { proxy in
-                proxy.size
-            } action: { newSize in
-                containerSize = newSize
+                .frame(maxWidth: .infinity)
             }
         }
+        .background(
+            AppColor.backgrounds.surface
+                .ignoresSafeArea()
+        )
     }
 
-    private func gridMetrics(for containerSize: CGSize) -> GridMetrics {
-        let totalHorizontalPadding = Constants.Spacing.screenHorizontal + Constants.Spacing.screenHorizontal
-        let availableWidth = max(containerSize.width - totalHorizontalPadding, .zero)
-        let allowedPosterHeight = min(
-            containerSize.height * Layout.posterHeightRatio,
-            Layout.maxPosterHeight
-        )
-        let maxPosterWidth = allowedPosterHeight * Constants.Size.posterAspectRatio
-        let columnSpacing = Constants.Spacing.sm
-
-        let columnCount: Int
-        if maxPosterWidth > .zero {
-            let calculatedCount = Int(
-                ceil((availableWidth + columnSpacing) / (maxPosterWidth + columnSpacing))
-            )
-            columnCount = max(Layout.minColumnCount, calculatedCount)
-        } else {
-            columnCount = Layout.minColumnCount
-        }
-
-        let totalSpacing = columnSpacing * CGFloat(columnCount - 1)
-        let cardWidth = max((availableWidth - totalSpacing) / CGFloat(columnCount), .zero)
-        let textSize: ContentPosterCard.TextSize =
-            (cardWidth > .zero && cardWidth < Constants.Size.posterWidth) ? .compact : .regular
-
-        let columns = Array(
-            repeating: GridItem(.flexible(), spacing: columnSpacing),
-            count: columnCount
-        )
-        return GridMetrics(columns: columns, textSize: textSize)
+    private func maxGridWidth(for containerHeight: CGFloat) -> CGFloat {
+        let maxCardWidth = containerHeight * Layout.posterHeightRatio * Constants.Size.posterAspectRatio
+        return (maxCardWidth * CGFloat(Layout.columnCount)) + Layout.columnSpacing
     }
 
     private var headerTitle: some View {
