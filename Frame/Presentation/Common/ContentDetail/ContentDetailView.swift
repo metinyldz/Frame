@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentDetailView: View {
+    @Environment(NavigationState.self) private var navigationState
     @State private var isOverviewExpanded = false
 
     private enum Layout {
@@ -45,6 +46,9 @@ struct ContentDetailView: View {
         static let singleLineLimit: Int = 1
         static let cardTextLineLimit: Int = 2
         static let placeholderItemCount: Int = 5
+        static let placeholderCastName = "Deniz Arslan"
+        static let placeholderYear = "2026"
+        static let placeholderRuntime = "2 sa 18 dk"
     }
 
     var body: some View {
@@ -230,27 +234,34 @@ struct ContentDetailView: View {
                 HStack(spacing: Constants.Spacing.sm) {
                     Spacer(minLength: Constants.Spacing.screenHorizontal)
                     
-                    ForEach(0..<Layout.placeholderItemCount, id: \.self) { _ in
-                        VStack(spacing: .zero) {
-                            AppIcon.common.personPlaceholder
-                                .resizable()
-                                .frame(width: Layout.castAvatarSize, height: Layout.castAvatarSize)
-                                .aspectRatio(contentMode: .fit)
-                                .padding(.bottom, Constants.Spacing.xs)
-                            
-                            Text(verbatim: "Deniz Arslan")
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .font(AppFont.captionSemibold.font)
-                                .foregroundStyle(AppColor.text.textPrimary)
-                                .lineLimit(Layout.cardTextLineLimit)
-                            
-                            Text(verbatim: "Mira")
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .font(AppFont.heading13.font)
-                                .foregroundStyle(AppColor.text.textSecondary)
-                                .lineLimit(Layout.cardTextLineLimit)
+                    ForEach(0..<Layout.placeholderItemCount, id: \.self) { index in
+                        Button {
+                            navigateToCastDetail(id: index, name: Layout.placeholderCastName)
+                        } label: {
+                            VStack(spacing: .zero) {
+                                AppIcon.common.personPlaceholder
+                                    .resizable()
+                                    .frame(width: Layout.castAvatarSize, height: Layout.castAvatarSize)
+                                    .aspectRatio(contentMode: .fit)
+                                    .padding(.bottom, Constants.Spacing.xs)
+                                
+                                Text(verbatim: Layout.placeholderCastName)
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                                    .font(AppFont.captionSemibold.font)
+                                    .foregroundStyle(AppColor.text.textPrimary)
+                                    .lineLimit(Layout.cardTextLineLimit)
+                                
+                                Text(verbatim: "Mira")
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                                    .font(AppFont.heading13.font)
+                                    .foregroundStyle(AppColor.text.textSecondary)
+                                    .lineLimit(Layout.cardTextLineLimit)
+                            }
+                            .frame(width: Layout.castAvatarSize)
+                            .contentShape(Rectangle())
                         }
-                        .frame(width: Layout.castAvatarSize)
+                        .buttonStyle(.plain)
+                        .accessibilityHint("contentDetail.cast.accessibility.hint")
                     }
                     
                     Spacer(minLength: Constants.Spacing.screenHorizontal)
@@ -273,49 +284,56 @@ struct ContentDetailView: View {
                     Spacer(minLength: Constants.Spacing.screenHorizontal)
                     
                     ForEach(0..<Layout.placeholderItemCount, id: \.self) { _ in
-                        VStack(spacing: .zero) {
-                            AppIcon.common.posterPlaceholderFilmCard
-                                .resizable()
-                                .frame(width: Constants.Size.posterWidth, height: Layout.relatedPosterHeight)
-                                .roundedCorners(Constants.CornerRadius.poster)
-                                .clipped()
-                                .overlay(alignment: .topLeading) {
-                                    HStack(spacing: Layout.ratingBadgeSpacing) {
-                                        AppIcon.icons.starFill
-                                            .resizable()
-                                            .renderingMode(.template)
-                                            .frame(width: Layout.ratingStarSize, height: Layout.ratingStarSize)
-                                            .foregroundStyle(AppColor.accent.accent)
-                                            .aspectRatio(contentMode: .fit)
-                                            .padding(.leading, Constants.Spacing.xs)
-                                        
-                                        Text(verbatim: "8,0")
-                                            .font(AppFont.heading13Bold.font)
-                                            .foregroundStyle(AppColor.text.textPrimary)
-                                            .lineLimit(Layout.singleLineLimit)
-                                            .padding(.trailing, Constants.Spacing.xs)
-                                            .padding(.vertical, Constants.Spacing.xxs)
-                                        
+                        Button {
+                            navigateToContentDetail()
+                        } label: {
+                            VStack(spacing: .zero) {
+                                AppIcon.common.posterPlaceholderFilmCard
+                                    .resizable()
+                                    .frame(width: Constants.Size.posterWidth, height: Layout.relatedPosterHeight)
+                                    .roundedCorners(Constants.CornerRadius.poster)
+                                    .clipped()
+                                    .overlay(alignment: .topLeading) {
+                                        HStack(spacing: Layout.ratingBadgeSpacing) {
+                                            AppIcon.icons.starFill
+                                                .resizable()
+                                                .renderingMode(.template)
+                                                .frame(width: Layout.ratingStarSize, height: Layout.ratingStarSize)
+                                                .foregroundStyle(AppColor.accent.accent)
+                                                .aspectRatio(contentMode: .fit)
+                                                .padding(.leading, Constants.Spacing.xs)
+                                            
+                                            Text(verbatim: "8,0")
+                                                .font(AppFont.heading13Bold.font)
+                                                .foregroundStyle(AppColor.text.textPrimary)
+                                                .lineLimit(Layout.singleLineLimit)
+                                                .padding(.trailing, Constants.Spacing.xs)
+                                                .padding(.vertical, Constants.Spacing.xxs)
+                                            
+                                        }
+                                        .background(AppColor.backgrounds.surface, in: Capsule())
+                                        .padding(.top, Constants.Spacing.xs)
+                                        .padding(.leading, Constants.Spacing.xs)
                                     }
-                                    .background(AppColor.backgrounds.surface, in: Capsule())
-                                    .padding(.top, Constants.Spacing.xs)
-                                    .padding(.leading, Constants.Spacing.xs)
-                                }
-                                .padding(.bottom, Constants.Spacing.xs)
-                            
-                            Text(verbatim: "Yörünge")
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .font(AppFont.linkSemibold.font)
-                                .foregroundStyle(AppColor.text.textPrimary)
-                                .lineLimit(Layout.cardTextLineLimit)
-                            
-                            Text(verbatim: "2026")
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .font(AppFont.caption.font)
-                                .foregroundStyle(AppColor.text.textSecondary)
-                                .lineLimit(Layout.cardTextLineLimit)
+                                    .padding(.bottom, Constants.Spacing.xs)
+                                
+                                Text(verbatim: "Yörünge")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .font(AppFont.linkSemibold.font)
+                                    .foregroundStyle(AppColor.text.textPrimary)
+                                    .lineLimit(Layout.cardTextLineLimit)
+                                
+                                Text(verbatim: Layout.placeholderYear)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .font(AppFont.caption.font)
+                                    .foregroundStyle(AppColor.text.textSecondary)
+                                    .lineLimit(Layout.cardTextLineLimit)
+                            }
+                            .frame(width: Constants.Size.posterWidth)
+                            .contentShape(Rectangle())
                         }
-                        .frame(width: Constants.Size.posterWidth)
+                        .buttonStyle(.plain)
+                        .accessibilityHint("home.goToContentDetail.accessibility.hint")
                     }
                     
                     Spacer(minLength: Constants.Spacing.screenHorizontal)
@@ -323,9 +341,23 @@ struct ContentDetailView: View {
             }
         }
     }
+
+    private func navigateToCastDetail(id: Int, name: String) {
+        navigationState.navigate(to: .castDetail(id: id, name: name))
+    }
+
+    private func navigateToContentDetail() {
+        navigationState.navigate(
+            to: .contentDetail(
+                title: Layout.placeholderYear,
+                items: Layout.placeholderRuntime
+            )
+        )
+    }
 }
 
 #Preview {
     ContentDetailView()
+        .environment(NavigationState())
         .environment(\.locale, Locale(identifier: "tr"))
 }
