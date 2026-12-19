@@ -61,25 +61,22 @@ struct ContentDetailView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: Layout.backdropHeight)
                     .clipped()
-                    .overlay {
-                        LinearGradient(
-                            stops: [
-                                .init(
-                                    color: AppColor.backgrounds.background.opacity(Layout.backdropGradientTopOpacity),
-                                    location: Layout.backdropGradientTopLocation
-                                ),
-                                .init(
-                                    color: AppColor.backgrounds.background.opacity(Layout.backdropGradientMiddleOpacity),
-                                    location: Layout.backdropGradientMiddleLocation
-                                ),
-                                .init(
-                                    color: AppColor.backgrounds.background,
-                                    location: Layout.backdropGradientBottomLocation
-                                )
-                            ],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                    }
+                    .linearGradientOverlay(
+                        stops: [
+                            .init(
+                                color: AppColor.backgrounds.background.opacity(Layout.backdropGradientTopOpacity),
+                                location: Layout.backdropGradientTopLocation
+                            ),
+                            .init(
+                                color: AppColor.backgrounds.background.opacity(Layout.backdropGradientMiddleOpacity),
+                                location: Layout.backdropGradientMiddleLocation
+                            ),
+                            .init(
+                                color: AppColor.backgrounds.background,
+                                location: Layout.backdropGradientBottomLocation
+                            )
+                        ]
+                    )
                 
                 VStack(spacing: .zero) {
                     header

@@ -19,8 +19,8 @@ class Factory {
         case .contentDetail:
             ContentDetailView()
                 .toolbarVisibility(.hidden, for: .tabBar)
-        case .castDetail(let id, let name):
-            CastDetailView(personId: id, personName: name)
+        case .castDetail:
+            CastDetailView()
                 .toolbarVisibility(.hidden, for: .tabBar)
         case .contentList(let title, let items):
             ContentListView(title: title, items: items)

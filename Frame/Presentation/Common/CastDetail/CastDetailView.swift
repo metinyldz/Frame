@@ -9,21 +9,41 @@ import SwiftUI
 
 struct CastDetailView: View {
     @Environment(NavigationState.self) private var navigationState
-    @Environment(\.locale) private var locale
-    @State private var viewModel: CastDetailViewModel
+    @State private var isBiographyExpanded = false
 
     private enum Layout {
+        // Hero
+        static let heroHeight: CGFloat = 450
+        static let heroPlaceholderIconSize: CGFloat = 136
+        static let heroPlaceholderIconOpacity: Double = 0.3
+        static let heroBorderOpacity: Double = 0.06
+        static let heroGradientTopOpacity: Double = 0
+        static let heroGradientTopLocation: CGFloat = 0.55
+        static let heroGradientMiddleOpacity: Double = 0.88
+        static let heroGradientMiddleLocation: CGFloat = 0.88
+        static let heroGradientBottomLocation: CGFloat = 1
+
+        // Layout & Info Card
         static let contentTopOffset: CGFloat = 386
         static let contentBottomPadding: CGFloat = 58
         static let infoCardTopSpacing: CGFloat = 20
+        static let infoIconSize: CGFloat = 20
+        static let borderWidth: CGFloat = 1
+
+        // Biography
         static let biographyCollapsedLineLimit: Int = 4
         static let biographyLineSpacing: CGFloat = 2
         static let biographyAnimationDuration: Double = 0.2
+
+        // Known For Grid
         static let gridColumnCount: Int = 3
         static let gridRowSpacing: CGFloat = 20
-        static let actingDepartmentKey = "Acting"
+
+        // Typography & Placeholder
+        static let singleLineLimit: Int = 1
+        static let placeholderItemCount: Int = 6
+        static let placeholderYear = "2026"
         static let placeholderRuntime = "2 sa 18 dk"
-        static let sectionHeaderTrackingEm: CGFloat = -0.01
     }
 
     private let gridColumns: [GridItem] = Array(
@@ -31,150 +51,195 @@ struct CastDetailView: View {
         count: Layout.gridColumnCount
     )
 
-    init(personId: Int = 0, personName: String? = nil) {
-        _viewModel = State(
-            initialValue: CastDetailViewModel(personId: personId, personName: personName)
-        )
-    }
-
     var body: some View {
-        ZStack(alignment: .top) {
-            AppColor.backgrounds.background
-                .ignoresSafeArea()
+        ScrollView(showsIndicators: false) {
+            ZStack(alignment: .top) {
+                heroImage
 
-            ScrollView(showsIndicators: false) {
-                ZStack(alignment: .top) {
-                    CastDetailHeroView(profileImageURL: viewModel.person.profileImageURL)
+                VStack(spacing: .zero) {
+                    header
+                        .padding(.top, Layout.contentTopOffset)
+                        .padding(.horizontal, Constants.Spacing.screenHorizontal)
 
-                    VStack(alignment: .leading, spacing: .zero) {
-                        nameSection
-                            .padding(.top, Layout.contentTopOffset)
+                    infoCard
+                        .padding(.top, Layout.infoCardTopSpacing)
+                        .padding(.horizontal, Constants.Spacing.screenHorizontal)
 
-                        infoCardSection
+                    biography
+                        .padding(.top, Constants.Spacing.lg)
+                        .padding(.horizontal, Constants.Spacing.screenHorizontal)
 
-                        if !viewModel.person.resolvedBiography.isEmpty {
-                            biographySection
-                                .padding(.top, Constants.Spacing.lg)
-                        }
-
-                        if !viewModel.person.knownForItems.isEmpty {
-                            knownForSection
-                                .padding(.top, Constants.Spacing.md)
-                        }
-                    }
-                    .padding(.bottom, Layout.contentBottomPadding)
+                    knownForContents
+                        .padding(.top, Constants.Spacing.lg)
+                        .padding(.horizontal, Constants.Spacing.screenHorizontal)
                 }
+                .padding(.bottom, Layout.contentBottomPadding)
             }
-            .ignoresSafeArea(edges: .top)
         }
+        .ignoresSafeArea(edges: .top)
+        .background(AppColor.backgrounds.background)
     }
 
-    private var nameSection: some View {
+    private var heroImage: some View {
+        ZStack {
+            AppColor.backgrounds.fill
+
+            // TODO: Add Profile Image
+            Image(systemName: "person.fill")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Layout.heroPlaceholderIconSize, height: Layout.heroPlaceholderIconSize)
+                .foregroundStyle(AppColor.text.textSecondary.opacity(Layout.heroPlaceholderIconOpacity))
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: Layout.heroHeight)
+        .clipped()
+        .overlay {
+            Rectangle()
+                .strokeBorder(
+                    AppColor.text.textPrimary.opacity(Layout.heroBorderOpacity),
+                    lineWidth: Layout.borderWidth
+                )
+        }
+        .linearGradientOverlay(
+            stops: [
+                .init(
+                    color: AppColor.backgrounds.background.opacity(Layout.heroGradientTopOpacity),
+                    location: Layout.heroGradientTopLocation
+                ),
+                .init(
+                    color: AppColor.backgrounds.background.opacity(Layout.heroGradientMiddleOpacity),
+                    location: Layout.heroGradientMiddleLocation
+                ),
+                .init(
+                    color: AppColor.backgrounds.background,
+                    location: Layout.heroGradientBottomLocation
+                )
+            ]
+        )
+        .accessibilityHidden(true)
+    }
+
+    private var header: some View {
         VStack(alignment: .leading, spacing: .zero) {
-            Text(verbatim: viewModel.person.name)
+            Text(verbatim: "Deniz Arslan")
                 .font(AppFont.heading5Heavy.font)
                 .tracking(AppFont.heading5Heavy.tracking)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
 
-            departmentView
-        }
-        .padding(.horizontal, Constants.Spacing.screenHorizontal)
-    }
-
-    @ViewBuilder
-    private var departmentView: some View {
-        if let department = viewModel.person.knownForDepartment,
-           !department.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            Group {
-                if department == Layout.actingDepartmentKey {
-                    Text("castDetail.department.acting")
-                } else {
-                    Text(verbatim: department)
-                }
-            }
-            .font(AppFont.heading12.font)
-            .foregroundStyle(AppColor.text.textSecondary)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            Text("castDetail.department.acting")
+                .font(AppFont.heading12.font)
+                .foregroundStyle(AppColor.text.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    @ViewBuilder
-    private var infoCardSection: some View {
-        let birthDateText = viewModel.person.formattedBirthDateWithAge(locale: locale)
-        let birthPlaceText = viewModel.person.placeOfBirth
-        let hasBirthDate = birthDateText?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
-        let hasBirthPlace = birthPlaceText?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
-
-        if hasBirthDate || hasBirthPlace {
-            CastDetailInfoCard(
-                birthDateText: birthDateText,
-                birthPlaceText: birthPlaceText
+    private var infoCard: some View {
+        VStack(spacing: .zero) {
+            infoRow(
+                icon: AppIcon.icons.calendar,
+                label: "castDetail.birthDate.label",
+                value: "14 Mart 1991 (35)"
             )
-            .padding(.horizontal, Constants.Spacing.screenHorizontal)
-            .padding(.top, Layout.infoCardTopSpacing)
+
+            Rectangle()
+                .fill(AppColor.lines.separator)
+                .frame(height: Layout.borderWidth)
+
+            infoRow(
+                icon: AppIcon.icons.mappin,
+                label: "castDetail.birthPlace.label",
+                value: "İzmir, Türkiye"
+            )
         }
+        .background(
+            AppColor.backgrounds.surface,
+            in: RoundedRectangle(cornerRadius: Constants.CornerRadius.card)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Constants.CornerRadius.card)
+                .strokeBorder(AppColor.lines.separator, lineWidth: Layout.borderWidth)
+        )
     }
 
-    private var biographySection: some View {
-        VStack(alignment: .leading, spacing: .zero) {
+    private func infoRow(icon: Image, label: LocalizedStringKey, value: String) -> some View {
+        HStack(alignment: .center, spacing: Constants.Spacing.sm) {
+            icon
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: Layout.infoIconSize, height: Layout.infoIconSize)
+                .foregroundStyle(AppColor.text.textSecondary)
+                .accessibilityHidden(true)
+
+            Text(label)
+                .font(AppFont.link.font)
+                .foregroundStyle(AppColor.text.textSecondary)
+
+            Spacer(minLength: Constants.Spacing.sm)
+
+            Text(verbatim: value)
+                .font(AppFont.linkMedium.font)
+                .foregroundStyle(AppColor.text.textPrimary)
+                .multilineTextAlignment(.trailing)
+                .lineLimit(Layout.singleLineLimit)
+        }
+        .padding(.horizontal, Constants.Spacing.md)
+        .frame(height: Constants.Size.minTapTarget)
+    }
+
+    private var biography: some View {
+        VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
             Text("castDetail.biography.title")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lineLimit(Layout.singleLineLimit)
                 .font(AppFont.heading10.font)
                 .foregroundStyle(AppColor.text.textPrimary)
-                .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
 
-            Text(verbatim: viewModel.person.resolvedBiography)
+            Text(verbatim: "Deniz Arslan İzmir'de doğdu, tiyatro eğitimini Ankara'da tamamladı. Sahnede başlayan kariyerini kısa filmlerle sürdürdü ve Kum Saati'ndeki Mira rolüyle geniş kitlelere ulaştı. Bağımsız sinema ve bilim kurgu yapımlarındaki performanslarıyla birçok ulusal festivalde ödül kazandı.")
                 .font(AppFont.heading12Long.font)
                 .lineSpacing(Layout.biographyLineSpacing)
                 .foregroundStyle(AppColor.text.textPrimary)
                 .multilineTextAlignment(.leading)
-                .lineLimit(viewModel.isBiographyExpanded ? nil : Layout.biographyCollapsedLineLimit)
+                .lineLimit(isBiographyExpanded ? nil : Layout.biographyCollapsedLineLimit)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, Constants.Spacing.xs)
 
             Button {
                 withAnimation(.easeInOut(duration: Layout.biographyAnimationDuration)) {
-                    viewModel.toggleBiography()
+                    isBiographyExpanded.toggle()
                 }
             } label: {
-                Text(viewModel.isBiographyExpanded ? "contentDetail.readLess.title" : "contentDetail.readMore.title")
+                Text(isBiographyExpanded ? "contentDetail.readLess.title" : "contentDetail.readMore.title")
                     .font(AppFont.linkSemibold.font)
-                    .foregroundStyle(AppColor.accent.accentInk)
+                    .foregroundStyle(AppColor.accent.accent)
                     .frame(height: Constants.Size.minTapTarget, alignment: .center)
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, Constants.Spacing.screenHorizontal)
     }
 
-    private var knownForSection: some View {
-        VStack(alignment: .leading, spacing: Constants.Spacing.xs) {
+    private var knownForContents: some View {
+        VStack(spacing: .zero) {
             Text("castDetail.knownFor.title")
-                .font(AppFont.heading9.font)
-                .tracking(AppFont.heading9.tracking(em: Layout.sectionHeaderTrackingEm))
-                .foregroundStyle(AppColor.text.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(height: Constants.Size.minTapTarget)
-                .padding(.horizontal, Constants.Spacing.screenHorizontal)
+                .font(AppFont.heading9.font)
+                .foregroundStyle(AppColor.text.textPrimary)
+                .padding(.bottom, Constants.Spacing.md)
                 .accessibilityAddTraits(.isHeader)
 
             LazyVGrid(columns: gridColumns, spacing: Layout.gridRowSpacing) {
-                ForEach(viewModel.person.knownForItems) { item in
+                ForEach(0..<Layout.placeholderItemCount, id: \.self) { _ in
                     Button {
-                        navigationState.navigate(
-                            to: .contentDetail(
-                                title: item.year,
-                                items: Layout.placeholderRuntime
-                            )
-                        )
+                        navigateToContentDetail()
                     } label: {
                         ContentPosterCard(
                             textSize: .compact,
-                            rate: item.rate,
-                            title: item.title,
-                            year: item.year
+                            rate: "8,0",
+                            title: "Kum Saati",
+                            year: Layout.placeholderYear
                         )
                         .contentShape(Rectangle())
                     }
@@ -182,8 +247,16 @@ struct CastDetailView: View {
                     .accessibilityHint("home.goToContentDetail.accessibility.hint")
                 }
             }
-            .padding(.horizontal, Constants.Spacing.screenHorizontal)
         }
+    }
+
+    private func navigateToContentDetail() {
+        navigationState.navigate(
+            to: .contentDetail(
+                title: Layout.placeholderYear,
+                items: Layout.placeholderRuntime
+            )
+        )
     }
 }
 
