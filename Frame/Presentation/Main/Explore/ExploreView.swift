@@ -49,6 +49,8 @@ struct ExploreView: View {
                 }
             }
         }
+        .navigationTitle(MainTab.explore.title)
+        .navigationBarTitleDisplayMode(.large)
     }
     
     private var infoHeader: some View {
@@ -66,13 +68,6 @@ struct ExploreView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .foregroundStyle(AppColor.text.textPrimary)
             }
-            
-            Text("explore.title")
-                .font(AppFont.heading5.font)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .foregroundStyle(AppColor.text.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.top, Layout.titleTopSpacing)
         }
     }
     

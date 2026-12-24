@@ -78,6 +78,8 @@ struct CastDetailView: View {
         }
         .ignoresSafeArea(edges: .top)
         .background(AppColor.backgrounds.background)
+        .navigationTitle("castDetail.title")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var heroImage: some View {

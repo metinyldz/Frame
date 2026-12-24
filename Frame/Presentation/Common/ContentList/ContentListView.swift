@@ -29,8 +29,6 @@ struct ContentListView: View {
         GeometryReader { geometry in
             ScrollView(showsIndicators: false) {
                 VStack(spacing: Constants.Spacing.md) {
-                    headerTitle
-
                     LazyVGrid(columns: columns, spacing: Constants.Spacing.lg) {
                         ForEach(items) { item in
                             Button {
@@ -54,6 +52,8 @@ struct ContentListView: View {
                 .padding(.bottom, Constants.Spacing.lg)
                 .frame(maxWidth: .infinity)
             }
+            .navigationTitle(LocalizedStringKey(title))
+            .navigationBarTitleDisplayMode(.large)
         }
         .background(
             AppColor.backgrounds.surface

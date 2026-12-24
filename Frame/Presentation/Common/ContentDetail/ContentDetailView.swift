@@ -88,8 +88,9 @@ struct ContentDetailView: View {
                 .padding(.bottom, Layout.contentBottomPadding)
             }
         }
-        .ignoresSafeArea(edges: .top)
         .background(AppColor.backgrounds.background)
+        .navigationTitle("contentDetail.title")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var backdropImage: some View {

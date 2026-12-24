@@ -91,6 +91,24 @@
         }
       }
     },
+    "castDetail.title" : {
+      "comment" : "EN: Navigation title on CastDetail.\nTR: Oyuncu detay ekranındaki navigasyon başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actor Details"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncu Detayı"
+          }
+        }
+      }
+    },
     "contentDetail.addedToFavorites.title" : {
       "comment" : "EN: Button title shown when the current movie or series is already in favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya dizi favorilerde olduğunda gösterilen buton başlığı.",
       "extractionState" : "manual",
@@ -249,6 +267,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Benzer Yapımlar"
+          }
+        }
+      }
+    },
+    "contentDetail.title" : {
+      "comment" : "EN: Navigation title on ContentDetail.\nTR: İçerik detay ekranındaki navigasyon başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title Details"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapım Detayı"
           }
         }
       }
@@ -868,20 +904,20 @@
         }
       }
     },
-    "tab.home" : {
+    "tab.explore" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home"
+            "value" : "Explore"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ana Sayfa"
+            "value" : "Keşfet"
           }
         }
       }

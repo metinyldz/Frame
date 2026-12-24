@@ -17,7 +17,7 @@ enum MainTab { //: CaseIterable, Identifiable
 
     var title: LocalizedStringKey {
         switch self {
-        case .explore: "tab.home"
+        case .explore: "tab.explore"
         case .search: "tab.search"
         case .library: "tab.library"
         case .undecided: "tab.undecided"
