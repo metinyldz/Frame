@@ -86,6 +86,7 @@ struct FontsPreviewView: View {
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .scrollIfNeeded()
         .background(AppColor.backgrounds.background)
     }
 }

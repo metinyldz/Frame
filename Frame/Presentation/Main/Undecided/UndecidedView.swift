@@ -63,6 +63,7 @@ struct UndecidedView: View {
             .padding(.horizontal, Constants.Spacing.screenHorizontal)
             .padding(.bottom, Constants.Spacing.lg)
         }
+        .scrollIfNeeded()
         .background(
             AppColor.backgrounds.background
                 .ignoresSafeArea()

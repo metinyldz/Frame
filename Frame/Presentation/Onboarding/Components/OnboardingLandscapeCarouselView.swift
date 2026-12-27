@@ -36,7 +36,7 @@ struct OnboardingLandscapeCarouselView: View {
             .scrollTargetLayout()
         }
         .scrollPosition(id: $currentPage)
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .scrollIfNeeded(.horizontal)
         .scrollIndicators(.hidden)
         .scrollTargetBehavior(.paging)
     }

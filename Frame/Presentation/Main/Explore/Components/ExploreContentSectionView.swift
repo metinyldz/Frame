@@ -58,6 +58,7 @@ struct ExploreContentSectionView<Content: View>: View {
                     Spacer(minLength: Constants.Spacing.sm)
                 }
             }
+            .scrollIfNeeded(.horizontal)
             .padding(.top, Constants.Spacing.md)
         }
     }

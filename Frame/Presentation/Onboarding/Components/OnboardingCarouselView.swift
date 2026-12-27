@@ -36,7 +36,7 @@ struct OnboardingCarouselView: View {
             }
         }
         .scrollPosition(id: $currentPage)
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .scrollIfNeeded(.horizontal)
         .scrollIndicators(.hidden)
         .scrollTargetBehavior(.paging)
         .frame(maxHeight: scrollContentHeight > .zero ? scrollContentHeight : nil)

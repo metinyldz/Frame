@@ -75,6 +75,7 @@ struct ContentListView<Header: View>: View {
                             .frame(maxWidth: .infinity)
                     }
                 }
+                .scrollIfNeeded()
             }
         } else {
             VStack(spacing: .zero) {

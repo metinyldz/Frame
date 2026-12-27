@@ -76,6 +76,7 @@ struct CastDetailView: View {
                 .padding(.bottom, Layout.contentBottomPadding)
             }
         }
+        .scrollIfNeeded()
         .ignoresSafeArea(edges: .top)
         .background(AppColor.backgrounds.background)
         .navigationTitle("castDetail.title")

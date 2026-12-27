@@ -88,6 +88,7 @@ struct ContentDetailView: View {
                 .padding(.bottom, Layout.contentBottomPadding)
             }
         }
+        .scrollIfNeeded()
         .background(AppColor.backgrounds.background)
         .navigationTitle("contentDetail.title")
         .navigationBarTitleDisplayMode(.inline)
@@ -169,6 +170,7 @@ struct ContentDetailView: View {
                 Spacer(minLength: Constants.Spacing.screenHorizontal)
             }
         }
+        .scrollIfNeeded(.horizontal)
     }
 
     private var favoriteButton: some View {
@@ -272,6 +274,7 @@ struct ContentDetailView: View {
                     Spacer(minLength: Constants.Spacing.screenHorizontal)
                 }
             }
+            .scrollIfNeeded(.horizontal)
         }
     }
 

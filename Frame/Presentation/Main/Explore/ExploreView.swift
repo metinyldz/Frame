@@ -47,6 +47,7 @@ struct ExploreView: View {
                     
                     Spacer()
                 }
+                .scrollIfNeeded()
             }
         }
         .navigationTitle(MainTab.explore.title)

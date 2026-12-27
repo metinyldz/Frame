@@ -62,6 +62,7 @@ struct ColorsPreviewView: View {
             }
             .padding()
         }
+        .scrollIfNeeded()
         .background(Color(.frameBackground))
     }
 }
