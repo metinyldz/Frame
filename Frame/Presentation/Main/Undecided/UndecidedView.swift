@@ -25,51 +25,68 @@ struct UndecidedView: View {
     }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: .zero) {
-                Text("undecided.headline.title")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .font(AppFont.heading5Heavy.font)
-                    .foregroundStyle(AppColor.text.textPrimary)
+        VStack(spacing: .zero) {
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: .zero) {
+                    Text("undecided.headline.title")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(AppFont.heading5Heavy.font)
+                        .foregroundStyle(AppColor.text.textPrimary)
 
-                Text("undecided.headline.subtitle")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .font(AppFont.heading12.font)
-                    .foregroundStyle(AppColor.text.textSecondary)
-                    .lineLimit(2)
-                    .padding(.top, Constants.Spacing.xs)
+                    Text("undecided.headline.subtitle")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(AppFont.heading12.font)
+                        .foregroundStyle(AppColor.text.textSecondary)
+                        .lineLimit(2)
+                        .padding(.top, Constants.Spacing.xs)
 
-                Text("undecided.contentType.title")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .font(AppFont.caption.font)
-                    .foregroundStyle(AppColor.text.textSecondary)
-                    .lineLimit(1)
-                    .padding(.top, Constants.Spacing.lg)
+                    Text("undecided.contentType.title")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(AppFont.caption.font)
+                        .foregroundStyle(AppColor.text.textSecondary)
+                        .lineLimit(1)
+                        .padding(.top, Constants.Spacing.lg)
 
-                picker
-                    .padding(.top, Constants.Spacing.xs)
+                    picker
+                        .padding(.top, Constants.Spacing.xs)
 
-                Text("undecided.mood.title")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .font(AppFont.caption.font)
-                    .foregroundStyle(AppColor.text.textSecondary)
-                    .lineLimit(1)
-                    .padding(.top, Constants.Spacing.lg)
+                    Text("undecided.mood.title")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(AppFont.caption.font)
+                        .foregroundStyle(AppColor.text.textSecondary)
+                        .lineLimit(1)
+                        .padding(.top, Constants.Spacing.lg)
 
-                moodGrid
-                    .padding(.top, Constants.Spacing.xs)
+                    moodGrid
+                        .padding(.top, Constants.Spacing.xs)
+                }
+                .padding(.top, Constants.Spacing.sm)
+                .padding(.horizontal, Constants.Spacing.screenHorizontal)
+                .padding(.bottom, Constants.Spacing.lg)
             }
-            .padding(.top, Constants.Spacing.sm)
-            .padding(.horizontal, Constants.Spacing.screenHorizontal)
-            .padding(.bottom, Constants.Spacing.lg)
+            .scrollIfNeeded()
+
+            recommendButton
+                .padding(.horizontal, Constants.Spacing.screenHorizontal)
+                .padding(.top, Constants.Spacing.sm)
+                .padding(.bottom, Constants.Spacing.md)
         }
-        .scrollIfNeeded()
         .background(
             AppColor.backgrounds.background
                 .ignoresSafeArea()
         )
         .navigationTitle(MainTab.undecided.title)
         .navigationBarTitleDisplayMode(.large)
+    }
+
+    private var recommendButton: some View {
+        PrimaryActionButton(
+            title: "undecided.recommend.title",
+            icon: AppIcon.icons.sparkles,
+            radius: Constants.CornerRadius.card
+        ) {
+            // TODO: Handle recommendation action
+        }
     }
 
     private var picker: some View {

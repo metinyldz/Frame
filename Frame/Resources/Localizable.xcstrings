@@ -1245,6 +1245,24 @@
           }
         }
       }
+    },
+    "undecided.recommend.title" : {
+      "comment" : "EN: Primary action button title to get a recommendation on Undecided.\nTR: Kararsızım ekranında öneri almak için kullanılan ana buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommend Something"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana Bir Şey Öner"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
