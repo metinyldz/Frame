@@ -10,7 +10,7 @@ import SwiftUI
 enum MainTab { //: CaseIterable, Identifiable
     case explore
     case search
-    case library
+    case favorites
     case undecided
 
 //    var id: Self { self }
@@ -19,7 +19,7 @@ enum MainTab { //: CaseIterable, Identifiable
         switch self {
         case .explore: "tab.explore"
         case .search: "tab.search"
-        case .library: "tab.library"
+        case .favorites: "tab.favorites"
         case .undecided: "tab.undecided"
         }
     }
@@ -28,7 +28,7 @@ enum MainTab { //: CaseIterable, Identifiable
         switch self {
         case .explore: "iconPlayRectangle"
         case .search: "iconMagnifyingglass"
-        case .library: "iconHeart"
+        case .favorites: "iconHeart"
         case .undecided: "iconDice"
         }
     }
@@ -37,7 +37,7 @@ enum MainTab { //: CaseIterable, Identifiable
         switch self {
         case .explore: "iconPlayRectangleFill"
         case .search: "iconMagnifyingglassFill"
-        case .library: "iconHeartFill"
+        case .favorites: "iconHeartFill"
         case .undecided: "iconDiceFill"
         }
     }
@@ -54,14 +54,14 @@ class NavigationState {
     
     var homePath = NavigationPath()
     var searchPath = NavigationPath()
-    var libraryPath = NavigationPath()
+    var favoritesPath = NavigationPath()
     var undecidedPath = NavigationPath()
 
     var isTabBarHidden: Bool {
         switch selectedTab {
         case .explore: !homePath.isEmpty
         case .search: !searchPath.isEmpty
-        case .library: !libraryPath.isEmpty
+        case .favorites: !favoritesPath.isEmpty
         case .undecided: !undecidedPath.isEmpty
         }
     }
@@ -70,7 +70,7 @@ class NavigationState {
         switch tab {
         case .explore: \.homePath
         case .search: \.searchPath
-        case .library: \.libraryPath
+        case .favorites: \.favoritesPath
         case .undecided: \.undecidedPath
         }
     }

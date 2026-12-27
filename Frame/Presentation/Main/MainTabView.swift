@@ -42,12 +42,12 @@ struct MainTabView: View {
                 }
 
                 Tab(
-                    MainTab.library.title,
-                    image: MainTab.library.icon(isSelected: navigationState.selectedTab == .library),
-                    value: MainTab.library
+                    MainTab.favorites.title,
+                    image: MainTab.favorites.icon(isSelected: navigationState.selectedTab == .favorites),
+                    value: MainTab.favorites
                 ) {
-                    NavigationStack(path: $navigationState.libraryPath) {
-                        LibraryView()
+                    NavigationStack(path: $navigationState.favoritesPath) {
+                        FavoriteView()
                             .navigationDestination(for: Route.self) { route in
                                 factory.make(route: route)
                             }

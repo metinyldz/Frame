@@ -685,6 +685,24 @@
         }
       }
     },
+    "favorites.title" : {
+      "comment" : "EN: Navigation title on FavoriteView.\nTR: Favoriler ekranındaki navigasyon başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Favorites"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerim"
+          }
+        }
+      }
+    },
     "Hello World" : {
 
     },
@@ -922,20 +940,20 @@
         }
       }
     },
-    "tab.library" : {
-      "comment" : "EN: Tab bar item for Favorites, Watchlist, Rated and Lists.\nTR: Favoriler, İzleme Listesi, Puanlananlar ve Listeler için sekme çubuğu öğesi.",
+    "tab.favorites" : {
+      "comment" : "EN: Tab bar item for Favorites.\nTR: Favoriler için sekme çubuğu öğesi.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Library"
+            "value" : "Favorites"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kitaplık"
+            "value" : "Favoriler"
           }
         }
       }
