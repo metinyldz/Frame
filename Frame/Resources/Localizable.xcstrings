@@ -993,6 +993,258 @@
           }
         }
       }
+    },
+    "undecided.contentType.movie" : {
+      "comment" : "EN: Movie option in the content type segmented picker on Undecided.\nTR: Kararsızım ekranındaki içerik türü seçicisinde Film seçeneği.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movie"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film"
+          }
+        }
+      }
+    },
+    "undecided.contentType.series" : {
+      "comment" : "EN: TV show option in the content type segmented picker on Undecided.\nTR: Kararsızım ekranındaki içerik türü seçicisinde Dizi seçeneği.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV Show"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizi"
+          }
+        }
+      }
+    },
+    "undecided.contentType.title" : {
+      "comment" : "EN: Section header and picker label for choosing content type on Undecided.\nTR: Kararsızım ekranında içerik türü seçimi bölüm başlığı ve seçici etiketi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content type"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçerik türü"
+          }
+        }
+      }
+    },
+    "undecided.headline.subtitle" : {
+      "comment" : "EN: Supporting subtitle below the headline on Undecided.\nTR: Kararsızım ekranında ana başlığın altındaki açıklama metni.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a type and mood, and we'll recommend something for you."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Türü ve ruh halini seç, sana bir yapım önerelim."
+          }
+        }
+      }
+    },
+    "undecided.headline.title" : {
+      "comment" : "EN: Main headline on the Undecided screen.\nTR: Kararsızım ekranındaki ana başlık.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should I watch tonight?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu akşam ne izlesem?"
+          }
+        }
+      }
+    },
+    "undecided.mood.excitement.subtitle" : {
+      "comment" : "EN: Genre subtitle for the Thrill mood card on Undecided.\nTR: Kararsızım ekranındaki Heyecan ruh hali kartının tür alt başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action · Thriller"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aksiyon · Gerilim"
+          }
+        }
+      }
+    },
+    "undecided.mood.excitement.title" : {
+      "comment" : "EN: Title for the Thrill mood card on Undecided.\nTR: Kararsızım ekranındaki Heyecan ruh hali kartı başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thrill"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heyecan"
+          }
+        }
+      }
+    },
+    "undecided.mood.fun.subtitle" : {
+      "comment" : "EN: Genre subtitle for the Fun mood card on Undecided.\nTR: Kararsızım ekranındaki Eğlence ruh hali kartının tür alt başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comedy · Animation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komedi · Animasyon"
+          }
+        }
+      }
+    },
+    "undecided.mood.fun.title" : {
+      "comment" : "EN: Title for the Fun mood card on Undecided.\nTR: Kararsızım ekranındaki Eğlence ruh hali kartı başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fun"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eğlence"
+          }
+        }
+      }
+    },
+    "undecided.mood.mystery.subtitle" : {
+      "comment" : "EN: Genre subtitle for the Mystery mood card on Undecided.\nTR: Kararsızım ekranındaki Gizem ruh hali kartının tür alt başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mystery · Crime"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizem · Suç"
+          }
+        }
+      }
+    },
+    "undecided.mood.mystery.title" : {
+      "comment" : "EN: Title for the Mystery mood card on Undecided.\nTR: Kararsızım ekranındaki Gizem ruh hali kartı başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mystery"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizem"
+          }
+        }
+      }
+    },
+    "undecided.mood.relaxed.subtitle" : {
+      "comment" : "EN: Genre subtitle for the Cozy mood card on Undecided.\nTR: Kararsızım ekranındaki Rahat ruh hali kartının tür alt başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romance · Family"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romantik · Aile"
+          }
+        }
+      }
+    },
+    "undecided.mood.relaxed.title" : {
+      "comment" : "EN: Title for the Cozy mood card on Undecided.\nTR: Kararsızım ekranındaki Rahat ruh hali kartı başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cozy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rahat"
+          }
+        }
+      }
+    },
+    "undecided.mood.title" : {
+      "comment" : "EN: Section header for the mood selection cards on Undecided.\nTR: Kararsızım ekranındaki ruh hali seçim kartları bölüm başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mood"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruh hali"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
