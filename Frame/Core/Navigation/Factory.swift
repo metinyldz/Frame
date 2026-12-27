@@ -23,8 +23,12 @@ class Factory {
             CastDetailView()
                 .toolbarVisibility(.hidden, for: .tabBar)
         case .contentList(let title, let items):
-            ContentListView(title: title, items: items)
-                .toolbarVisibility(.hidden, for: .tabBar)
+            ContentListView(
+                title: title,
+                items: items,
+                backgroundColor: AppColor.backgrounds.surface
+            )
+            .toolbarVisibility(.hidden, for: .tabBar)
         }
     }
 }
