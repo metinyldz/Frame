@@ -1,19 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
-          }
-        }
-      }
-    },
-    "7,9" : {
-
-    },
     "castDetail.biography.title" : {
       "comment" : "EN: Section header for the biography text on CastDetail.\nTR: Oyuncu detay ekranındaki biyografi bölümü başlığı.",
       "extractionState" : "manual",
@@ -737,9 +724,6 @@
         }
       }
     },
-    "Issız bir adadaki son fener bekçisi, her gece aynı saatte kıyıya vuran işaretlerin peşine düşer. Fırtına yaklaşırken ışığın kime yol gösterdiği belirsizleşir." : {
-
-    },
     "onboarding.continue.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",
       "extractionState" : "manual",
@@ -938,8 +922,59 @@
         }
       }
     },
-    "Seçimi Değiştir" : {
-
+    "suggestion.changeSelection.title" : {
+      "comment" : "EN: Button title to change the selected criteria on SuggestionView.\nTR: Öneri ekranında seçimi değiştirmek için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Selection"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçimi Değiştir"
+          }
+        }
+      }
+    },
+    "suggestion.suggestAnother.title" : {
+      "comment" : "EN: Secondary action button title to get another recommendation on SuggestionView.\nTR: Öneri ekranında başka bir yapım önermek için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggest Another"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka Öner"
+          }
+        }
+      }
+    },
+    "suggestion.viewDetails.title" : {
+      "comment" : "EN: Primary action button title to open the recommended title's details on SuggestionView.\nTR: Öneri ekranında önerilen yapımın detaylarını açmak için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Details"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detayları Gör"
+          }
+        }
+      }
     },
     "tab.explore" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",

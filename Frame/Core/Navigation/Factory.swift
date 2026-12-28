@@ -29,6 +29,9 @@ class Factory {
                 backgroundColor: AppColor.backgrounds.surface
             )
             .toolbarVisibility(.hidden, for: .tabBar)
+        case .suggestion:
+            SuggestionView()
+                .toolbarVisibility(.hidden, for: .tabBar)
         }
     }
 }

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct UndecidedView: View {
+    @Environment(NavigationState.self) private var navigationState
     @State private var selectedContentType: UndecidedContentType = .movie
     @State private var selectedMood: UndecidedMood? = nil
 
@@ -30,7 +31,7 @@ struct UndecidedView: View {
             .scrollIfNeeded()
 
             UndecidedRecommendButton {
-                // TODO: Handle recommendation action
+                navigateToSuggestion()
             }
             .padding(.horizontal, Constants.Spacing.screenHorizontal)
             .padding(.top, Constants.Spacing.sm)
@@ -43,10 +44,15 @@ struct UndecidedView: View {
         .navigationTitle(MainTab.undecided.title)
         .navigationBarTitleDisplayMode(.large)
     }
+
+    private func navigateToSuggestion() {
+        navigationState.navigate(tab: .undecided, to: .suggestion)
+    }
 }
 
 #Preview {
     NavigationStack {
         UndecidedView()
     }
+    .environment(NavigationState())
 }

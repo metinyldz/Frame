@@ -11,4 +11,5 @@ enum Route: Hashable {
     case contentDetail(title: String, items: String)
     case castDetail(id: Int = 0, name: String? = nil)
     case contentList(title: String, items: [ContentListItem])
+    case suggestion
 }
