@@ -52,5 +52,9 @@ enum Constants {
         static let thumbnailWidth: CGFloat = 56
         static let thumbnailHeight: CGFloat = 84
         static let featuredCardHeight: CGFloat = 460
+
+        //Icons
+        static let smallIconWidth: CGFloat = 16
+        static let smallIconHeight: CGFloat = 16
     }
 }

@@ -1,6 +1,19 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "7,9" : {
+
+    },
     "castDetail.biography.title" : {
       "comment" : "EN: Section header for the biography text on CastDetail.\nTR: Oyuncu detay ekranındaki biyografi bölümü başlığı.",
       "extractionState" : "manual",
@@ -724,6 +737,9 @@
         }
       }
     },
+    "Issız bir adadaki son fener bekçisi, her gece aynı saatte kıyıya vuran işaretlerin peşine düşer. Fırtına yaklaşırken ışığın kime yol gösterdiği belirsizleşir." : {
+
+    },
     "onboarding.continue.accessibility.hint" : {
       "comment" : "EN: VoiceOver hint for the Continue button on onboarding.\nTR: Tanıtım ekranındaki Devam Et butonu için VoiceOver ipucu.",
       "extractionState" : "manual",
@@ -921,6 +937,9 @@
           }
         }
       }
+    },
+    "Seçimi Değiştir" : {
+
     },
     "tab.explore" : {
       "comment" : "EN: Tab bar item.\nTR: Sekme çubuğu öğesi.",

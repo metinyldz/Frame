@@ -10,11 +10,32 @@ import SwiftUI
 struct PrimaryActionButton: View {
     private enum Layout {
         static let iconSize: CGFloat = 18
+        static let borderWidth: CGFloat = 1
+    }
+
+    enum Style {
+        case primary
+        case secondary
+
+        var backgroundColor: Color {
+            switch self {
+            case .primary: AppColor.accent.accent
+            case .secondary: AppColor.backgrounds.surface
+            }
+        }
+
+        var borderColor: Color? {
+            switch self {
+            case .primary: nil
+            case .secondary: AppColor.lines.separator
+            }
+        }
     }
 
     var title: String
     var icon: Image? = nil
     var radius: CGFloat = Constants.CornerRadius.card
+    var style: Style = .primary
     var action: () -> Void
 
     var body: some View {
@@ -37,8 +58,14 @@ struct PrimaryActionButton: View {
             .foregroundStyle(AppColor.text.textPrimary)
             .frame(maxWidth: .infinity)
             .frame(height: Constants.Size.buttonHeight)
-            .background(AppColor.accent.accent)
+            .background(style.backgroundColor)
             .roundedCorners(radius)
+            .overlay {
+                if let borderColor = style.borderColor {
+                    RoundedRectangle(cornerRadius: radius, style: .continuous)
+                        .strokeBorder(borderColor, lineWidth: Layout.borderWidth)
+                }
+            }
         }
     }
 }
