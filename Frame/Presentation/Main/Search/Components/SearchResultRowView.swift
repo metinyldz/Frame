@@ -69,26 +69,15 @@ struct SearchResultRowView: View {
 }
 
 #Preview {
-    VStack(spacing: Constants.Spacing.md) {
-        SearchResultRowView(
-            item: SearchResultItem(
-                id: 0,
-                type: .movie,
-                title: "Son Fener",
-                subtitle: "Film · 2025 · Gizem, Gerilim",
-                rate: "7,9"
-            )
+    SearchResultRowView(
+        item: SearchResultItem(
+            id: 0,
+            type: .movie,
+            title: "Son Fener",
+            subtitle: "Film · 2025 · Gizem, Gerilim",
+            rate: "7,9"
         )
-        SearchResultRowView(
-            item: SearchResultItem(
-                id: 2,
-                type: .person,
-                title: "Sonat Demir",
-                subtitle: "Oyuncu · Kum Saati, Yörünge",
-                rate: nil
-            )
-        )
-    }
+    )
     .padding()
     .background(AppColor.backgrounds.surface)
 }

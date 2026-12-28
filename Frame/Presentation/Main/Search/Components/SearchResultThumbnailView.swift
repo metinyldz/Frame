@@ -38,10 +38,7 @@ struct SearchResultThumbnailView: View {
 }
 
 #Preview {
-    HStack(spacing: Constants.Spacing.md) {
-        SearchResultThumbnailView(type: .movie)
-        SearchResultThumbnailView(type: .person)
-    }
-    .padding()
-    .background(AppColor.backgrounds.surface)
+    SearchResultThumbnailView(type: .movie)
+        .padding()
+        .background(AppColor.backgrounds.surface)
 }

@@ -175,7 +175,7 @@ private struct OptionalBackgroundModifier: ViewModifier {
     }
 }
 
-#Preview("Standalone") {
+#Preview {
     NavigationStack {
         ContentListView(
             title: "explore.popularMovies.title",
@@ -185,24 +185,4 @@ private struct OptionalBackgroundModifier: ViewModifier {
     }
     .environment(NavigationState())
     .environment(\.locale, Locale(identifier: "tr"))
-}
-
-#Preview("Embedded") {
-    ContentListView(
-        items: ExploreViewModel().makeMockContentListItems()
-    )
-    .background(AppColor.backgrounds.background.ignoresSafeArea())
-}
-
-#Preview("With Header") {
-    ContentListView(
-        items: ExploreViewModel().makeMockContentListItems(),
-        backgroundColor: AppColor.backgrounds.background
-    ) {
-        Text(verbatim: "Header")
-            .font(AppFont.heading10.font)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, Constants.Spacing.xs)
-            .padding(.horizontal, Constants.Spacing.screenHorizontal)
-    }
 }

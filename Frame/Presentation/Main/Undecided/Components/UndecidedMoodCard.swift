@@ -95,11 +95,8 @@ struct UndecidedMoodCard: View {
 }
 
 #Preview {
-    HStack(spacing: Constants.Spacing.sm) {
-        UndecidedMoodCard(mood: .excitement, isSelected: false) {}
-        UndecidedMoodCard(mood: .mystery, isSelected: true) {}
-    }
-    .padding(Constants.Spacing.screenHorizontal)
-    .background(AppColor.backgrounds.background)
-    .environment(\.locale, Locale(identifier: "tr"))
+    UndecidedMoodCard(mood: .mystery, isSelected: true) {}
+        .padding(Constants.Spacing.screenHorizontal)
+        .background(AppColor.backgrounds.background)
+        .environment(\.locale, Locale(identifier: "tr"))
 }

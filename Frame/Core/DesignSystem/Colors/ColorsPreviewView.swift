@@ -109,11 +109,7 @@ private struct SwatchRow: View {
     }
 }
  
-#Preview("Light iPhone") {
-    ColorsPreviewView().preferredColorScheme(.light)
-}
- 
-#Preview("Dark iPhone") {
-    ColorsPreviewView().preferredColorScheme(.dark)
+#Preview {
+    ColorsPreviewView()
 }
 #endif

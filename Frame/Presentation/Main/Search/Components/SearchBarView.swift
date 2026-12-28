@@ -49,10 +49,7 @@ struct SearchBarView: View {
 }
 
 #Preview {
-    VStack(spacing: Constants.Spacing.md) {
-        SearchBarView(searchText: .constant(""))
-        SearchBarView(searchText: .constant("Son Fener"))
-    }
-    .padding(Constants.Spacing.screenHorizontal)
-    .background(AppColor.backgrounds.background)
+    SearchBarView(searchText: .constant("Son Fener"))
+        .padding(Constants.Spacing.screenHorizontal)
+        .background(AppColor.backgrounds.background)
 }

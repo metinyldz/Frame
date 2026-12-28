@@ -45,16 +45,8 @@ struct UndecidedView: View {
     }
 }
 
-#Preview("TR") {
+#Preview {
     NavigationStack {
         UndecidedView()
     }
-    .environment(\.locale, Locale(identifier: "tr"))
-}
-
-#Preview("EN") {
-    NavigationStack {
-        UndecidedView()
-    }
-    .environment(\.locale, Locale(identifier: "en"))
 }

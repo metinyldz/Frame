@@ -89,35 +89,19 @@ struct ExploreContentSectionView<Content: View>: View {
 }
 
 #Preview {
-    VStack(spacing: Constants.Spacing.xxl) {
-        ExploreContentSectionView(
-            title: "explore.trendingThisWeek.title",
-            seeAllAccessibilityHint: "explore.trendingThisWeek.seeAll.accessibility.hint"
-        ) {
-            // Preview action
-        } content: {
-            ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
-                    posterWidth: Constants.Size.featuredPosterWidth,
-                    rate: "8,0",
-                    title: "Son Fener",
-                    year: "2025"
-                )
-            }
-        }
-
-        ExploreContentSectionView(
-            title: "explore.popularActors.title",
-            showsSeeAll: false
-        ) {
-            ForEach(0..<5, id: \.self) { _ in
-                ContentPosterCard(
-                    posterWidth: Constants.Size.posterWidth,
-                    rate: "8,0",
-                    title: "Kum Saati",
-                    year: "2026"
-                )
-            }
+    ExploreContentSectionView(
+        title: "explore.trendingThisWeek.title",
+        seeAllAccessibilityHint: "explore.trendingThisWeek.seeAll.accessibility.hint"
+    ) {
+        // Preview action
+    } content: {
+        ForEach(0..<5, id: \.self) { _ in
+            ContentPosterCard(
+                posterWidth: Constants.Size.featuredPosterWidth,
+                rate: "8,0",
+                title: "Son Fener",
+                year: "2025"
+            )
         }
     }
 }

@@ -44,14 +44,11 @@ struct PrimaryActionButton: View {
 }
 
 #Preview {
-    VStack(spacing: Constants.Spacing.md) {
-        PrimaryActionButton(title: "continue", radius: Constants.CornerRadius.card) { }
-        PrimaryActionButton(
-            title: "undecided.recommend.title",
-            icon: AppIcon.icons.sparkles,
-            radius: Constants.CornerRadius.card
-        ) { }
-    }
+    PrimaryActionButton(
+        title: "undecided.recommend.title",
+        icon: AppIcon.icons.sparkles,
+        radius: Constants.CornerRadius.card
+    ) { }
     .padding()
     .environment(\.locale, Locale(identifier: "tr"))
 }
