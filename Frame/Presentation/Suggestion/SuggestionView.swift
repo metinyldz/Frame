@@ -25,15 +25,19 @@ struct SuggestionView: View {
     var genres: String = Layout.placeholderGenres
 
     var body: some View {
-        VStack(spacing: .zero) {
-            header
-
-            posterInfo
-
-            Spacer()
-
-            suggestionActionButtons
+        ScrollView {
+            VStack(spacing: .zero) {
+                header
+                
+                posterInfo
+                
+                Spacer()
+                
+                suggestionActionButtons
+            }
         }
+        .scrollIfNeeded()
+        .scrollIndicators(.hidden)
     }
 
     private var header: some View {
