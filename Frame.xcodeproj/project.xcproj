@@ -22,7 +22,6 @@
         {
           "target": "Frame",
           "exclusions": [
-            "Core/Utilities/Config.xcconfig",
             "Info.plist",
           ],
         },
