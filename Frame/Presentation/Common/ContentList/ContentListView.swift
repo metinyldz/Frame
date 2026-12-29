@@ -97,6 +97,7 @@ struct ContentListView<Header: View>: View {
                 } label: {
                     ContentPosterCard(
                         textSize: cardTextSize,
+                        imageUrl: item.posterURL,
                         rate: item.rate,
                         title: item.title,
                         year: item.year
@@ -179,10 +180,9 @@ private struct OptionalBackgroundModifier: ViewModifier {
     NavigationStack {
         ContentListView(
             title: "explore.popularMovies.title",
-            items: ExploreViewModel().makeMockContentListItems(),
+            items: ContentListItem.mockItems,
             backgroundColor: AppColor.backgrounds.surface
         )
     }
     .environment(NavigationState())
-    .environment(\.locale, Locale(identifier: "tr"))
 }

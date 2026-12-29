@@ -26,4 +26,9 @@ struct APIConfig {
         guard let path else { return "" }
         return imageBaseURL + path
     }
+
+    static func posterImageURL(path: String?) -> URL? {
+        guard let path, !path.isEmpty else { return nil }
+        return URL(string: posterURL(path: path))
+    }
 }

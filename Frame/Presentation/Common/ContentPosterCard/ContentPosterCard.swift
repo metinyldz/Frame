@@ -103,9 +103,26 @@ struct ContentPosterCard: View {
 
     @ViewBuilder
     private var posterImage: some View {
-        // TODO: Load real image from imageUrl
+        if let imageUrl {
+            AsyncImage(url: imageUrl) { phase in
+                switch phase {
+                case .success(let image):
+                    sizedPosterImage(image)
+                case .empty, .failure:
+                    sizedPosterImage(nil)
+                @unknown default:
+                    sizedPosterImage(nil)
+                }
+            }
+        } else {
+            sizedPosterImage(nil)
+        }
+    }
+
+    @ViewBuilder
+    private func sizedPosterImage(_ image: Image?) -> some View {
         if let posterWidth {
-            AppIcon.common.posterPlaceholderFilmCard
+            (image ?? AppIcon.common.posterPlaceholderFilmCard)
                 .resizable()
                 .scaledToFill()
                 .frame(
@@ -118,6 +135,14 @@ struct ContentPosterCard: View {
                 .resizable()
                 .aspectRatio(Constants.Size.posterAspectRatio, contentMode: .fit)
                 .frame(maxWidth: .infinity)
+                .overlay {
+                    if let image {
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    }
+                }
+                .clipped()
         }
     }
 }

@@ -9,12 +9,15 @@ import SwiftUI
 
 struct ExploreView: View {
     @Environment(NavigationState.self) private var navigationState
-    @StateObject private var viewModel = ExploreViewModel()
+    @StateObject private var viewModel = ExploreViewModel(
+        getPopularMoviesUseCase: AppDependencies.live.getPopularMoviesUseCase
+    )
     private enum Layout {
         static let brandIconSize: CGFloat = 22
         static let brandIconCornerRadius: CGFloat = 5
         static let titleTopSpacing: CGFloat = 26
         static let placeholderRuntime = "2 sa 18 dk"
+        static let placeholderCardCount = 5
     }
 
     var body: some View {
@@ -48,10 +51,16 @@ struct ExploreView: View {
                     Spacer()
                 }
                 .scrollIfNeeded()
+                .refreshable {
+                    await viewModel.refreshPopularMovies()
+                }
             }
         }
         .navigationTitle(MainTab.explore.title)
         .navigationBarTitleDisplayMode(.large)
+        .task {
+            await viewModel.loadPopularMovies()
+        }
     }
     
     private var infoHeader: some View {
@@ -93,19 +102,48 @@ struct ExploreView: View {
     
     private var popularMovies: some View {
         let title = "explore.popularMovies.title"
+        let items = viewModel.popularMovies
         return ExploreContentSectionView(
             title: LocalizedStringKey(title),
+            showsSeeAll: !items.isEmpty,
             seeAllAccessibilityHint: "explore.popularMovies.seeAll.accessibility.hint"
         ) {
-            navigateToContentList(title: title)
+            navigateToContentList(title: title, items: items)
         } content: {
-            ForEach(0..<5, id: \.self) { _ in
-                posterCardButton(
-                    posterWidth: Constants.Size.posterWidth,
-                    rate: "8,0",
-                    title: "Kum Saati",
-                    year: "2026"
-                )
+            switch viewModel.popularMoviesState {
+            case .idle, .loading:
+                ForEach(0..<Layout.placeholderCardCount, id: \.self) { _ in
+                    ContentPosterCard(
+                        posterWidth: Constants.Size.posterWidth,
+                        rate: "8,0",
+                        title: "Kum Saati",
+                        year: "2026"
+                    )
+                    .redacted(reason: .placeholder)
+                    .allowsHitTesting(false)
+                }
+
+            case .loaded(let movies):
+                if movies.isEmpty {
+                    sectionMessageView(message: Text("explore.section.empty"))
+                } else {
+                    ForEach(movies) { movie in
+                        posterCardButton(
+                            posterWidth: Constants.Size.posterWidth,
+                            imageUrl: movie.posterURL,
+                            rate: movie.rate,
+                            title: movie.title,
+                            year: movie.year
+                        )
+                    }
+                }
+
+            case .failed(let message):
+                sectionErrorView(message: message) {
+                    Task {
+                        await viewModel.retryPopularMovies()
+                    }
+                }
             }
         }
     }
@@ -190,15 +228,16 @@ struct ExploreView: View {
         }
     }
 
-    private func navigateToContentList(title: String) {
+    private func navigateToContentList(title: String, items: [ContentListItem]? = nil) {
         navigationState.navigate(
             tab: .explore,
-            to: .contentList(title: title, items: viewModel.makeMockContentListItems())
+            to: .contentList(title: title, items: items)
         )
     }
 
     private func posterCardButton(
         posterWidth: CGFloat,
+        imageUrl: URL? = nil,
         rate: String,
         title: String,
         year: String
@@ -208,6 +247,7 @@ struct ExploreView: View {
         } label: {
             ContentPosterCard(
                 posterWidth: posterWidth,
+                imageUrl: imageUrl,
                 rate: rate,
                 title: title,
                 year: year
@@ -216,6 +256,45 @@ struct ExploreView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint("home.goToContentDetail.accessibility.hint")
+    }
+
+    private func sectionMessageView(message: Text) -> some View {
+        message
+            .font(AppFont.link.font)
+            .foregroundStyle(AppColor.text.textSecondary)
+            .multilineTextAlignment(.center)
+            .padding(Constants.Spacing.md)
+            .containerRelativeFrame(.horizontal) { width, _ in
+                max(width - Constants.Spacing.screenHorizontal * 2, 0)
+            }
+            .background(
+                AppColor.backgrounds.fill,
+                in: RoundedRectangle(cornerRadius: Constants.CornerRadius.card, style: .continuous)
+            )
+    }
+
+    private func sectionErrorView(message: String, onRetry: @escaping () -> Void) -> some View {
+        VStack(spacing: Constants.Spacing.sm) {
+            Text(verbatim: message)
+                .font(AppFont.link.font)
+                .foregroundStyle(AppColor.text.textSecondary)
+                .multilineTextAlignment(.center)
+
+            Button(action: onRetry) {
+                Text("common.retry")
+                    .font(AppFont.linkSemibold.font)
+                    .foregroundStyle(AppColor.accent.accentInk)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(Constants.Spacing.md)
+        .containerRelativeFrame(.horizontal) { width, _ in
+            max(width - Constants.Spacing.screenHorizontal * 2, 0)
+        }
+        .background(
+            AppColor.backgrounds.fill,
+            in: RoundedRectangle(cornerRadius: Constants.CornerRadius.card, style: .continuous)
+        )
     }
 
     private func navigateToContentDetail(year: String) {

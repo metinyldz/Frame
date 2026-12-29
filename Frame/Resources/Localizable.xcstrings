@@ -109,6 +109,24 @@
         }
       }
     },
+    "common.retry" : {
+      "comment" : "EN: Button title to retry a failed request.\nTR: Başarısız bir isteği yeniden denemek için kullanılan buton başlığı.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekrar Dene"
+          }
+        }
+      }
+    },
     "contentDetail.addedToFavorites.title" : {
       "comment" : "EN: Button title shown when the current movie or series is already in favorites on ContentDetail.\nTR: İçerik detay ekranında mevcut film veya dizi favorilerde olduğunda gösterilen buton başlığı.",
       "extractionState" : "manual",
@@ -573,6 +591,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popüler Diziler"
+          }
+        }
+      }
+    },
+    "explore.section.empty" : {
+      "comment" : "EN: Empty state message shown when an Explore section returns no items.\nTR: Keşfet ekranında bir bölüm boş döndüğünde gösterilen mesaj.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No content available."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçerik bulunamadı."
           }
         }
       }

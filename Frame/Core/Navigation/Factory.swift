@@ -25,7 +25,7 @@ class Factory {
         case .contentList(let title, let items):
             ContentListView(
                 title: title,
-                items: items,
+                items: items ?? ContentListItem.mockItems,
                 backgroundColor: AppColor.backgrounds.surface
             )
             .toolbarVisibility(.hidden, for: .tabBar)
