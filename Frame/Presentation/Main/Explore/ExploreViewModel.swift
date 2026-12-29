@@ -9,6 +9,12 @@ import Combine
 import Foundation
 
 final class ExploreViewModel: ObservableObject {
+    // Bu Haftanın Trendleri: /trending/all/week
+    // Popüler Filmler: /movie/popular
+    // Popüler Diziler: /tv/popular
+    // Popüler Oyuncular: /person/popular
+    // Vizyondakiler: /movie/now_playing?region=TR
+    // En Yüksek Puanlılar: /movie/top_rated
     func makeMockContentListItems() -> [ContentListItem] {
         [
             ContentListItem(id: 0, rate: "8,0", title: "Kum Saati", year: "2026"),

@@ -9,6 +9,7 @@ import Combine
 import Foundation
 
 final class FavoriteViewModel: ObservableObject {
+    // İstek yok (cihazda saklanır)
     func makeMockFavoriteItems() -> [ContentListItem] {
         [
             ContentListItem(id: 0, rate: "8,0", title: "Kum Saati", year: "2026"),

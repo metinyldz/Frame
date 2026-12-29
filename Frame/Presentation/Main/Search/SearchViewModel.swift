@@ -23,6 +23,10 @@ struct SearchResultItem: Identifiable, Hashable {
 }
 
 final class SearchViewModel: ObservableObject {
+    // Tümü: /search/multi?query=
+    // Filmler: /search/movie?query=
+    // Diziler: /search/tv?query=
+    // Oyuncular: /search/person?query=
     func makeMockSearchResults() -> [SearchResultItem] {
         [
             SearchResultItem(
