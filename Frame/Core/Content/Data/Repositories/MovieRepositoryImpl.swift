@@ -32,6 +32,19 @@ final class MovieRepositoryImpl: MovieRepository {
         return dto.toDomain()
     }
 
+    func getNowPlayingMovies() async throws -> [Movie] {
+        // TODO: (Metin) Language, page, and region currently come from ContentRequestDefaults; accept them as parameters once localization, pagination, and region selection are added.
+        let dto: MovieListResponseDTO = try await networkManager.fetch(
+            MovieDbRouter.getNowPlayingMovies(
+                page: ContentRequestDefaults.firstPage,
+                language: ContentRequestDefaults.language,
+                region: ContentRequestDefaults.region
+            ),
+            expecting: MovieListResponseDTO.self
+        )
+        return dto.toDomain()
+    }
+
     func getMovieDetail(id: Int) async throws -> MovieDetail {
         //TODO: (Metin) Dil ve sayfa numarası şu an ContentRequestDefaults'tan sabit geliyor; dil/pagination eklenince parametre olarak alınacak.
         let dto: MovieDetailDTO = try await networkManager.fetch(

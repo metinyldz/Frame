@@ -30,6 +30,54 @@ struct ContentListItem: Identifiable, Hashable {
 }
 
 extension ContentListItem {
+    init(_ content: TrendingContent) {
+        self.init(
+            id: content.id,
+            title: content.title,
+            voteAverage: content.voteAverage,
+            releaseDate: content.releaseDate,
+            posterPath: content.posterPath
+        )
+    }
+
+    init(_ movie: Movie) {
+        self.init(
+            id: movie.id,
+            title: movie.title,
+            voteAverage: movie.voteAverage,
+            releaseDate: movie.releaseDate,
+            posterPath: movie.posterPath
+        )
+    }
+
+    init(_ series: TVSeries) {
+        self.init(
+            id: series.id,
+            title: series.name,
+            voteAverage: series.voteAverage,
+            releaseDate: series.firstAirDate,
+            posterPath: series.posterPath
+        )
+    }
+
+    private init(
+        id: Int,
+        title: String,
+        voteAverage: Double,
+        releaseDate: String?,
+        posterPath: String?
+    ) {
+        self.init(
+            id: id,
+            rate: voteAverage.formattedRating,
+            title: title,
+            year: releaseDate.releaseYear,
+            posterURL: APIConfig.posterImageURL(path: posterPath)
+        )
+    }
+}
+
+extension ContentListItem {
     static let mockItems: [ContentListItem] = [
         ContentListItem(id: 0, rate: "8,0", title: "Kum Saati", year: "2026"),
         ContentListItem(id: 1, rate: "8,2", title: "Yörünge", year: "2026"),

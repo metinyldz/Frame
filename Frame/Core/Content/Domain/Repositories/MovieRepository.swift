@@ -11,5 +11,6 @@ import Foundation
 protocol MovieRepository {
     func getTopRatedMovies() async throws -> [Movie]
     func getPopularMovies() async throws -> [Movie]
+    func getNowPlayingMovies() async throws -> [Movie]
     func getMovieDetail(id: Int) async throws -> MovieDetail
 }

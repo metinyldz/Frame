@@ -24,7 +24,16 @@ final class AppDependencies {
     let movieRepository: MovieRepository
     let getTopRatedMoviesUseCase: GetTopRatedMoviesUseCase
     let getPopularMoviesUseCase: GetPopularMoviesUseCase
+    let getNowPlayingMoviesUseCase: GetNowPlayingMoviesUseCase
     let getMovieDetailUseCase: GetMovieDetailUseCase
+
+    // MARK: - Trending
+    let trendingRepository: TrendingRepository
+    let getTrendingThisWeekUseCase: GetTrendingThisWeekUseCase
+
+    // MARK: - People
+    let personRepository: PersonRepository
+    let getPopularPeopleUseCase: GetPopularPeopleUseCase
 
     // MARK: - TV Series
     let tvSeriesRepository: TVSeriesRepository
@@ -44,7 +53,14 @@ final class AppDependencies {
         movieRepository = MovieRepositoryImpl(networkManager: networkManager)
         getTopRatedMoviesUseCase = GetTopRatedMoviesUseCase(repository: movieRepository)
         getPopularMoviesUseCase = GetPopularMoviesUseCase(repository: movieRepository)
+        getNowPlayingMoviesUseCase = GetNowPlayingMoviesUseCase(repository: movieRepository)
         getMovieDetailUseCase = GetMovieDetailUseCase(repository: movieRepository)
+
+        trendingRepository = TrendingRepositoryImpl(networkManager: networkManager)
+        getTrendingThisWeekUseCase = GetTrendingThisWeekUseCase(repository: trendingRepository)
+
+        personRepository = PersonRepositoryImpl(networkManager: networkManager)
+        getPopularPeopleUseCase = GetPopularPeopleUseCase(repository: personRepository)
 
         tvSeriesRepository = TVSeriesRepositoryImpl(networkManager: networkManager)
         getTvTopRatedUseCase = GetTvTopRatedUseCase(repository: tvSeriesRepository)
