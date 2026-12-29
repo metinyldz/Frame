@@ -30,14 +30,14 @@ struct SuggestionView: View {
                 header
                 
                 posterInfo
-                
-                Spacer()
-                
-                suggestionActionButtons
             }
         }
         .scrollIfNeeded()
         .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: Constants.Spacing.md) {
+            suggestionActionButtons
+                .background(AppColor.backgrounds.surface)
+        }
     }
 
     private var header: some View {
