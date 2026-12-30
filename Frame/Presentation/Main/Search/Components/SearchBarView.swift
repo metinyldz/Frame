@@ -6,8 +6,16 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct SearchBarView: View {
+    private enum Layout {
+        static let clearIconColor = Color(
+            light: UIColor(red: 0xA4 / 255.0, green: 0xA8 / 255.0, blue: 0xB0 / 255.0, alpha: 1.0),
+            dark: UIColor(red: 0x5E / 255.0, green: 0x62 / 255.0, blue: 0x6B / 255.0, alpha: 1.0)
+        )
+    }
+
     @Binding var searchText: String
 
     var body: some View {
@@ -40,7 +48,7 @@ struct SearchBarView: View {
                             .renderingMode(.template)
                             .frame(width: 14, height: 14)
                             .aspectRatio(contentMode: .fit)
-                            .foregroundStyle(AppColor.text.textSecondary)
+                            .foregroundStyle(Layout.clearIconColor)
                             .padding(.horizontal, 12)
                     }
                 }

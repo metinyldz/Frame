@@ -33,10 +33,14 @@ struct ColorsPreviewView: View {
         ]),
         Group(name: "Accent", swatches: [
             Swatch(name: "accent", resource: .frameAccent),
-            Swatch(name: "accentInk", resource: .frameAccentInk)
+            Swatch(name: "accentInk", resource: .frameAccentInk),
+            Swatch(name: "onAccent", resource: .frameOnAccent)
         ]),
         Group(name: "Lines", swatches: [
             Swatch(name: "separator", resource: .frameSeparator)
+        ]),
+        Group(name: "Shadow", swatches: [
+            Swatch(name: "shadow", resource: .frameShadow)
         ])
     ]
  

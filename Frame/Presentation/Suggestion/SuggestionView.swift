@@ -34,6 +34,7 @@ struct SuggestionView: View {
         }
         .scrollIfNeeded()
         .scrollIndicators(.hidden)
+        .background(AppColor.backgrounds.background)
         .safeAreaInset(edge: .bottom, spacing: Constants.Spacing.md) {
             suggestionActionButtons
                 .background(AppColor.backgrounds.surface)

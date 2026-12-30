@@ -30,6 +30,13 @@ struct PrimaryActionButton: View {
             case .secondary: AppColor.lines.separator
             }
         }
+
+        var foregroundColor: Color {
+            switch self {
+            case .primary: AppColor.accent.onAccent
+            case .secondary: AppColor.text.textPrimary
+            }
+        }
     }
 
     var title: String
@@ -55,7 +62,7 @@ struct PrimaryActionButton: View {
                 Text(LocalizedStringKey(title))
                     .font(AppFont.heading12Semibold.font)
             }
-            .foregroundStyle(AppColor.text.textPrimary)
+            .foregroundStyle(style.foregroundColor)
             .frame(maxWidth: .infinity)
             .frame(height: Constants.Size.buttonHeight)
             .background(style.backgroundColor)

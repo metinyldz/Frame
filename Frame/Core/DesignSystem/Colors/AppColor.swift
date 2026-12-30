@@ -22,10 +22,13 @@ enum AppColor {
     enum accent {
         static let accent = Color(.frameAccent)
         static let accentInk = Color(.frameAccentInk)
+        static let onAccent = Color(.frameOnAccent)
     }
  
     enum lines {
         static let separator = Color(.frameSeparator)
     }
+
+    static let shadow = Color(.frameShadow)
 }
  

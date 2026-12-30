@@ -28,7 +28,7 @@ struct ExploreView: View {
 
     var body: some View {
         ZStack {
-            Color.white.ignoresSafeArea()
+            AppColor.backgrounds.background.ignoresSafeArea()
 
             VStack(spacing: .zero) {
                 ScrollView(showsIndicators: false) {

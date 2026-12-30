@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct SearchResultRowView: View {
     private enum Layout {
@@ -13,6 +14,10 @@ struct SearchResultRowView: View {
         static let ratingTopSpacing: CGFloat = 2
         static let chevronSize: CGFloat = 12
         static let singleLineLimit: Int = 1
+        static let chevronColor = Color(
+            light: UIColor(red: 0xA4 / 255.0, green: 0xA8 / 255.0, blue: 0xB0 / 255.0, alpha: 1.0),
+            dark: UIColor(red: 0x5E / 255.0, green: 0x62 / 255.0, blue: 0x6B / 255.0, alpha: 1.0)
+        )
     }
 
     let item: SearchResultItem
@@ -61,7 +66,7 @@ struct SearchResultRowView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Layout.chevronSize, height: Layout.chevronSize)
-                .foregroundStyle(AppColor.text.textSecondary)
+                .foregroundStyle(Layout.chevronColor)
                 .accessibilityHidden(true)
         }
         .padding(.vertical, Constants.Spacing.xxs)

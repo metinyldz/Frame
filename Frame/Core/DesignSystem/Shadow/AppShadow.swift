@@ -6,18 +6,27 @@
 //
 
 import SwiftUI
+import UIKit
  
 enum AppShadow {
+    private static func shadowColor(lightOpacity: CGFloat, darkOpacity: CGFloat) -> Color {
+        let baseColor = UIColor(resource: .frameShadow)
+        return Color(uiColor: UIColor { traitCollection in
+            let opacity = traitCollection.userInterfaceStyle == .dark ? darkOpacity : lightOpacity
+            return baseColor.resolvedColor(with: traitCollection).withAlphaComponent(opacity)
+        })
+    }
+
     enum poster {
         enum contact {
-            static let color = Color(.framePrimaryText).opacity(0.06)
+            static let color = AppShadow.shadowColor(lightOpacity: 0.06, darkOpacity: 0.18)
             static let radius: CGFloat = 2
             static let x: CGFloat = 0
             static let y: CGFloat = 1
         }
  
         enum ambient {
-            static let color = Color(.framePrimaryText).opacity(0.08)
+            static let color = AppShadow.shadowColor(lightOpacity: 0.08, darkOpacity: 0.24)
             static let radius: CGFloat = 20
             static let x: CGFloat = 0
             static let y: CGFloat = 8
@@ -26,14 +35,14 @@ enum AppShadow {
 
     enum detailPoster {
         enum contact {
-            static let color = Color(.framePrimaryText).opacity(0.08)
+            static let color = AppShadow.shadowColor(lightOpacity: 0.08, darkOpacity: 0.24)
             static let radius: CGFloat = 4
             static let x: CGFloat = 0
             static let y: CGFloat = 2
         }
 
         enum ambient {
-            static let color = Color(.framePrimaryText).opacity(0.18)
+            static let color = AppShadow.shadowColor(lightOpacity: 0.18, darkOpacity: 0.50)
             static let radius: CGFloat = 28
             static let x: CGFloat = 0
             static let y: CGFloat = 12
@@ -41,7 +50,7 @@ enum AppShadow {
     }
 
     enum ratingBadge {
-        static let color = Color.black.opacity(0.12)
+        static let color = AppShadow.shadowColor(lightOpacity: 0.12, darkOpacity: 0.36)
         static let radius: CGFloat = 3
         static let x: CGFloat = 0
         static let y: CGFloat = 1

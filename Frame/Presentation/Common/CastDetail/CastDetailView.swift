@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct CastDetailView: View {
     @Environment(NavigationState.self) private var navigationState
@@ -15,7 +16,10 @@ struct CastDetailView: View {
         // Hero
         static let heroHeight: CGFloat = 450
         static let heroPlaceholderIconSize: CGFloat = 136
-        static let heroPlaceholderIconOpacity: Double = 0.3
+        static let heroPlaceholderSilhouetteColor = Color(
+            light: UIColor(red: 0xC4 / 255.0, green: 0xC8 / 255.0, blue: 0xCF / 255.0, alpha: 1.0),
+            dark: UIColor(red: 0x3A / 255.0, green: 0x3D / 255.0, blue: 0x45 / 255.0, alpha: 1.0)
+        )
         static let heroBorderOpacity: Double = 0.06
         static let heroGradientTopOpacity: Double = 0
         static let heroGradientTopLocation: CGFloat = 0.55
@@ -92,7 +96,7 @@ struct CastDetailView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Layout.heroPlaceholderIconSize, height: Layout.heroPlaceholderIconSize)
-                .foregroundStyle(AppColor.text.textSecondary.opacity(Layout.heroPlaceholderIconOpacity))
+                .foregroundStyle(Layout.heroPlaceholderSilhouetteColor)
         }
         .frame(maxWidth: .infinity)
         .frame(height: Layout.heroHeight)

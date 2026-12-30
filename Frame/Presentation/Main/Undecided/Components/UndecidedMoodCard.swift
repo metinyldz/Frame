@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct UndecidedMoodCard: View {
     private enum Layout {
@@ -14,9 +15,12 @@ struct UndecidedMoodCard: View {
         static let iconSize: CGFloat = 20
         static let unselectedBorderWidth: CGFloat = 1
         static let selectedBorderWidth: CGFloat = 2
-        static let selectedIconBackgroundOpacity: Double = 0.14
         static let checkmarkBadgeSize: CGFloat = 22
         static let checkmarkIconSize: CGFloat = 11
+        static let selectedIconBackgroundColor = Color(
+            light: UIColor(red: 0xFF / 255.0, green: 0xE7 / 255.0, blue: 0xE0 / 255.0, alpha: 1.0),
+            dark: UIColor(red: 0x3A / 255.0, green: 0x22 / 255.0, blue: 0x1C / 255.0, alpha: 1.0)
+        )
     }
 
     let mood: UndecidedMood
@@ -30,7 +34,7 @@ struct UndecidedMoodCard: View {
                     Circle()
                         .fill(
                             isSelected
-                                ? AppColor.accent.accent.opacity(Layout.selectedIconBackgroundOpacity)
+                                ? Layout.selectedIconBackgroundColor
                                 : AppColor.backgrounds.fill
                         )
                         .frame(width: Layout.iconCircleSize, height: Layout.iconCircleSize)
@@ -81,7 +85,7 @@ struct UndecidedMoodCard: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: Layout.checkmarkIconSize, height: Layout.checkmarkIconSize)
-                            .foregroundStyle(AppColor.text.textPrimary)
+                            .foregroundStyle(AppColor.accent.onAccent)
                     }
                     .padding(Constants.Spacing.md)
                     .accessibilityHidden(true)
