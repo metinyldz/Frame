@@ -78,5 +78,5 @@ struct MainTabView: View {
 #Preview {
     MainTabView()
         .environment(NavigationState())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
 }

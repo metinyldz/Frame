@@ -15,6 +15,7 @@ struct FrameApp: App {
         WindowGroup {
             RootView()
                 .environment(navigationState)
+                .preferredColorScheme(.light)
         }
     }
 }
